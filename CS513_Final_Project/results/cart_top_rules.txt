@@ -1,0 +1,22 @@
+|--- f_prior_status_UNSAFE <= 0.500
+|   |--- f_prior_status_NO PRIOR RESULT <= 0.500
+|   |   |--- v_years_since_last <= 0.300
+|   |   |   |--- truncated branch of depth 10
+|   |   |--- v_years_since_last >  0.300
+|   |   |   |--- truncated branch of depth 10
+|   |--- f_prior_status_NO PRIOR RESULT >  0.500
+|   |   |--- p_age_at_filing <= 20.500
+|   |   |   |--- truncated branch of depth 7
+|   |   |--- p_age_at_filing >  20.500
+|   |   |   |--- truncated branch of depth 9
+|--- f_prior_status_UNSAFE >  0.500
+|   |--- f_cycle_cycle_7 <= 0.500
+|   |   |--- p_bldgarea <= 373530.000
+|   |   |   |--- truncated branch of depth 6
+|   |   |--- p_bldgarea >  373530.000
+|   |   |   |--- truncated branch of depth 4
+|   |--- f_cycle_cycle_7 >  0.500
+|   |   |--- p_bldgarea <= 583173.000
+|   |   |   |--- truncated branch of depth 3
+|   |   |--- p_bldgarea >  583173.000
+|   |   |   |--- class: 1
