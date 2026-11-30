@@ -10,6 +10,10 @@ Forest across three feature sets: filings only, filings plus PLUTO, and filings
 plus PLUTO plus earlier violations. The original notebooks for other owners
 remain unchanged.
 
+Sneh Nada is accountable only for Teammate 3's tree models, analysis, presentation,
+and references. Teammate 2's data preparation and kNN are assigned to a different
+team member; no ownership of that work is attributed to Sneh.
+
 Full-feature held-out ROC AUC is 0.7652 for CART, 0.7711 for the entropy tree,
 and 0.8156 for Random Forest. Forest Unsafe recall is 56.3%, precision is 63.0%,
 and F1 is 0.5946 at the default decision rule. Its highest-risk 20% of filings
