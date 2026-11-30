@@ -9,6 +9,6 @@
   "split": "Shared seed-513 building split, no building overlap; grouped 5-fold CV",
   "selection": "Parameters selected using training CV ROC AUC; permutation importance used for interpretation only",
   "presentation_scope": "Four verified Teammate 3 slides only",
-  "presentation_validation": "See private section-validation-v3.json and group-validation-v3.json receipts",
+  "presentation_validation": "See private section-validation-v3.json receipt",
   "dataset_sha256": "c1fc594007ae27d9347702211d975f7fb40898fb99e9aef85aa2ca83377b5afe"
 }
