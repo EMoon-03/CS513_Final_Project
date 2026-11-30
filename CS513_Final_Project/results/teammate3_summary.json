@@ -1,0 +1,155 @@
+{
+  "owner": "Sneh Nada",
+  "student_id": "20047008",
+  "role": "Teammate 3",
+  "analysis_date": "2026-11-30",
+  "full_feature_results": {
+    "CART": {
+      "step": "3_plus_violations",
+      "n_features": 34,
+      "roc_auc": 0.765194057449339,
+      "avg_precision": 0.5884019382795599,
+      "recall": 0.3734743694060211,
+      "precision": 0.7155105222135619,
+      "f1": 0.4907778668805132,
+      "accuracy": 0.8220623949187371,
+      "tp": 918,
+      "fp": 365,
+      "fn": 1540,
+      "tn": 7883,
+      "cv_roc_auc": 0.770636700365964,
+      "best_params": "{'class_weight': None, 'max_depth': 12, 'min_samples_leaf': 100}"
+    },
+    "C4.5-style (entropy)": {
+      "step": "3_plus_violations",
+      "n_features": 34,
+      "roc_auc": 0.7711447319822682,
+      "avg_precision": 0.5924673582598503,
+      "recall": 0.3742880390561432,
+      "precision": 0.7137315748642359,
+      "f1": 0.4910595142780891,
+      "accuracy": 0.8218755837847935,
+      "tp": 920,
+      "fp": 369,
+      "fn": 1538,
+      "tn": 7879,
+      "cv_roc_auc": 0.7695514683192959,
+      "best_params": "{'class_weight': None, 'max_depth': 12, 'min_samples_leaf': 100}"
+    },
+    "Random Forest": {
+      "step": "3_plus_violations",
+      "n_features": 34,
+      "roc_auc": 0.8156129671004397,
+      "avg_precision": 0.6686328861440717,
+      "recall": 0.5630593978844589,
+      "precision": 0.6299499317250796,
+      "f1": 0.5946294307196562,
+      "accuracy": 0.8237436951242294,
+      "tp": 1384,
+      "fp": 813,
+      "fn": 1074,
+      "tn": 7435,
+      "cv_roc_auc": 0.8117174614962606,
+      "best_params": "{'class_weight': 'balanced', 'max_depth': None, 'min_samples_leaf': 5}"
+    }
+  },
+  "best_by_training_cv": {
+    "model": "Random Forest",
+    "step": "3_plus_violations",
+    "n_features": 34,
+    "roc_auc": 0.8156129671004397,
+    "avg_precision": 0.6686328861440717,
+    "recall": 0.5630593978844589,
+    "precision": 0.6299499317250796,
+    "f1": 0.5946294307196562,
+    "accuracy": 0.8237436951242294,
+    "tp": 1384,
+    "fp": 813,
+    "fn": 1074,
+    "tn": 7435,
+    "cv_roc_auc": 0.8117174614962606,
+    "best_params": "{'class_weight': 'balanced', 'max_depth': None, 'min_samples_leaf': 5}"
+  },
+  "cart_depth": 12,
+  "cart_leaves": 230,
+  "cart_params": {
+    "class_weight": null,
+    "max_depth": 12,
+    "min_samples_leaf": 100
+  },
+  "cart_first_splits": [
+    {
+      "model": "CART",
+      "position": "root",
+      "node": 0,
+      "feature": "f_prior_status_UNSAFE",
+      "threshold": 0.5,
+      "training_rows": 42795
+    },
+    {
+      "model": "CART",
+      "position": "left",
+      "node": 1,
+      "feature": "f_prior_status_NO PRIOR RESULT",
+      "threshold": 0.5,
+      "training_rows": 40632
+    },
+    {
+      "model": "CART",
+      "position": "right",
+      "node": 426,
+      "feature": "f_cycle_cycle_7",
+      "threshold": 0.5,
+      "training_rows": 2163
+    }
+  ],
+  "same_first_three_splits": true,
+  "rf_gain_over_cart": 0.05041890965110074,
+  "rf_pluto_gain": 0.05156416842724998,
+  "rf_violation_gain": 0.0060030579694246855,
+  "permutation_top": {
+    "feature": "f_prior_status",
+    "mean_auc_decrease": 0.1391656091328827,
+    "sd_auc_decrease": 0.0033547325740314
+  },
+  "impurity_top": {
+    "feature": "v_years_since_last",
+    "importance": 0.09867700459646
+  },
+  "rf_top20": {
+    "reviewed": 2142.0,
+    "captured_unsafe": 1369.0,
+    "total_unsafe": 2458.0,
+    "recall_at_top20pct": 0.5569568755085436,
+    "precision_at_top20pct": 0.6391223155929038
+  },
+  "feature_labels": [
+    "Years since last violation",
+    "Building floor area (sq ft)",
+    "Number of units",
+    "Building age (years)",
+    "Previously rated Unsafe",
+    "Previously rated Safe",
+    "Total earlier violations",
+    "Number of floors",
+    "Violations in prior five years",
+    "No prior result"
+  ],
+  "feature_values": [
+    0.09867700459646,
+    0.0839987375415605,
+    0.0833637461466885,
+    0.0816652985771071,
+    0.0619134666267185,
+    0.0544711865851172,
+    0.0529502574264321,
+    0.0448897820816404,
+    0.0404291187896515,
+    0.0386742864433148
+  ],
+  "split_descriptions": [
+    "Root: Previously rated Unsafe \u2264 0.500 (42,795 training rows)",
+    "Left: No prior result \u2264 0.500 (40,632 training rows)",
+    "Right: Filed in Cycle 7 \u2264 0.500 (2,163 training rows)"
+  ]
+}

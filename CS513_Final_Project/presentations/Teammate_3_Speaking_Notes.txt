@@ -1,0 +1,39 @@
+Sneh Nada | 20047008 | Teammate 3
+
+Slide 12 — CART and the entropy comparison (65 seconds)
+I evaluated two single decision trees. CART chooses splits with the Gini criterion, while the comparison tree uses entropy. Both use binary splits. I call the second model C4.5-style because it does not implement the full C4.5 algorithm or gain-ratio splitting. I tuned maximum depth, minimum leaf size and class weighting using five-fold cross-validation grouped by building. For all features, CART reached ROC AUC 0.765 and the entropy tree reached 0.771 on held-out buildings. Depth and leaf-size constraints limit tree growth before it occurs; they are pre-pruning.
+
+Slide 13 — Reading the first decisions (85 seconds)
+The diagram shows the first decisions in the full-feature CART model. Root: Previously rated Unsafe ≤ 0.500 (42,795 training rows) Left: No prior result ≤ 0.500 (40,632 training rows) Right: Filed in Cycle 7 ≤ 0.500 (2,163 training rows). For one-hot variables, a threshold near 0.5 separates absence from presence. The left branch means the value is at or below the threshold, and the right branch means it is above it. A previous Unsafe rating is consistent with persistent facade defects or incomplete repairs. A missing prior result can identify a different population, such as buildings without recorded earlier filings. Cycle splits can capture changes in reporting, enforcement, or the inspected building mix. These are plausible explanations for associations. They do not prove engineering causes, and an engineer still makes the safety determination. The diagram's node proportions can reflect class weighting, so I do not read them as population probabilities.
+
+Slide 14 — Random Forest (75 seconds)
+The forest combines 200 trees built from bootstrap samples and random feature subsets. It averages their class probabilities. On all features its ROC AUC is 0.816, a gain of 0.050 over CART. Its Unsafe recall is 56.3% and precision is 63.0% at the default decision rule. The training-impurity chart's top input is Years since last violation. That measure can favor continuous variables, so I also checked permutation importance on the holdout.
+
+Slide 15 — Depth, importance and practical ranking (75 seconds)
+Grouped cross-validation selected CART maximum depth 12, minimum leaf size 100, and class weighting None. The fitted tree has 230 leaves. The depth curve compares performance on all training rows with grouped validation. The input with the largest mean permutation AUC decrease is Prior rating. At a review budget of the highest-risk 20%, the full-feature forest includes 55.7% of Unsafe holdout filings. That is a ranking measure, not recall at the default threshold. These results support prioritizing review, subject to the historical-data limitations. I now hand over to the neural-network and overall-comparison section.
+
+Questions
+
+Why no scaling?
+Tree splits compare a single field with a threshold. Rescaling that field preserves its order.
+
+Is this true C4.5?
+No. It is a binary entropy tree. Full C4.5 uses gain ratio and can use multiway categorical splits.
+
+Did you prune the tree?
+We used pre-pruning through maximum depth and minimum leaf size. We did not run cost-complexity post-pruning.
+
+Why can a forest beat one tree?
+Averaging diverse trees can reduce variance while modeling nonlinear interactions.
+
+Which importance is correct?
+They measure different things. Impurity importance describes training splits; permutation importance measures holdout score sensitivity. Correlation affects both.
+
+What does AUC mean?
+It measures how often an Unsafe case scores above a non-Unsafe case, with half credit for ties. It is not classification accuracy.
+
+Did the model see the same buildings during training and testing?
+No. Both the holdout and cross-validation keep buildings in separate groups.
+
+Can you deploy this now?
+The experiment is retrospective. A future-cycle test and historical building attributes would be needed for a deployment claim.
