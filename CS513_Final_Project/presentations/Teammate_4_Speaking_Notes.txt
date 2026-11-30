@@ -1,0 +1,117 @@
+Edward Moon | 20044852 | Teammate 4
+Speaking notes for presentations/Teammate_4_Presentation.pptx (slides 16 to 21 of the team deck)
+Total: 5 minutes 00 seconds, about 718 words. The same text is in each slide's speaker notes.
+
+Slide 16 — Perceptron, neural network and boosting (55 seconds)
+Thank you, Sneh. I trained three more models on the same table and the same held-out buildings.
+
+The first is a perceptron. It has one layer and no hidden units, so it can only draw a single straight boundary between Unsafe and everything else. On the full feature set its ROC AUC is 0.637.
+
+The second is a neural network with two hidden layers, of 64 and 32 units. It scores 0.779. That gap of about 0.14 is what the hidden layers add. It tells us the patterns in this data are not a straight line.
+
+The third is AdaBoost. It grows small trees one after another, and each tree concentrates on the filings the earlier trees got wrong. It reaches 0.764.
+
+So the neural network is my strongest model, and it is the one I carry forward.
+
+Slide 17 — Neural network and boosting, up close (50 seconds)
+I checked three settings. Each one used cross-validation on the training buildings only, so the test set was never used for tuning.
+
+First, network size. One layer of 32 units and two layers of 64 and 32 differ by only 0.005. A bigger network is not what limits us.
+
+Second, the learning rate, which is the size of each gradient-descent step. 0.001 scored best. At 0.1 the steps are too large, training overshoots, and the score falls to about 0.74.
+
+Third, boosting rounds. AdaBoost is still improving at 400 trees, but only by 0.002 over 200. More rounds would not close the gap to the network.
+
+In practice, if we reviewed only the riskiest fifth of filings by the network's score, we would find 50.8 percent of the Unsafe ones.
+
+Slide 18 — Did the extra data help? (70 seconds)
+This slide answers our question: did the extra data help? Yes.
+
+Read each row from left to right. The first column uses the filing alone. The second adds PLUTO building details. The third adds earlier violations. Every model ends higher than it started, and most of the gain comes from PLUTO.
+
+Random Forest is the best model. It rises from 0.758 to 0.810 with building details, and to 0.816 with violation history. At the default cut-off it catches 56 percent of Unsafe filings, and 63 percent of what it flags is Unsafe.
+
+My neural network is second at 0.779, ahead of both single trees. The simple baseline, repeating the prior rating, scores 0.574, so every model beats it clearly.
+
+One caution. The published model's 0.766 was measured on a different split. The fair comparison is our own first column against the other two.
+
+Slide 19 — What we found (50 seconds)
+Here is what we found, in plain terms.
+
+We studied 53,501 inspection filings from 15,795 buildings. About 23 percent were rated Unsafe.
+
+Pick one Unsafe filing and one other filing at random. Random Forest ranks the Unsafe one higher about 82 times out of 100.
+
+Building details such as age, height and size gave the biggest improvement.
+
+The strongest warning sign is history. About 7 in 10 filings with a prior Unsafe status were rated Unsafe again, against about 1 in 7 after a prior Safe status.
+
+For the city, that means a shortlist. Reviewing the riskiest fifth of filings finds 56 percent of the Unsafe cases. Reviewing 46 percent finds 80 percent of them.
+
+Slide 20 — Beyond class, limits and next steps (65 seconds)
+I also tried three techniques beyond the course, all on the neural network.
+
+SMOTE adds synthetic Unsafe filings to the training data. It raised recall from 38.8 to 57.9 percent, but ROC AUC fell from 0.779 to 0.756. The ranking got worse, so we left it out.
+
+Second, I moved the cut-off. A cut-off of 0.131, chosen on the training buildings only, catches 87 percent of Unsafe filings, but precision drops to 31 percent. In practice the agency would set the cut-off from how many inspections it can do.
+
+Third, SHAP explains each score. A prior Safe status lowers risk the most.
+
+On limits: the rating is an engineer's judgment, only buildings that filed are in the data, PLUTO describes buildings as they are today, and the model finds patterns, not causes.
+
+Our next step is to test on the next inspection cycle. The model's job is to say where to look first. The engineer's rating stays the final decision.
+
+Slide 21 — References (10 seconds)
+These are our sources. All three datasets are public on NYC Open Data, and our use of AI tools is disclosed in the repository.
+
+Thank you. We are happy to take questions.
+
+Questions
+
+Both the perceptron and logistic regression are linear. Why is the perceptron so much lower?
+It only updates its weights when it makes a mistake, and it does not fit a probability the way logistic regression does. Its ranking is cruder. It scored 0.637, and logistic regression is reported at 0.732.
+
+What activation and optimizer did the network use?
+ReLU and Adam, which are scikit-learn's defaults. Training stops early when a held-out 10% of the training data stops improving. The chosen network ran 20 passes.
+
+How were the network settings chosen?
+By 5-fold cross-validation grouped by building, scored by ROC AUC. I tried three layer layouts and two weight penalties. It chose 64 and 32 units with alpha 0.01.
+
+Why does a learning rate of 0.1 hurt?
+Each step is too big, so the weights jump past the minimum and bounce around. The training score drops too, to 0.745, which shows it is not learning well, not overfitting.
+
+Is the network overfitting?
+A little. At the chosen settings the training score is 0.836 and the cross-validation score is 0.778. Early stopping and the weight penalty keep that gap from growing.
+
+Why does AdaBoost trail the Random Forest?
+AdaBoost here adds very shallow trees and keeps reweighting the hardest filings. Some of those are hard because the label is an engineer's judgment. Random Forest averages 200 deep trees, which handles that noise better.
+
+Is the gap between 0.816 and 0.779 real?
+It is one split, with 10,706 test filings from 3,159 buildings. We did not compute confidence intervals. Bootstrapping the test buildings would be the way to check.
+
+Why did kNN drop when violations were added?
+kNN gives every input equal say in the distance. Several noisy count columns push similar buildings apart. Trees can ignore a weak input, and kNN cannot.
+
+Are all rows from the same run?
+The tree, neural network and AdaBoost rows are from the November 29 table. The Naive Bayes, logistic regression and kNN rows are the figures from the team deck's earlier run.
+
+If prior Unsafe is so strong, why not just use that rule?
+It is right when it fires, but it rarely fires. Only about 5 percent of filings have a prior Unsafe status, so the rule alone scores 0.574.
+
+Would this work on next cycle's inspections?
+We have not tested that. We held out buildings, not future years. Testing on a later cycle is our first next step.
+
+At the 46 percent mark, how many flags are wrong?
+About 4 in 10 flagged filings are Unsafe, so about 6 in 10 are not. That is still well above the 23 percent base rate.
+
+The cut-off was set for 80 percent recall. Why did the test set give 87?
+It was chosen on scores from the five cross-validation models. The final model, trained on all training buildings, scores filings a little higher on average, about 0.25 against 0.22. That is why I would set the cut-off from inspection capacity instead.
+
+Why would SMOTE make the ranking worse?
+The synthetic filings are blends of real ones, and most of our inputs are yes or no flags, so the blends are not real buildings. With 23 percent Unsafe the imbalance is mild, so there was little to fix.
+
+Does SHAP tell you what causes an Unsafe rating?
+No. It shows what the network relies on. We averaged it over 300 test filings using the model-agnostic permutation method.
+
+Where are the prompts and the code?
+In the team repository. The AI prompt log is in the docs folder, and each notebook header says which code was AI-generated.

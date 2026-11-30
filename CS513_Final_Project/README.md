@@ -76,6 +76,69 @@ wall vocabulary is chosen before splitting, missing wall descriptions become
 zero flags, and the building holdout spans historical cycles rather than a
 future cycle. Importance reflects association, not cause.
 
+## Teammate 4 — Edward Moon (20044852)
+
+This contribution adds a neural network (multi-layer perceptron), a perceptron
+and AdaBoost on the same three feature sets, the same seed-513 building split
+and the same grouped folds as the tree models. It also applies three techniques
+beyond the course to the network: threshold tuning, SMOTE and SHAP. The shared
+files in `src/` and the other owners' notebooks are unchanged.
+`results/comparison_table.csv` gains nine rows and the tree rows are untouched.
+
+Full-feature held-out ROC AUC is 0.7792 for the neural network, 0.7641 for
+AdaBoost and 0.6368 for the perceptron. At the default 0.5 cut-off the network's
+Unsafe recall is 38.8% and precision is 71.2%. Its highest-risk 20% of filings
+contains 50.8% of the Unsafe holdout cases. A cut-off of 0.131, chosen on the
+training buildings for 80% recall, gives 87.1% recall and 31.0% precision on the
+holdout and flags 64.5% of filings. SMOTE raises recall to 57.9% at the 0.5
+cut-off but lowers ROC AUC to 0.7564.
+
+### Teammate 4 files
+
+- `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
+- `notebooks/06_threshold_smote_shap.ipynb`: threshold tuning, SMOTE and SHAP on the network, with conclusions.
+- `src/teammate4.py`: helpers used only by these two notebooks.
+- `presentations/Teammate_4_Presentation.pptx`: slides 16 to 21 of the team deck, with a five-minute spoken script in the speaker notes.
+- `presentations/Teammate_4_Speaking_Notes.txt`: the same script as plain text, with likely questions and answers.
+- `results/teammate4_results.csv`: nine model and feature-set rows (also added to `comparison_table.csv`).
+- `results/cv_neural_network_*.csv`, `cv_perceptron_*.csv` and `cv_boosting_adaboost_*.csv`: all candidate fold scores.
+- `results/teammate4_sweeps.csv`, `teammate4_priority_metrics.csv`, `teammate4_predictions_neural_network.csv`, `teammate4_threshold.csv`, `teammate4_smote.csv` and `teammate4_shap_importance.csv`: supporting evidence.
+- `requirements-teammate4-lock.txt`: the two extra packages and their tested versions.
+- `docs/AI_PROMPT_LOG.md`: the prompts behind the AI-generated code, as the course AI policy requires.
+
+### Reproduce Teammate 4
+
+Build the table as described under "Reproduce", then run from this inner
+project directory:
+
+```bash
+pip install -r requirements-teammate3-lock.txt -r requirements-teammate4-lock.txt
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_neural_network.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_threshold_smote_shap.ipynb
+```
+
+Run notebook 04 first. Notebook 06 reads the network settings it chose. The
+checked-in results use the same modeling table as the tree models: the rebuilt
+table has the SHA-256 recorded in `results/teammate3_verification.json` (with
+Windows line endings), the same building split and the same five folds. They
+were produced on Python 3.12.3 on Linux.
+
+### Teammate 4 limitations
+
+The limitations listed for the tree models apply here too. In addition: the
+perceptron gives a signed distance, not a probability, so only its ranking is
+used. The tuned cut-off came out higher in recall on the holdout than on the
+training buildings, so it should be set from inspection capacity, not from a
+recall target. SHAP values are averaged over 300 holdout filings and describe
+what the network relies on, not causes. In cycles 6 and 7, filings with no prior
+result were rated Unsafe 53% of the time, against 18% in cycles 8 to 10, which
+looks like a record-keeping pattern a model can learn. Neural network results
+can shift slightly with other package versions.
+
+References: https://scikit-learn.org/stable/modules/neural_networks_supervised.html,
+https://scikit-learn.org/stable/modules/ensemble.html#adaboost,
+https://imbalanced-learn.org/stable/over_sampling.html and https://shap.readthedocs.io/.
+
 ## Sources
 
 - NYC DOB facade compliance filings: https://data.cityofnewyork.us/d/xubg-57si
