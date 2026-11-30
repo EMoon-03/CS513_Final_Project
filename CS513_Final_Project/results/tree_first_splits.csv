@@ -1,0 +1,7 @@
+model,position,node,feature,threshold,training_rows
+CART,root,0,f_prior_status_UNSAFE,0.5,42795
+CART,left,1,f_prior_status_NO PRIOR RESULT,0.5,40632
+CART,right,426,f_cycle_cycle_7,0.5,2163
+C4.5-style (entropy),root,0,f_prior_status_UNSAFE,0.5,42795
+C4.5-style (entropy),left,1,f_prior_status_NO PRIOR RESULT,0.5,40632
+C4.5-style (entropy),right,422,f_cycle_cycle_7,0.5,2163

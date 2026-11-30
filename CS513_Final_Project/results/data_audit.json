@@ -1,0 +1,167 @@
+{
+  "download_date_user_timezone": "2026-11-29",
+  "audit_time_utc": "2026-11-29T21:31:58.186887+00:00",
+  "python": "3.12.4",
+  "pandas": "2.2.3",
+  "numpy": "2.2.5",
+  "scikit_learn": "1.6.1",
+  "seed": 513,
+  "sampling": "none; all eligible filings",
+  "rows": 53501,
+  "buildings": 15795,
+  "ratings": {
+    "SWARMP": 21441,
+    "SAFE": 19744,
+    "UNSAFE": 12316
+  },
+  "unsafe_share": 0.23020130464851124,
+  "missing_filing_dates": 1,
+  "date_min": "2001-11-02 01:00:00",
+  "date_max": "2026-11-28 00:00:00",
+  "pluto_matched_share": 0.9858694230014392,
+  "train_rows": 42795,
+  "test_rows": 10706,
+  "train_buildings": 12636,
+  "test_buildings": 3159,
+  "train_unsafe": 9858,
+  "test_unsafe": 2458,
+  "building_overlap": 0,
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 34404,
+      "validation_rows": 8391,
+      "validation_unsafe": 1950,
+      "building_overlap": 0
+    },
+    {
+      "fold": 2,
+      "train_rows": 34156,
+      "validation_rows": 8639,
+      "validation_unsafe": 2017,
+      "building_overlap": 0
+    },
+    {
+      "fold": 3,
+      "train_rows": 34252,
+      "validation_rows": 8543,
+      "validation_unsafe": 1962,
+      "building_overlap": 0
+    },
+    {
+      "fold": 4,
+      "train_rows": 34182,
+      "validation_rows": 8613,
+      "validation_unsafe": 1924,
+      "building_overlap": 0
+    },
+    {
+      "fold": 5,
+      "train_rows": 34186,
+      "validation_rows": 8609,
+      "validation_unsafe": 2005,
+      "building_overlap": 0
+    }
+  ],
+  "datasets": [
+    {
+      "dataset": "facades",
+      "id": "xubg-57si",
+      "url": "https://data.cityofnewyork.us/d/xubg-57si",
+      "rows": 87829,
+      "columns": [
+        "tr6_no",
+        "control_no",
+        "filing_type",
+        "cycle",
+        "bin",
+        "house_no",
+        "street_name",
+        "borough",
+        "block",
+        "lot",
+        "sequence_no",
+        "submitted_on",
+        "current_status",
+        "qewi_name",
+        "qewi_bus_name",
+        "qewi_bus_street_name",
+        "qewi_city",
+        "qewi_state",
+        "qewi_zip",
+        "qewi_nys_lic_no",
+        "owner_name",
+        "owner_bus_name",
+        "owner_bus_street_name",
+        "owner_city",
+        "owner_zip",
+        "owner_state",
+        "filing_date",
+        "filing_status",
+        "prior_cycle_filing_date",
+        "prior_status",
+        "field_inspection_completed_date",
+        "qewi_signed_date",
+        "late_filing_amt",
+        "failure_to_file_amt",
+        "failure_to_correct_amt",
+        "comments",
+        "exterior_wall_type_s_",
+        "exterior_wall_type_other_description",
+        "exterior_wall_material_s_",
+        "exterior_wall_material_other_description"
+      ],
+      "bytes": 38367776,
+      "file_modified_utc": "2026-11-29T21:25:27.629956+00:00",
+      "sha256": "0b9d50c61a301383e18fd0dda783dfb9d2e5be52c88c56b0f3031dfe1cf2a047"
+    },
+    {
+      "dataset": "pluto",
+      "id": "64uk-42ks",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "rows": 858312,
+      "columns": [
+        "bbl",
+        "borough",
+        "block",
+        "lot",
+        "bldgclass",
+        "numfloors",
+        "yearbuilt",
+        "yearalter1",
+        "yearalter2",
+        "bldgarea",
+        "unitstotal",
+        "landmark",
+        "histdist",
+        "latitude",
+        "longitude"
+      ],
+      "bytes": 96288746,
+      "file_modified_utc": "2026-11-29T21:27:32.711360+00:00",
+      "sha256": "b06c38c2a917908a7549fe139ec3612207ce5b15d6ecb4a12eaf965b58ab2946"
+    },
+    {
+      "dataset": "ecb",
+      "id": "6bgk-3dad",
+      "url": "https://data.cityofnewyork.us/d/6bgk-3dad",
+      "rows": 1847310,
+      "columns": [
+        "bin",
+        "issue_date",
+        "severity",
+        "violation_type",
+        "ecb_violation_status"
+      ],
+      "bytes": 106463826,
+      "file_modified_utc": "2026-11-29T21:30:09.060512+00:00",
+      "sha256": "f28f0d5bd7ce959ba22e0cf1d159785b3857faa1e2ca8222972649fc837b67b9"
+    }
+  ],
+  "feature_counts": {
+    "1_filings_only": 19,
+    "2_plus_pluto": 28,
+    "3_plus_violations": 34
+  },
+  "checks": "PASS: labels, unique building/cycle, identifiers, split/fold isolation, nonnegative ages, strictly prior history, missing-date history"
+}

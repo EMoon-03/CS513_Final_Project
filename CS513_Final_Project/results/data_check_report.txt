@@ -1,0 +1,135 @@
+======================================================================
+FACADE FILINGS
+======================================================================
+Rows: 87,829   Columns: 40
+Column names in the file:
+  tr6_no, control_no, filing_type, cycle, bin, house_no, street_name, borough, block, lot, sequence_no, submitted_on, current_status, qewi_name, qewi_bus_name, qewi_bus_street_name, qewi_city, qewi_state, qewi_zip, qewi_nys_lic_no, owner_name, owner_bus_name, owner_bus_street_name, owner_city, owner_zip, owner_state, filing_date, filing_status, prior_cycle_filing_date, prior_status, field_inspection_completed_date, qewi_signed_date, late_filing_amt, failure_to_file_amt, failure_to_correct_amt, comments, exterior_wall_type_s_, exterior_wall_type_other_description, exterior_wall_material_s_, exterior_wall_material_other_description
+
+Every configured column name was found.
+
+Values in every column whose name mentions status, type or cycle
+(use these to confirm which column holds this filing's rating):
+
+  [filing_type]
+    Initial                                              54,750
+    Auto-Generated                                       19,358
+    Amended                                               9,459
+    Subsequent                                            4,262
+
+  [cycle]
+    9                                                    30,775
+    8                                                    21,943
+    6                                                    15,969
+    7                                                    15,682
+    10                                                    3,458
+    <blank>                                                   2
+
+  [current_status]
+    SAFE                                                 45,263
+    SWARMP                                               32,532
+    UNSAFE                                                5,601
+    No Report Filed                                       4,181
+    <blank>                                                 252
+
+  [filing_status]
+    SAFE                                                 28,267
+    SWARMP                                               24,576
+    No Report Filed                                      19,811
+    UNSAFE                                               15,175
+
+  [prior_cycle_filing_date]
+    <blank>                                              28,857
+    2007-02-21T00:00:00.000                               1,291
+    2002-02-21T00:00:00.000                                 982
+    2007-02-20T00:00:00.000                                 770
+    2000-03-01T00:00:00.000                                 664
+    2000-02-29T00:00:00.000                                 551
+    2012-02-21T00:00:00.000                                 464
+    2017-02-21T00:00:00.000                                 459
+    2007-02-16T00:00:00.000                                 422
+    2000-02-28T00:00:00.000                                 332
+    2007-02-15T00:00:00.000                                 317
+    2019-02-21T00:00:00.000                                 315
+
+  [prior_status]
+    <blank>                                              26,202
+    SWARMP                                               24,129
+    SAFE                                                 23,975
+    UNSAFE                                               10,668
+    No Report Filed                                       2,855
+
+  [exterior_wall_type_s_]
+    <blank>                                              20,623
+    BRICK MASONRY                                        17,481
+    OTHER                                                11,256
+    MASONRY LOAD-BEARING WALL                             7,684
+    BRICK MASONRY; OTHER                                  5,275
+    MASONRY CAVITY WALL                                   3,617
+    BRICK MASONRY; TERRA COTTA                            2,517
+    STEEL FRAME                                           1,896
+    BRICK MASONRY; TERRA COTTA; OTHER                     1,308
+    MASONRY LOAD-BEARING WALL; STEEL FRAME                1,022
+    BRICK MASONRY; CONCRETE                                 850
+    BRICK MASONRY; CONCRETE BLOCK MASONRY                   709
+
+  [exterior_wall_type_other_description]
+    <blank>                                              64,923
+    SOLID MASONRY                                         2,407
+    STONE                                                 2,093
+    LIMESTONE                                             1,759
+    CAVITY MASONRY                                        1,146
+    BRICK                                                   923
+    SOLID                                                   544
+    MASONRY                                                 540
+    CAVITY WALL                                             523
+    BRICK MASONRY                                           403
+    CAVITY                                                  367
+    SOLID WALL                                              339
+
+--- NUMBER 1: ratings on initial filings ---
+Initial filings: 54,750 of 87,829 rows
+Initial filings with a Safe / SWARMP / Unsafe rating: 54,297
+  SAFE       19,991   36.82%
+  SWARMP     21,724   40.01%
+  UNSAFE     12,582   23.17%
+Buildings (distinct BINs) with a rated initial filing: 15,795
+
+--- NUMBER 3: usable filing dates ---
+Rated initial filings with a readable date: 54,293 of 54,297 (99.99%)
+Date range: 2001-11-02 to 2026-11-28
+
+======================================================================
+PLUTO
+======================================================================
+Rows: 858,312   Columns: bbl, borough, block, lot, bldgclass, numfloors, yearbuilt, yearalter1, yearalter2, bldgarea, unitstotal, landmark, histdist, latitude, longitude
+
+--- NUMBER 2: PLUTO match rate (target: 90% or more) ---
+Filings where a 10-digit BBL could be built: 54,297 of 54,297 (100.00%)
+Filings matched to a PLUTO lot:   53,524 of 54,297 (98.58%)
+Buildings matched to a PLUTO lot: 15,500 of 15,795 (98.13%)
+
+======================================================================
+ECB VIOLATIONS
+======================================================================
+Rows: 1,847,310   Columns: bin, issue_date, severity, violation_type, ecb_violation_status
+Violations on our buildings: 384,224
+Our buildings with at least one violation: 15,603 of 15,795 (98.78%)
+Violations with a readable issue date: 384,200 of 384,224 (99.99%)
+
+  [severity]
+    CLASS - 2                                           132,820
+    Non-Hazardous                                       128,006
+    CLASS - 1                                            82,267
+    Hazardous                                            35,083
+    CLASS - 3                                             5,081
+    Unknown                                                 967
+
+  [violation_type]
+    Construction                                        143,317
+    Elevators                                           134,665
+    Local Law                                            39,426
+    Unknown                                              27,361
+    Boilers                                              10,436
+    Site Safety                                          10,132
+    Cranes and Derricks                                   4,803
+    Signs                                                 4,158

@@ -1,0 +1,4 @@
+step,weights,k,cv_roc_auc,weighted_minus_uniform_cv_auc
+1_filings_only,distance,101,0.7268007739579279,0.011644461592141164
+2_plus_pluto,distance,51,0.7743602695888057,0.04682941282096842
+3_plus_violations,distance,25,0.7499327911409093,0.022095896500597845

@@ -1,0 +1,3822 @@
+{
+  "id": "xubg-57si",
+  "name": "DOB NOW: Safety \u2013 Facades Compliance Filings",
+  "assetType": "dataset",
+  "attribution": "Department of Buildings (DOB)",
+  "averageRating": 0,
+  "category": "Housing & Development",
+  "createdAt": 1473435288,
+  "description": "List of all Facades compliance filings submitted in DOB NOW.",
+  "diciBackend": false,
+  "displayType": "table",
+  "downloadCount": 35069,
+  "hideFromCatalog": false,
+  "hideFromDataJson": false,
+  "locked": false,
+  "newBackend": true,
+  "numberOfComments": 0,
+  "oid": 41804380,
+  "provenance": "official",
+  "publicationAppendEnabled": true,
+  "publicationDate": 1765909524,
+  "publicationGroup": 12976798,
+  "publicationStage": "published",
+  "rowsUpdatedAt": 1795977168,
+  "rowsUpdatedBy": "5fuc-pqz2",
+  "tableId": 20201954,
+  "totalTimesRated": 0,
+  "viewCount": 38361,
+  "viewLastModified": 1795977034,
+  "viewType": "tabular",
+  "approvals": [
+    {
+      "reviewedAt": 1565989052,
+      "reviewedAutomatically": true,
+      "state": "approved",
+      "submissionId": 7251979,
+      "submissionObject": "public_audience_request",
+      "submissionOutcome": "change_audience",
+      "submittedAt": 1565989052,
+      "targetAudience": "public",
+      "workflowId": 2285,
+      "submissionDetails": {
+        "permissionType": "READ"
+      },
+      "submissionOutcomeApplication": {
+        "failureCount": 0,
+        "status": "success"
+      },
+      "submitter": {
+        "id": "5fuc-pqz2",
+        "displayName": "NYC OpenData"
+      }
+    }
+  ],
+  "clientContext": {
+    "clientContextVariables": [],
+    "inheritedVariables": {}
+  },
+  "columns": [
+    {
+      "id": 622909422,
+      "name": "TR6_NO",
+      "dataTypeName": "text",
+      "fieldName": "tr6_no",
+      "position": 1,
+      "renderTypeName": "text",
+      "tableColumnId": 38285881,
+      "width": 117,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "TR6-942827-9C-N1",
+        "null": "0",
+        "top": [
+          {
+            "item": "TR6-812231-8B-N1",
+            "count": "4"
+          },
+          {
+            "item": "TR6-610070-NA-I1",
+            "count": "4"
+          },
+          {
+            "item": "TR6-815008-8B-N1",
+            "count": "4"
+          },
+          {
+            "item": "TR6-814993-8A-N1",
+            "count": "4"
+          },
+          {
+            "item": "TR6-800351-8A-S1",
+            "count": "4"
+          },
+          {
+            "item": "TR6-613144-NA-A1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-815008-8B-I2",
+            "count": "2"
+          },
+          {
+            "item": "TR6-815013-8B-I1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-812231-8B-I1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-716004-7A-I1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-613144-NA-N1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-601435-NA-N1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-601435-NA-I1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-613144-NA-I1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-613144-NA-S1",
+            "count": "2"
+          },
+          {
+            "item": "TR6-1000087-10A-I1",
+            "count": "1"
+          },
+          {
+            "item": "TR6-1000085-10A-I1",
+            "count": "1"
+          },
+          {
+            "item": "TR6-1000046-10A-I1",
+            "count": "1"
+          },
+          {
+            "item": "TR6-1000077-10A-I2",
+            "count": "1"
+          },
+          {
+            "item": "TR6-1000058-10A-I1",
+            "count": "1"
+          }
+        ],
+        "smallest": "TR6-1000001-10A-I1",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909423,
+      "name": "CONTROL_NO",
+      "dataTypeName": "text",
+      "fieldName": "control_no",
+      "position": 2,
+      "renderTypeName": "text",
+      "tableColumnId": 38285882,
+      "width": 93,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "942827",
+        "null": "0",
+        "top": [
+          {
+            "item": "902354",
+            "count": "10"
+          },
+          {
+            "item": "916004",
+            "count": "9"
+          },
+          {
+            "item": "901485",
+            "count": "9"
+          },
+          {
+            "item": "904575",
+            "count": "9"
+          },
+          {
+            "item": "904653",
+            "count": "9"
+          },
+          {
+            "item": "917327",
+            "count": "9"
+          },
+          {
+            "item": "905402",
+            "count": "8"
+          },
+          {
+            "item": "904652",
+            "count": "8"
+          },
+          {
+            "item": "909561",
+            "count": "8"
+          },
+          {
+            "item": "904360",
+            "count": "8"
+          },
+          {
+            "item": "903984",
+            "count": "8"
+          },
+          {
+            "item": "904476",
+            "count": "8"
+          },
+          {
+            "item": "901966",
+            "count": "8"
+          },
+          {
+            "item": "901980",
+            "count": "8"
+          },
+          {
+            "item": "902408",
+            "count": "8"
+          },
+          {
+            "item": "903720",
+            "count": "8"
+          },
+          {
+            "item": "613144",
+            "count": "8"
+          },
+          {
+            "item": "902769",
+            "count": "8"
+          },
+          {
+            "item": "900588",
+            "count": "8"
+          },
+          {
+            "item": "903967",
+            "count": "8"
+          }
+        ],
+        "smallest": "1000001",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909424,
+      "name": "FILING_TYPE",
+      "dataTypeName": "text",
+      "fieldName": "filing_type",
+      "position": 3,
+      "renderTypeName": "text",
+      "tableColumnId": 38285883,
+      "width": 92,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "Subsequent",
+        "null": "0",
+        "top": [
+          {
+            "item": "Initial",
+            "count": "54750"
+          },
+          {
+            "item": "Auto-Generated",
+            "count": "19358"
+          },
+          {
+            "item": "Amended",
+            "count": "9459"
+          },
+          {
+            "item": "Subsequent",
+            "count": "4262"
+          }
+        ],
+        "smallest": "Amended",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909425,
+      "name": "CYCLE",
+      "dataTypeName": "text",
+      "fieldName": "cycle",
+      "position": 4,
+      "renderTypeName": "text",
+      "tableColumnId": 38285884,
+      "width": 51,
+      "cachedContents": {
+        "non_null": "87827",
+        "largest": "9",
+        "null": "2",
+        "top": [
+          {
+            "item": "9",
+            "count": "30775"
+          },
+          {
+            "item": "8",
+            "count": "21943"
+          },
+          {
+            "item": "6",
+            "count": "15969"
+          },
+          {
+            "item": "7",
+            "count": "15682"
+          },
+          {
+            "item": "10",
+            "count": "3458"
+          }
+        ],
+        "smallest": "10",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909426,
+      "name": "BIN",
+      "dataTypeName": "text",
+      "fieldName": "bin",
+      "position": 5,
+      "renderTypeName": "text",
+      "tableColumnId": 38285885,
+      "width": 70,
+      "cachedContents": {
+        "non_null": "87802",
+        "largest": "5863301",
+        "null": "27",
+        "top": [
+          {
+            "item": "1084781",
+            "count": "38"
+          },
+          {
+            "item": "1081661",
+            "count": "26"
+          },
+          {
+            "item": "1087284",
+            "count": "25"
+          },
+          {
+            "item": "1000000",
+            "count": "25"
+          },
+          {
+            "item": "3253907",
+            "count": "23"
+          },
+          {
+            "item": "1077585",
+            "count": "22"
+          },
+          {
+            "item": "1077591",
+            "count": "22"
+          },
+          {
+            "item": "3335934",
+            "count": "21"
+          },
+          {
+            "item": "4206534",
+            "count": "20"
+          },
+          {
+            "item": "1087137",
+            "count": "20"
+          },
+          {
+            "item": "1813360",
+            "count": "19"
+          },
+          {
+            "item": "1088305",
+            "count": "18"
+          },
+          {
+            "item": "1084386",
+            "count": "17"
+          },
+          {
+            "item": "4445407",
+            "count": "17"
+          },
+          {
+            "item": "1089873",
+            "count": "16"
+          },
+          {
+            "item": "3345581",
+            "count": "16"
+          },
+          {
+            "item": "3247918",
+            "count": "16"
+          },
+          {
+            "item": "3322379",
+            "count": "16"
+          },
+          {
+            "item": "1813361",
+            "count": "16"
+          },
+          {
+            "item": "3245026",
+            "count": "16"
+          }
+        ],
+        "smallest": "1000000",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909427,
+      "name": "HOUSE_NO",
+      "dataTypeName": "text",
+      "fieldName": "house_no",
+      "position": 6,
+      "renderTypeName": "text",
+      "tableColumnId": 38285886,
+      "width": 79,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "999",
+        "null": "0",
+        "top": [
+          {
+            "item": "1",
+            "count": "556"
+          },
+          {
+            "item": "50",
+            "count": "484"
+          },
+          {
+            "item": "40",
+            "count": "452"
+          },
+          {
+            "item": "200",
+            "count": "450"
+          },
+          {
+            "item": "30",
+            "count": "446"
+          },
+          {
+            "item": "60",
+            "count": "428"
+          },
+          {
+            "item": "100",
+            "count": "417"
+          },
+          {
+            "item": "20",
+            "count": "404"
+          },
+          {
+            "item": "10",
+            "count": "389"
+          },
+          {
+            "item": "150",
+            "count": "388"
+          },
+          {
+            "item": "15",
+            "count": "364"
+          },
+          {
+            "item": "120",
+            "count": "342"
+          },
+          {
+            "item": "35",
+            "count": "339"
+          },
+          {
+            "item": "225",
+            "count": "338"
+          },
+          {
+            "item": "110",
+            "count": "329"
+          },
+          {
+            "item": "25",
+            "count": "323"
+          },
+          {
+            "item": "300",
+            "count": "323"
+          },
+          {
+            "item": "160",
+            "count": "320"
+          },
+          {
+            "item": "45",
+            "count": "319"
+          },
+          {
+            "item": "2",
+            "count": "318"
+          }
+        ],
+        "smallest": "1",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909428,
+      "name": "STREET_NAME",
+      "dataTypeName": "text",
+      "fieldName": "street_name",
+      "position": 7,
+      "renderTypeName": "text",
+      "tableColumnId": 38285887,
+      "width": 232,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "ZOE STREET",
+        "null": "0",
+        "top": [
+          {
+            "item": "BROADWAY",
+            "count": "2503"
+          },
+          {
+            "item": "FIFTH AVENUE",
+            "count": "1709"
+          },
+          {
+            "item": "PARK AVENUE",
+            "count": "1355"
+          },
+          {
+            "item": "MADISON AVENUE",
+            "count": "1104"
+          },
+          {
+            "item": "WEST END AVENUE",
+            "count": "922"
+          },
+          {
+            "item": "RIVERSIDE DRIVE",
+            "count": "910"
+          },
+          {
+            "item": "LEXINGTON AVENUE",
+            "count": "762"
+          },
+          {
+            "item": "THIRD AVENUE",
+            "count": "661"
+          },
+          {
+            "item": "SECOND AVENUE",
+            "count": "534"
+          },
+          {
+            "item": "7 AVENUE",
+            "count": "515"
+          },
+          {
+            "item": "FIRST AVENUE",
+            "count": "505"
+          },
+          {
+            "item": "AMSTERDAM AVENUE",
+            "count": "503"
+          },
+          {
+            "item": "GRAND CONCOURSE",
+            "count": "396"
+          },
+          {
+            "item": "8 AVENUE",
+            "count": "389"
+          },
+          {
+            "item": "CENTRAL PARK WEST",
+            "count": "378"
+          },
+          {
+            "item": "WEST 57 STREET",
+            "count": "339"
+          },
+          {
+            "item": "OCEAN PARKWAY",
+            "count": "335"
+          },
+          {
+            "item": "PARK AVENUE SOUTH",
+            "count": "322"
+          },
+          {
+            "item": "OCEAN AVENUE",
+            "count": "320"
+          },
+          {
+            "item": "AVENUE OF THE AMERICAS",
+            "count": "315"
+          }
+        ],
+        "smallest": "100 STREET",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909429,
+      "name": "BOROUGH",
+      "dataTypeName": "text",
+      "fieldName": "borough",
+      "position": 8,
+      "renderTypeName": "text",
+      "tableColumnId": 38285888,
+      "width": 84,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "Staten Island",
+        "null": "0",
+        "top": [
+          {
+            "item": "Manhattan",
+            "count": "51180"
+          },
+          {
+            "item": "Brooklyn",
+            "count": "12934"
+          },
+          {
+            "item": "Bronx",
+            "count": "11986"
+          },
+          {
+            "item": "Queens",
+            "count": "10937"
+          },
+          {
+            "item": "Staten Island",
+            "count": "792"
+          }
+        ],
+        "smallest": "Bronx",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909430,
+      "name": "BLOCK",
+      "dataTypeName": "text",
+      "fieldName": "block",
+      "position": 9,
+      "renderTypeName": "text",
+      "tableColumnId": 38285889,
+      "width": 60,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "99999",
+        "null": "0",
+        "top": [
+          {
+            "item": "2180",
+            "count": "255"
+          },
+          {
+            "item": "16",
+            "count": "253"
+          },
+          {
+            "item": "3944",
+            "count": "247"
+          },
+          {
+            "item": "3943",
+            "count": "226"
+          },
+          {
+            "item": "2179",
+            "count": "225"
+          },
+          {
+            "item": "4452",
+            "count": "212"
+          },
+          {
+            "item": "3938",
+            "count": "198"
+          },
+          {
+            "item": "4905",
+            "count": "193"
+          },
+          {
+            "item": "2139",
+            "count": "185"
+          },
+          {
+            "item": "8329",
+            "count": "173"
+          },
+          {
+            "item": "972",
+            "count": "168"
+          },
+          {
+            "item": "5141",
+            "count": "166"
+          },
+          {
+            "item": "538",
+            "count": "160"
+          },
+          {
+            "item": "490",
+            "count": "158"
+          },
+          {
+            "item": "3937",
+            "count": "155"
+          },
+          {
+            "item": "2215",
+            "count": "153"
+          },
+          {
+            "item": "2136",
+            "count": "146"
+          },
+          {
+            "item": "545",
+            "count": "139"
+          },
+          {
+            "item": "1344",
+            "count": "138"
+          },
+          {
+            "item": "978",
+            "count": "138"
+          }
+        ],
+        "smallest": "00251",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909431,
+      "name": "LOT",
+      "dataTypeName": "text",
+      "fieldName": "lot",
+      "position": 10,
+      "renderTypeName": "text",
+      "tableColumnId": 38285890,
+      "width": 64,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "99",
+        "null": "0",
+        "top": [
+          {
+            "item": "1",
+            "count": "16227"
+          },
+          {
+            "item": "7501",
+            "count": "7249"
+          },
+          {
+            "item": "7502",
+            "count": "2886"
+          },
+          {
+            "item": "2",
+            "count": "1425"
+          },
+          {
+            "item": "7503",
+            "count": "1414"
+          },
+          {
+            "item": "10",
+            "count": "1274"
+          },
+          {
+            "item": "20",
+            "count": "1262"
+          },
+          {
+            "item": "29",
+            "count": "1197"
+          },
+          {
+            "item": "21",
+            "count": "1163"
+          },
+          {
+            "item": "7",
+            "count": "1072"
+          },
+          {
+            "item": "50",
+            "count": "1056"
+          },
+          {
+            "item": "40",
+            "count": "1048"
+          },
+          {
+            "item": "15",
+            "count": "1040"
+          },
+          {
+            "item": "12",
+            "count": "1034"
+          },
+          {
+            "item": "5",
+            "count": "1015"
+          },
+          {
+            "item": "16",
+            "count": "1014"
+          },
+          {
+            "item": "11",
+            "count": "1005"
+          },
+          {
+            "item": "33",
+            "count": "985"
+          },
+          {
+            "item": "14",
+            "count": "979"
+          },
+          {
+            "item": "23",
+            "count": "955"
+          }
+        ],
+        "smallest": "0",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909432,
+      "name": "SEQUENCE_NO",
+      "dataTypeName": "text",
+      "fieldName": "sequence_no",
+      "position": 11,
+      "renderTypeName": "text",
+      "tableColumnId": 38285891,
+      "width": 94,
+      "cachedContents": {
+        "non_null": "82148",
+        "largest": "O4",
+        "null": "5681",
+        "top": [
+          {
+            "item": "1",
+            "count": "65908"
+          },
+          {
+            "item": "2",
+            "count": "5025"
+          },
+          {
+            "item": "3",
+            "count": "2556"
+          },
+          {
+            "item": "4",
+            "count": "1753"
+          },
+          {
+            "item": "5",
+            "count": "1334"
+          },
+          {
+            "item": "6",
+            "count": "1032"
+          },
+          {
+            "item": "7",
+            "count": "830"
+          },
+          {
+            "item": "8",
+            "count": "612"
+          },
+          {
+            "item": "9",
+            "count": "475"
+          },
+          {
+            "item": "10",
+            "count": "345"
+          },
+          {
+            "item": "11",
+            "count": "291"
+          },
+          {
+            "item": "12",
+            "count": "264"
+          },
+          {
+            "item": "13",
+            "count": "222"
+          },
+          {
+            "item": "14",
+            "count": "186"
+          },
+          {
+            "item": "15",
+            "count": "130"
+          },
+          {
+            "item": "01",
+            "count": "107"
+          },
+          {
+            "item": "16",
+            "count": "99"
+          },
+          {
+            "item": "18",
+            "count": "96"
+          },
+          {
+            "item": "17",
+            "count": "88"
+          },
+          {
+            "item": "19",
+            "count": "67"
+          }
+        ],
+        "smallest": "00",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909433,
+      "name": "SUBMITTED_ON",
+      "dataTypeName": "calendar_date",
+      "description": "",
+      "fieldName": "submitted_on",
+      "position": 12,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 163624301,
+      "width": 138,
+      "cachedContents": {
+        "non_null": "68433",
+        "largest": "2026-11-29T00:00:00.000",
+        "null": "19396",
+        "top": [
+          {
+            "item": "2007-02-21T00:00:00.000",
+            "count": "1215"
+          },
+          {
+            "item": "2007-02-20T00:00:00.000",
+            "count": "733"
+          },
+          {
+            "item": "2012-02-21T00:00:00.000",
+            "count": "642"
+          },
+          {
+            "item": "2024-02-21T00:00:00.000",
+            "count": "620"
+          },
+          {
+            "item": "2023-02-21T00:00:00.000",
+            "count": "610"
+          },
+          {
+            "item": "2017-02-21T00:00:00.000",
+            "count": "581"
+          },
+          {
+            "item": "2022-02-21T00:00:00.000",
+            "count": "511"
+          },
+          {
+            "item": "2022-02-18T00:00:00.000",
+            "count": "447"
+          },
+          {
+            "item": "2007-02-16T00:00:00.000",
+            "count": "408"
+          },
+          {
+            "item": "2018-02-21T00:00:00.000",
+            "count": "405"
+          },
+          {
+            "item": "2019-02-21T00:00:00.000",
+            "count": "367"
+          },
+          {
+            "item": "2012-08-21T00:00:00.000",
+            "count": "351"
+          },
+          {
+            "item": "2013-02-21T00:00:00.000",
+            "count": "351"
+          },
+          {
+            "item": "2012-08-20T00:00:00.000",
+            "count": "347"
+          },
+          {
+            "item": "2024-02-20T00:00:00.000",
+            "count": "347"
+          },
+          {
+            "item": "2007-02-15T00:00:00.000",
+            "count": "311"
+          },
+          {
+            "item": "2013-02-20T00:00:00.000",
+            "count": "293"
+          },
+          {
+            "item": "2017-02-17T00:00:00.000",
+            "count": "288"
+          },
+          {
+            "item": "2019-02-20T00:00:00.000",
+            "count": "285"
+          },
+          {
+            "item": "2012-02-17T00:00:00.000",
+            "count": "269"
+          }
+        ],
+        "smallest": "2001-11-02T01:00:00.000",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {
+        "view": "date"
+      }
+    },
+    {
+      "id": 622909434,
+      "name": "CURRENT_STATUS",
+      "dataTypeName": "text",
+      "fieldName": "current_status",
+      "position": 13,
+      "renderTypeName": "text",
+      "tableColumnId": 38285893,
+      "width": 116,
+      "cachedContents": {
+        "non_null": "87577",
+        "largest": "UNSAFE",
+        "null": "252",
+        "top": [
+          {
+            "item": "SAFE",
+            "count": "45263"
+          },
+          {
+            "item": "SWARMP",
+            "count": "32532"
+          },
+          {
+            "item": "UNSAFE",
+            "count": "5601"
+          },
+          {
+            "item": "No Report Filed",
+            "count": "4181"
+          }
+        ],
+        "smallest": "No Report Filed",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909435,
+      "name": "QEWI_NAME",
+      "dataTypeName": "text",
+      "fieldName": "qewi_name",
+      "position": 14,
+      "renderTypeName": "text",
+      "tableColumnId": 38285894,
+      "width": 208,
+      "cachedContents": {
+        "non_null": "67024",
+        "largest": "ZINGHER  EDY",
+        "null": "20805",
+        "top": [
+          {
+            "item": "PAUL  MILLMAN",
+            "count": "1446"
+          },
+          {
+            "item": "ALAN S EPSTEIN",
+            "count": "1139"
+          },
+          {
+            "item": "HOWARD L ZIMMERMAN",
+            "count": "897"
+          },
+          {
+            "item": "TIMOTHY  WEBB",
+            "count": "859"
+          },
+          {
+            "item": "RICHARD  KOENIGSBERG",
+            "count": "851"
+          },
+          {
+            "item": "ANTHONY  STASIO",
+            "count": "846"
+          },
+          {
+            "item": "BARIS  ACAR",
+            "count": "843"
+          },
+          {
+            "item": "DAVID  SALAMON",
+            "count": "737"
+          },
+          {
+            "item": "HOWARD  ZIMMERMAN",
+            "count": "717"
+          },
+          {
+            "item": "CHARLES A MERRITT",
+            "count": "623"
+          },
+          {
+            "item": "STANFORD  CHAN",
+            "count": "580"
+          },
+          {
+            "item": "EVAN  PETKANAS",
+            "count": "563"
+          },
+          {
+            "item": "JOSEPH  CANTON",
+            "count": "563"
+          },
+          {
+            "item": "DAVID  MAY",
+            "count": "475"
+          },
+          {
+            "item": "WILLIAM  STRUTH",
+            "count": "463"
+          },
+          {
+            "item": "THOMAS  CATALDO",
+            "count": "448"
+          },
+          {
+            "item": "HAMIDREZA  SAGHARI",
+            "count": "443"
+          },
+          {
+            "item": "RONALD  CAGAN",
+            "count": "435"
+          },
+          {
+            "item": "ALAN  DUDLEY",
+            "count": "429"
+          },
+          {
+            "item": "ALAN  EPSTEIN",
+            "count": "428"
+          }
+        ],
+        "smallest": "?",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909436,
+      "name": "QEWI_BUS_NAME",
+      "dataTypeName": "text",
+      "fieldName": "qewi_bus_name",
+      "position": 15,
+      "renderTypeName": "text",
+      "tableColumnId": 38285895,
+      "width": 256,
+      "cachedContents": {
+        "non_null": "66291",
+        "largest": "ZIMMERMAN ARCHITECTS P.C",
+        "null": "21538",
+        "top": [
+          {
+            "item": "EPSTEIN ENGINEERING, P.C",
+            "count": "904"
+          },
+          {
+            "item": "LAWLESS & MANGIONE, LLP",
+            "count": "829"
+          },
+          {
+            "item": "KOENIGSBERG ENGINEERING, P.C.",
+            "count": "828"
+          },
+          {
+            "item": "SUPERSTRUCTURES ENG. & ARCH",
+            "count": "698"
+          },
+          {
+            "item": "PACE ENGINEERING P.C.",
+            "count": "692"
+          },
+          {
+            "item": "RAND ENGINEERING & ARCHITECTURE, DP",
+            "count": "689"
+          },
+          {
+            "item": "SALAMON ENGINEERING PLLC",
+            "count": "662"
+          },
+          {
+            "item": "RAND ENGINEERING & ARCHITECTURE",
+            "count": "656"
+          },
+          {
+            "item": "EDG",
+            "count": "642"
+          },
+          {
+            "item": "MERRITT ENGINEERING CONSULTANTS",
+            "count": "603"
+          },
+          {
+            "item": "HLZIMMERMAN ARCHITECTS",
+            "count": "601"
+          },
+          {
+            "item": "DEVON ARCHITECTS",
+            "count": "518"
+          },
+          {
+            "item": "THORNTON TOMASETTI",
+            "count": "518"
+          },
+          {
+            "item": "GANDHI ENGINEERING INC",
+            "count": "497"
+          },
+          {
+            "item": "RAND ENGINEERING & ARCHITECTURE DPC",
+            "count": "465"
+          },
+          {
+            "item": "SULLIVAN ENGINEERING",
+            "count": "450"
+          },
+          {
+            "item": "NY RESTORATION TECHNOLOGY CORP",
+            "count": "431"
+          },
+          {
+            "item": "CATALDO ENGINEERING, P.C.",
+            "count": "429"
+          },
+          {
+            "item": "LAWLESS & MANGIONE ARCHITECT AND EN",
+            "count": "420"
+          },
+          {
+            "item": "PVE ENGINEERING",
+            "count": "414"
+          }
+        ],
+        "smallest": "10 PARK AVENUE",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909437,
+      "name": "QEWI_BUS_STREET_NAME",
+      "dataTypeName": "text",
+      "fieldName": "qewi_bus_street_name",
+      "position": 16,
+      "renderTypeName": "text",
+      "tableColumnId": 38285896,
+      "width": 340,
+      "cachedContents": {
+        "non_null": "68405",
+        "largest": "YEVGENIY GUREVICH-089484",
+        "null": "19424",
+        "top": [
+          {
+            "item": "480 NORTH BROADWAY",
+            "count": "2171"
+          },
+          {
+            "item": "159 WEST 25TH STREET",
+            "count": "1655"
+          },
+          {
+            "item": "11 WEST 30TH STREET",
+            "count": "991"
+          },
+          {
+            "item": "317 MADISON AVENUE, SUITE 915",
+            "count": "812"
+          },
+          {
+            "item": "183 MADISON AVENUE",
+            "count": "746"
+          },
+          {
+            "item": "28-08 BAYSIDE LANE",
+            "count": "697"
+          },
+          {
+            "item": "11 W 30 ST",
+            "count": "665"
+          },
+          {
+            "item": "250 W. 94TH STREET",
+            "count": "633"
+          },
+          {
+            "item": "118 WEST 22ND STREET",
+            "count": "628"
+          },
+          {
+            "item": "111 JOHN STREET",
+            "count": "611"
+          },
+          {
+            "item": "159 WEST 25TH STREET, 12TH FLOOR",
+            "count": "596"
+          },
+          {
+            "item": "152 MADISON AVENUE",
+            "count": "584"
+          },
+          {
+            "item": "151 WEST 26TH STREET",
+            "count": "530"
+          },
+          {
+            "item": "32 AVENUE OF THE AMERICAS",
+            "count": "525"
+          },
+          {
+            "item": "28-08        BAYSIDE LANE",
+            "count": "516"
+          },
+          {
+            "item": "260 WEST 35TH STREET",
+            "count": "516"
+          },
+          {
+            "item": "362 FIFTH AVENUE",
+            "count": "514"
+          },
+          {
+            "item": "25 WEST 39TH STREET",
+            "count": "499"
+          },
+          {
+            "item": "32 AVE OF AMERICAS",
+            "count": "495"
+          },
+          {
+            "item": "330 WEST 38 STREET",
+            "count": "488"
+          }
+        ],
+        "smallest": "0NE          UNION SQUARE WEST",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909438,
+      "name": "QEWI_CITY",
+      "dataTypeName": "text",
+      "fieldName": "qewi_city",
+      "position": 17,
+      "renderTypeName": "text",
+      "tableColumnId": 38285897,
+      "width": 130,
+      "cachedContents": {
+        "non_null": "67910",
+        "largest": "YORKERS",
+        "null": "19919",
+        "top": [
+          {
+            "item": "NEW YORK",
+            "count": "39501"
+          },
+          {
+            "item": "YONKERS",
+            "count": "2524"
+          },
+          {
+            "item": "BROOKLYN",
+            "count": "2369"
+          },
+          {
+            "item": "NY",
+            "count": "1871"
+          },
+          {
+            "item": "BAYSIDE",
+            "count": "1394"
+          },
+          {
+            "item": "STATEN ISLAND",
+            "count": "1047"
+          },
+          {
+            "item": "FLUSHING",
+            "count": "798"
+          },
+          {
+            "item": "NEW ROCHELLE",
+            "count": "650"
+          },
+          {
+            "item": "LONG ISLAND CITY",
+            "count": "579"
+          },
+          {
+            "item": "PATCHOGUE",
+            "count": "552"
+          },
+          {
+            "item": "GREAT NECK",
+            "count": "543"
+          },
+          {
+            "item": "PARAMUS",
+            "count": "475"
+          },
+          {
+            "item": "VALLEY STREAM",
+            "count": "453"
+          },
+          {
+            "item": "PELHAM",
+            "count": "413"
+          },
+          {
+            "item": "BEDFORD",
+            "count": "402"
+          },
+          {
+            "item": "New York",
+            "count": "397"
+          },
+          {
+            "item": "ENGLEWOOD CLIFFS",
+            "count": "394"
+          },
+          {
+            "item": "OYSTER BAY",
+            "count": "372"
+          },
+          {
+            "item": "HAZLET",
+            "count": "369"
+          },
+          {
+            "item": "TOTOWA",
+            "count": "355"
+          }
+        ],
+        "smallest": "ARLINGTO HTS",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909439,
+      "name": "QEWI_STATE",
+      "dataTypeName": "text",
+      "fieldName": "qewi_state",
+      "position": 18,
+      "renderTypeName": "text",
+      "tableColumnId": 38285898,
+      "width": 92,
+      "cachedContents": {
+        "non_null": "68402",
+        "largest": "WA",
+        "null": "19427",
+        "top": [
+          {
+            "item": "NY",
+            "count": "62730"
+          },
+          {
+            "item": "NJ",
+            "count": "4774"
+          },
+          {
+            "item": "CT",
+            "count": "605"
+          },
+          {
+            "item": "N.",
+            "count": "112"
+          },
+          {
+            "item": "VA",
+            "count": "62"
+          },
+          {
+            "item": "PA",
+            "count": "25"
+          },
+          {
+            "item": "MD",
+            "count": "25"
+          },
+          {
+            "item": "FL",
+            "count": "24"
+          },
+          {
+            "item": "IL",
+            "count": "16"
+          },
+          {
+            "item": "NE",
+            "count": "6"
+          },
+          {
+            "item": "MY",
+            "count": "5"
+          },
+          {
+            "item": "MA",
+            "count": "5"
+          },
+          {
+            "item": "ND",
+            "count": "4"
+          },
+          {
+            "item": "DC",
+            "count": "3"
+          },
+          {
+            "item": "Florida",
+            "count": "2"
+          },
+          {
+            "item": "WA",
+            "count": "1"
+          },
+          {
+            "item": "NH",
+            "count": "1"
+          },
+          {
+            "item": "TX",
+            "count": "1"
+          },
+          {
+            "item": "GA",
+            "count": "1"
+          }
+        ],
+        "smallest": "CT",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909440,
+      "name": "QEWI_ZIP",
+      "dataTypeName": "text",
+      "fieldName": "qewi_zip",
+      "position": 19,
+      "renderTypeName": "text",
+      "tableColumnId": 38285899,
+      "width": 71,
+      "cachedContents": {
+        "non_null": "36596",
+        "largest": "NY",
+        "null": "51233",
+        "top": [
+          {
+            "item": "10001",
+            "count": "7075"
+          },
+          {
+            "item": "10018",
+            "count": "4663"
+          },
+          {
+            "item": "10016",
+            "count": "2066"
+          },
+          {
+            "item": "10701",
+            "count": "1182"
+          },
+          {
+            "item": "10017",
+            "count": "1130"
+          },
+          {
+            "item": "10013",
+            "count": "1035"
+          },
+          {
+            "item": "10025",
+            "count": "1008"
+          },
+          {
+            "item": "10011",
+            "count": "897"
+          },
+          {
+            "item": "11358",
+            "count": "806"
+          },
+          {
+            "item": "10036",
+            "count": "763"
+          },
+          {
+            "item": "10010",
+            "count": "732"
+          },
+          {
+            "item": "10005",
+            "count": "524"
+          },
+          {
+            "item": "11772",
+            "count": "484"
+          },
+          {
+            "item": "11101",
+            "count": "469"
+          },
+          {
+            "item": "10038",
+            "count": "463"
+          },
+          {
+            "item": "11581",
+            "count": "409"
+          },
+          {
+            "item": "07632",
+            "count": "394"
+          },
+          {
+            "item": "10006",
+            "count": "386"
+          },
+          {
+            "item": "11791",
+            "count": "379"
+          },
+          {
+            "item": "10012",
+            "count": "346"
+          }
+        ],
+        "smallest": "02189",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909441,
+      "name": "QEWI_NYS_LIC_NO",
+      "dataTypeName": "text",
+      "fieldName": "qewi_nys_lic_no",
+      "position": 20,
+      "renderTypeName": "text",
+      "tableColumnId": 38285900,
+      "width": 130,
+      "cachedContents": {
+        "non_null": "36532",
+        "largest": "X - 004904",
+        "null": "51297",
+        "top": [
+          {
+            "item": "PE - 088950",
+            "count": "741"
+          },
+          {
+            "item": "PE - 067415",
+            "count": "684"
+          },
+          {
+            "item": "RA - 014327",
+            "count": "667"
+          },
+          {
+            "item": "PE - 088730",
+            "count": "611"
+          },
+          {
+            "item": "RA - 031877",
+            "count": "529"
+          },
+          {
+            "item": "RA - 034963",
+            "count": "524"
+          },
+          {
+            "item": "PE - 058384",
+            "count": "517"
+          },
+          {
+            "item": "RA - 017183",
+            "count": "514"
+          },
+          {
+            "item": "PE - 060930",
+            "count": "505"
+          },
+          {
+            "item": "RA - 028770",
+            "count": "489"
+          },
+          {
+            "item": "PE - 084457",
+            "count": "474"
+          },
+          {
+            "item": "RA - 034900",
+            "count": "452"
+          },
+          {
+            "item": "PE - 097321",
+            "count": "440"
+          },
+          {
+            "item": "PE - 094354",
+            "count": "430"
+          },
+          {
+            "item": "PE - 079777",
+            "count": "424"
+          },
+          {
+            "item": "PE - 088575",
+            "count": "405"
+          },
+          {
+            "item": "PE - 064313",
+            "count": "402"
+          },
+          {
+            "item": "RA - 027495",
+            "count": "392"
+          },
+          {
+            "item": "PE - 061152",
+            "count": "386"
+          },
+          {
+            "item": "PE - 075914",
+            "count": "341"
+          }
+        ],
+        "smallest": "L - 611208",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909442,
+      "name": "OWNER_NAME",
+      "dataTypeName": "text",
+      "fieldName": "owner_name",
+      "position": 21,
+      "renderTypeName": "text",
+      "tableColumnId": 38285901,
+      "width": 220,
+      "cachedContents": {
+        "non_null": "36604",
+        "largest": "ZVI  MOSERY",
+        "null": "51225",
+        "top": [
+          {
+            "item": "LLOYD  VALDEZ",
+            "count": "1019"
+          },
+          {
+            "item": "Lloyd  Valdez",
+            "count": "733"
+          },
+          {
+            "item": "GARY  GUILLAUME",
+            "count": "539"
+          },
+          {
+            "item": "FIRSTSERVICE  RESIDENTIAL",
+            "count": "348"
+          },
+          {
+            "item": "EDWARD  MCARTHUR",
+            "count": "251"
+          },
+          {
+            "item": "RICHARD  MORRISON",
+            "count": "204"
+          },
+          {
+            "item": "MARTHA  BRAZOBAN",
+            "count": "202"
+          },
+          {
+            "item": "CHIRAG  PATEL",
+            "count": "181"
+          },
+          {
+            "item": "CHRISTOPHER  ALKER",
+            "count": "167"
+          },
+          {
+            "item": "JOSEPH  CAMERATA",
+            "count": "164"
+          },
+          {
+            "item": "PHILLIP  WISCHERTH",
+            "count": "153"
+          },
+          {
+            "item": "FirstService  Residential",
+            "count": "129"
+          },
+          {
+            "item": "MARY FRANCES  SHAUGHNESSY",
+            "count": "125"
+          },
+          {
+            "item": "AKAM  ASSOCIATES",
+            "count": "123"
+          },
+          {
+            "item": "STEVE  MASOM",
+            "count": "116"
+          },
+          {
+            "item": "STEVE  HOFFMAN",
+            "count": "113"
+          },
+          {
+            "item": "MICHAEL  WOLFE",
+            "count": "113"
+          },
+          {
+            "item": "MICHAEL  BRENNER",
+            "count": "105"
+          },
+          {
+            "item": "MARK  LEVINE",
+            "count": "101"
+          },
+          {
+            "item": "JUAN R.  TORRES",
+            "count": "97"
+          }
+        ],
+        "smallest": "11 HANOVER  SQUARE CORP.",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909443,
+      "name": "OWNER_BUS_NAME",
+      "dataTypeName": "text",
+      "fieldName": "owner_bus_name",
+      "position": 22,
+      "renderTypeName": "text",
+      "tableColumnId": 38285902,
+      "width": 268,
+      "cachedContents": {
+        "non_null": "68984",
+        "largest": "ZURICH HOLDING COMPANY, LLC",
+        "null": "18845",
+        "top": [
+          {
+            "item": "NYCHA",
+            "count": "2810"
+          },
+          {
+            "item": "N.Y.C.H.A.",
+            "count": "2262"
+          },
+          {
+            "item": "NEW YORK CITY HOUSING AUTHORITY",
+            "count": "2124"
+          },
+          {
+            "item": "PR",
+            "count": "1560"
+          },
+          {
+            "item": "NYC HOUSING AUTHORITY",
+            "count": "719"
+          },
+          {
+            "item": "COLUMBIA UNIVERSITY",
+            "count": "430"
+          },
+          {
+            "item": "NEW YORK UNIVERSITY",
+            "count": "243"
+          },
+          {
+            "item": "N.Y.C.H.A",
+            "count": "125"
+          },
+          {
+            "item": "Parkchester South Condominium",
+            "count": "114"
+          },
+          {
+            "item": "PARKCHESTER NORTH CONDOMINIUM",
+            "count": "111"
+          },
+          {
+            "item": "STELLAR MANAGEMENT",
+            "count": "103"
+          },
+          {
+            "item": "PARKCHESTER SOUTH CONDOMINIUM, INC.",
+            "count": "97"
+          },
+          {
+            "item": "PARKCHESTER SOUTH CONDO",
+            "count": "91"
+          },
+          {
+            "item": "LE HAVRE OWNERS CORP",
+            "count": "69"
+          },
+          {
+            "item": "AKAM ASSOCIATES, INC.",
+            "count": "69"
+          },
+          {
+            "item": "LEHARVE OWNERS CORP",
+            "count": "66"
+          },
+          {
+            "item": "BPP PCV OWNER LLC",
+            "count": "66"
+          },
+          {
+            "item": "SL GREEN REALTY CORP",
+            "count": "64"
+          },
+          {
+            "item": "OCEAN BAY RAD LLC",
+            "count": "62"
+          },
+          {
+            "item": "CAPITAL PROJECT MANAGEMENT",
+            "count": "61"
+          }
+        ],
+        "smallest": "0 WEST 22ND STREET TENANTS",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909444,
+      "name": "OWNER_BUS_STREET_NAME",
+      "dataTypeName": "text",
+      "fieldName": "owner_bus_street_name",
+      "position": 23,
+      "renderTypeName": "text",
+      "tableColumnId": 38285903,
+      "width": 352,
+      "cachedContents": {
+        "non_null": "69133",
+        "largest": "WHITESTONE, NY 11357",
+        "null": "18696",
+        "top": [
+          {
+            "item": "90 CHURCH STREET",
+            "count": "5022"
+          },
+          {
+            "item": "24-02 49TH AVENUE",
+            "count": "1253"
+          },
+          {
+            "item": "770 LEXINGTON AVENUE",
+            "count": "838"
+          },
+          {
+            "item": "90 CHURCH ST",
+            "count": "553"
+          },
+          {
+            "item": "675 THIRD AVENUE",
+            "count": "501"
+          },
+          {
+            "item": "575 FIFTH AVENUE",
+            "count": "317"
+          },
+          {
+            "item": "622 THIRD AVENUE",
+            "count": "307"
+          },
+          {
+            "item": "87-14 116TH ST",
+            "count": "267"
+          },
+          {
+            "item": "99 PARK AVENUE",
+            "count": "257"
+          },
+          {
+            "item": "666 BROADWAY",
+            "count": "243"
+          },
+          {
+            "item": "345 PARK AVENUE",
+            "count": "232"
+          },
+          {
+            "item": "150 EAST 58TH STREET",
+            "count": "229"
+          },
+          {
+            "item": "260 MADISON AVENUE,",
+            "count": "203"
+          },
+          {
+            "item": "9 EAST 38TH STREET",
+            "count": "200"
+          },
+          {
+            "item": "42-25 21ST STREET",
+            "count": "195"
+          },
+          {
+            "item": "145 HUGUENOT STREET",
+            "count": "193"
+          },
+          {
+            "item": "410 WEST 118TH STREET",
+            "count": "191"
+          },
+          {
+            "item": "410 W 118 ST",
+            "count": "184"
+          },
+          {
+            "item": "90   CHURCH STREET",
+            "count": "183"
+          },
+          {
+            "item": "125 PARK AVENUE",
+            "count": "178"
+          }
+        ],
+        "smallest": "01 VERIZON WAY",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909445,
+      "name": "OWNER_CITY",
+      "dataTypeName": "text",
+      "fieldName": "owner_city",
+      "position": 24,
+      "renderTypeName": "text",
+      "tableColumnId": 38285904,
+      "width": 128,
+      "cachedContents": {
+        "non_null": "68993",
+        "largest": "YORKTOWN HEIGHTS",
+        "null": "18836",
+        "top": [
+          {
+            "item": "NEW YORK",
+            "count": "35891"
+          },
+          {
+            "item": "NY",
+            "count": "7607"
+          },
+          {
+            "item": "BROOKLYN",
+            "count": "4670"
+          },
+          {
+            "item": "BRONX",
+            "count": "3627"
+          },
+          {
+            "item": "LONG ISLAND CITY",
+            "count": "1459"
+          },
+          {
+            "item": "BKLYN",
+            "count": "851"
+          },
+          {
+            "item": "QUEENS",
+            "count": "737"
+          },
+          {
+            "item": "FLUSHING",
+            "count": "625"
+          },
+          {
+            "item": "LIC",
+            "count": "617"
+          },
+          {
+            "item": "GREAT NECK",
+            "count": "516"
+          },
+          {
+            "item": "FOREST HILLS",
+            "count": "503"
+          },
+          {
+            "item": "NYC",
+            "count": "466"
+          },
+          {
+            "item": "New York",
+            "count": "422"
+          },
+          {
+            "item": "MANHATTAN",
+            "count": "405"
+          },
+          {
+            "item": "REGO PARK",
+            "count": "386"
+          },
+          {
+            "item": "JAMAICA",
+            "count": "344"
+          },
+          {
+            "item": "RICHMOND HILL",
+            "count": "340"
+          },
+          {
+            "item": "NEW ROCHELLE",
+            "count": "319"
+          },
+          {
+            "item": "ASTORIA",
+            "count": "307"
+          },
+          {
+            "item": "YONKERS",
+            "count": "268"
+          }
+        ],
+        "smallest": "157 CHAMBERS STREET",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909446,
+      "name": "OWNER_ZIP",
+      "dataTypeName": "text",
+      "fieldName": "owner_zip",
+      "position": 25,
+      "renderTypeName": "text",
+      "tableColumnId": 38285905,
+      "width": 82,
+      "cachedContents": {
+        "non_null": "36576",
+        "largest": "O7652",
+        "null": "51253",
+        "top": [
+          {
+            "item": "10016",
+            "count": "2528"
+          },
+          {
+            "item": "10017",
+            "count": "2251"
+          },
+          {
+            "item": "11101",
+            "count": "1813"
+          },
+          {
+            "item": "10019",
+            "count": "1662"
+          },
+          {
+            "item": "10007",
+            "count": "1412"
+          },
+          {
+            "item": "10001",
+            "count": "1412"
+          },
+          {
+            "item": "10065",
+            "count": "1093"
+          },
+          {
+            "item": "10022",
+            "count": "1087"
+          },
+          {
+            "item": "10018",
+            "count": "886"
+          },
+          {
+            "item": "10003",
+            "count": "860"
+          },
+          {
+            "item": "10010",
+            "count": "714"
+          },
+          {
+            "item": "10004",
+            "count": "671"
+          },
+          {
+            "item": "10011",
+            "count": "622"
+          },
+          {
+            "item": "10036",
+            "count": "568"
+          },
+          {
+            "item": "10462",
+            "count": "567"
+          },
+          {
+            "item": "10027",
+            "count": "528"
+          },
+          {
+            "item": "10012",
+            "count": "496"
+          },
+          {
+            "item": "10013",
+            "count": "453"
+          },
+          {
+            "item": "10023",
+            "count": "397"
+          },
+          {
+            "item": "11418",
+            "count": "372"
+          }
+        ],
+        "smallest": "01002",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909447,
+      "name": "OWNER_STATE",
+      "dataTypeName": "text",
+      "fieldName": "owner_state",
+      "position": 26,
+      "renderTypeName": "text",
+      "tableColumnId": 38285906,
+      "width": 103,
+      "cachedContents": {
+        "non_null": "36579",
+        "largest": "WI",
+        "null": "51250",
+        "top": [
+          {
+            "item": "NY",
+            "count": "35808"
+          },
+          {
+            "item": "NJ",
+            "count": "374"
+          },
+          {
+            "item": "NE",
+            "count": "65"
+          },
+          {
+            "item": "CT",
+            "count": "55"
+          },
+          {
+            "item": "FL",
+            "count": "51"
+          },
+          {
+            "item": "CA",
+            "count": "29"
+          },
+          {
+            "item": "PA",
+            "count": "25"
+          },
+          {
+            "item": "MA",
+            "count": "24"
+          },
+          {
+            "item": "MO",
+            "count": "23"
+          },
+          {
+            "item": "N",
+            "count": "20"
+          },
+          {
+            "item": "IL",
+            "count": "19"
+          },
+          {
+            "item": "MD",
+            "count": "12"
+          },
+          {
+            "item": "NT",
+            "count": "9"
+          },
+          {
+            "item": "TX",
+            "count": "6"
+          },
+          {
+            "item": "TN",
+            "count": "6"
+          },
+          {
+            "item": "RI",
+            "count": "6"
+          },
+          {
+            "item": "SC",
+            "count": "5"
+          },
+          {
+            "item": "CO",
+            "count": "5"
+          },
+          {
+            "item": "MY",
+            "count": "5"
+          },
+          {
+            "item": "N.",
+            "count": "4"
+          }
+        ],
+        "smallest": "AZ",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909448,
+      "name": "FILING_DATE",
+      "dataTypeName": "calendar_date",
+      "description": "",
+      "fieldName": "filing_date",
+      "position": 27,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 163624248,
+      "width": 160,
+      "cachedContents": {
+        "non_null": "68013",
+        "largest": "2026-11-29T00:00:00.000",
+        "null": "19816",
+        "top": [
+          {
+            "item": "2007-02-21T00:00:00.000",
+            "count": "1215"
+          },
+          {
+            "item": "2007-02-20T00:00:00.000",
+            "count": "733"
+          },
+          {
+            "item": "2012-02-21T00:00:00.000",
+            "count": "642"
+          },
+          {
+            "item": "2024-02-21T00:00:00.000",
+            "count": "568"
+          },
+          {
+            "item": "2023-02-21T00:00:00.000",
+            "count": "559"
+          },
+          {
+            "item": "2017-02-21T00:00:00.000",
+            "count": "464"
+          },
+          {
+            "item": "2022-02-21T00:00:00.000",
+            "count": "450"
+          },
+          {
+            "item": "2022-02-18T00:00:00.000",
+            "count": "420"
+          },
+          {
+            "item": "2007-02-16T00:00:00.000",
+            "count": "408"
+          },
+          {
+            "item": "2012-08-21T00:00:00.000",
+            "count": "351"
+          },
+          {
+            "item": "2013-02-21T00:00:00.000",
+            "count": "351"
+          },
+          {
+            "item": "2012-08-20T00:00:00.000",
+            "count": "347"
+          },
+          {
+            "item": "2024-02-20T00:00:00.000",
+            "count": "331"
+          },
+          {
+            "item": "2019-02-21T00:00:00.000",
+            "count": "323"
+          },
+          {
+            "item": "2018-02-21T00:00:00.000",
+            "count": "321"
+          },
+          {
+            "item": "2007-02-15T00:00:00.000",
+            "count": "311"
+          },
+          {
+            "item": "2013-02-20T00:00:00.000",
+            "count": "293"
+          },
+          {
+            "item": "2019-02-20T00:00:00.000",
+            "count": "275"
+          },
+          {
+            "item": "2012-02-17T00:00:00.000",
+            "count": "269"
+          },
+          {
+            "item": "2017-02-17T00:00:00.000",
+            "count": "259"
+          }
+        ],
+        "smallest": "2001-11-02T01:00:00.000",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {
+        "view": "date"
+      }
+    },
+    {
+      "id": 622909449,
+      "name": "FILING_STATUS",
+      "dataTypeName": "text",
+      "fieldName": "filing_status",
+      "position": 28,
+      "renderTypeName": "text",
+      "tableColumnId": 38285908,
+      "width": 107,
+      "cachedContents": {
+        "non_null": "87829",
+        "largest": "UNSAFE",
+        "null": "0",
+        "top": [
+          {
+            "item": "SAFE",
+            "count": "28267"
+          },
+          {
+            "item": "SWARMP",
+            "count": "24576"
+          },
+          {
+            "item": "No Report Filed",
+            "count": "19811"
+          },
+          {
+            "item": "UNSAFE",
+            "count": "15175"
+          }
+        ],
+        "smallest": "No Report Filed",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909450,
+      "name": "PRIOR_CYCLE_FILING_DATE",
+      "dataTypeName": "calendar_date",
+      "description": "",
+      "fieldName": "prior_cycle_filing_date",
+      "position": 29,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 163624302,
+      "width": 180,
+      "cachedContents": {
+        "non_null": "58972",
+        "largest": "2026-10-16T00:00:00.000",
+        "null": "28857",
+        "top": [
+          {
+            "item": "2007-02-21T00:00:00.000",
+            "count": "1291"
+          },
+          {
+            "item": "2002-02-21T00:00:00.000",
+            "count": "982"
+          },
+          {
+            "item": "2007-02-20T00:00:00.000",
+            "count": "770"
+          },
+          {
+            "item": "2000-03-01T00:00:00.000",
+            "count": "664"
+          },
+          {
+            "item": "2000-02-29T00:00:00.000",
+            "count": "551"
+          },
+          {
+            "item": "2012-02-21T00:00:00.000",
+            "count": "464"
+          },
+          {
+            "item": "2017-02-21T00:00:00.000",
+            "count": "459"
+          },
+          {
+            "item": "2007-02-16T00:00:00.000",
+            "count": "422"
+          },
+          {
+            "item": "2000-02-28T00:00:00.000",
+            "count": "332"
+          },
+          {
+            "item": "2007-02-15T00:00:00.000",
+            "count": "317"
+          },
+          {
+            "item": "2019-02-21T00:00:00.000",
+            "count": "315"
+          },
+          {
+            "item": "2018-02-21T00:00:00.000",
+            "count": "315"
+          },
+          {
+            "item": "2012-08-20T00:00:00.000",
+            "count": "307"
+          },
+          {
+            "item": "2013-02-21T00:00:00.000",
+            "count": "296"
+          },
+          {
+            "item": "2000-02-23T00:00:00.000",
+            "count": "291"
+          },
+          {
+            "item": "2012-08-21T00:00:00.000",
+            "count": "288"
+          },
+          {
+            "item": "2000-02-25T00:00:00.000",
+            "count": "280"
+          },
+          {
+            "item": "2022-02-21T00:00:00.000",
+            "count": "278"
+          },
+          {
+            "item": "2013-02-20T00:00:00.000",
+            "count": "270"
+          },
+          {
+            "item": "2022-02-18T00:00:00.000",
+            "count": "266"
+          }
+        ],
+        "smallest": "1992-02-18T00:00:00.000",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {
+        "view": "date"
+      }
+    },
+    {
+      "id": 622909451,
+      "name": "PRIOR_STATUS",
+      "dataTypeName": "text",
+      "fieldName": "prior_status",
+      "position": 30,
+      "renderTypeName": "text",
+      "tableColumnId": 38285910,
+      "width": 99,
+      "cachedContents": {
+        "non_null": "61627",
+        "largest": "UNSAFE",
+        "null": "26202",
+        "top": [
+          {
+            "item": "SWARMP",
+            "count": "24129"
+          },
+          {
+            "item": "SAFE",
+            "count": "23975"
+          },
+          {
+            "item": "UNSAFE",
+            "count": "10668"
+          },
+          {
+            "item": "No Report Filed",
+            "count": "2855"
+          }
+        ],
+        "smallest": "No Report Filed",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909452,
+      "name": "FIELD_INSPECTION_COMPLETED_DATE",
+      "dataTypeName": "calendar_date",
+      "description": "",
+      "fieldName": "field_inspection_completed_date",
+      "position": 31,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 163624303,
+      "width": 255,
+      "cachedContents": {
+        "non_null": "64133",
+        "largest": "2026-11-25T05:00:00.000",
+        "null": "23696",
+        "top": [
+          {
+            "item": "2006-11-01T01:00:00.000",
+            "count": "125"
+          },
+          {
+            "item": "2023-02-15T00:00:00.000",
+            "count": "120"
+          },
+          {
+            "item": "2012-02-15T00:00:00.000",
+            "count": "120"
+          },
+          {
+            "item": "2022-02-16T00:00:00.000",
+            "count": "118"
+          },
+          {
+            "item": "2006-12-01T00:00:00.000",
+            "count": "117"
+          },
+          {
+            "item": "2022-02-11T00:00:00.000",
+            "count": "114"
+          },
+          {
+            "item": "2007-02-12T00:00:00.000",
+            "count": "109"
+          },
+          {
+            "item": "2022-02-15T00:00:00.000",
+            "count": "105"
+          },
+          {
+            "item": "2007-01-30T00:00:00.000",
+            "count": "104"
+          },
+          {
+            "item": "2022-02-08T00:00:00.000",
+            "count": "103"
+          },
+          {
+            "item": "2007-02-13T00:00:00.000",
+            "count": "100"
+          },
+          {
+            "item": "2022-02-09T00:00:00.000",
+            "count": "98"
+          },
+          {
+            "item": "2023-02-14T00:00:00.000",
+            "count": "98"
+          },
+          {
+            "item": "2019-02-05T00:00:00.000",
+            "count": "97"
+          },
+          {
+            "item": "2022-02-10T00:00:00.000",
+            "count": "96"
+          },
+          {
+            "item": "2007-02-01T00:00:00.000",
+            "count": "94"
+          },
+          {
+            "item": "2024-02-09T00:00:00.000",
+            "count": "93"
+          },
+          {
+            "item": "2022-01-25T00:00:00.000",
+            "count": "92"
+          },
+          {
+            "item": "2024-02-16T00:00:00.000",
+            "count": "92"
+          },
+          {
+            "item": "2022-02-18T00:00:00.000",
+            "count": "90"
+          }
+        ],
+        "smallest": "1997-07-23T00:00:00.000",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {
+        "view": "date"
+      }
+    },
+    {
+      "id": 622909453,
+      "name": "QEWI_SIGNED_DATE",
+      "dataTypeName": "calendar_date",
+      "description": "",
+      "fieldName": "qewi_signed_date",
+      "position": 32,
+      "renderTypeName": "calendar_date",
+      "tableColumnId": 163624304,
+      "width": 161,
+      "cachedContents": {
+        "non_null": "62732",
+        "largest": "2027-12-05T00:00:00.000",
+        "null": "25097",
+        "top": [
+          {
+            "item": "2007-02-15T00:00:00.000",
+            "count": "395"
+          },
+          {
+            "item": "2007-02-20T00:00:00.000",
+            "count": "376"
+          },
+          {
+            "item": "2007-02-16T00:00:00.000",
+            "count": "351"
+          },
+          {
+            "item": "2007-02-14T00:00:00.000",
+            "count": "293"
+          },
+          {
+            "item": "2007-02-12T00:00:00.000",
+            "count": "255"
+          },
+          {
+            "item": "2022-02-18T00:00:00.000",
+            "count": "235"
+          },
+          {
+            "item": "2007-02-13T00:00:00.000",
+            "count": "225"
+          },
+          {
+            "item": "2023-02-21T00:00:00.000",
+            "count": "208"
+          },
+          {
+            "item": "2012-02-16T00:00:00.000",
+            "count": "206"
+          },
+          {
+            "item": "2012-08-16T00:00:00.000",
+            "count": "198"
+          },
+          {
+            "item": "2007-02-07T00:00:00.000",
+            "count": "186"
+          },
+          {
+            "item": "2024-02-21T00:00:00.000",
+            "count": "182"
+          },
+          {
+            "item": "2007-02-08T00:00:00.000",
+            "count": "172"
+          },
+          {
+            "item": "2012-02-15T00:00:00.000",
+            "count": "171"
+          },
+          {
+            "item": "2022-02-21T00:00:00.000",
+            "count": "168"
+          },
+          {
+            "item": "2017-02-21T00:00:00.000",
+            "count": "165"
+          },
+          {
+            "item": "2017-02-17T00:00:00.000",
+            "count": "161"
+          },
+          {
+            "item": "2024-02-20T00:00:00.000",
+            "count": "160"
+          },
+          {
+            "item": "2007-02-09T00:00:00.000",
+            "count": "159"
+          },
+          {
+            "item": "2023-02-17T00:00:00.000",
+            "count": "157"
+          }
+        ],
+        "smallest": "1997-02-07T00:00:00.000",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {
+        "view": "date"
+      }
+    },
+    {
+      "id": 622909454,
+      "name": "LATE_FILING_AMT",
+      "dataTypeName": "text",
+      "fieldName": "late_filing_amt",
+      "position": 33,
+      "renderTypeName": "text",
+      "tableColumnId": 38285913,
+      "width": 135,
+      "cachedContents": {
+        "non_null": "86588",
+        "largest": "99000",
+        "null": "1241",
+        "top": [
+          {
+            "item": "0",
+            "count": "27702"
+          },
+          {
+            "item": "34000",
+            "count": "1575"
+          },
+          {
+            "item": "46000",
+            "count": "1400"
+          },
+          {
+            "item": "3000",
+            "count": "1333"
+          },
+          {
+            "item": "6000",
+            "count": "1152"
+          },
+          {
+            "item": "1000",
+            "count": "1142"
+          },
+          {
+            "item": "12000",
+            "count": "1136"
+          },
+          {
+            "item": "250",
+            "count": "1043"
+          },
+          {
+            "item": "58000",
+            "count": "877"
+          },
+          {
+            "item": "1500",
+            "count": "803"
+          },
+          {
+            "item": "7000",
+            "count": "798"
+          },
+          {
+            "item": "2000",
+            "count": "770"
+          },
+          {
+            "item": "4000",
+            "count": "714"
+          },
+          {
+            "item": "10000",
+            "count": "707"
+          },
+          {
+            "item": "9000",
+            "count": "699"
+          },
+          {
+            "item": "5000",
+            "count": "683"
+          },
+          {
+            "item": "7250",
+            "count": "644"
+          },
+          {
+            "item": "11000",
+            "count": "621"
+          },
+          {
+            "item": "8000",
+            "count": "579"
+          },
+          {
+            "item": "500",
+            "count": "564"
+          }
+        ],
+        "smallest": "0",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909455,
+      "name": "FAILURE_TO_FILE_AMT",
+      "dataTypeName": "text",
+      "fieldName": "failure_to_file_amt",
+      "position": 34,
+      "renderTypeName": "text",
+      "tableColumnId": 38285914,
+      "width": 168,
+      "cachedContents": {
+        "non_null": "86599",
+        "largest": "99000",
+        "null": "1230",
+        "top": [
+          {
+            "item": "0",
+            "count": "48905"
+          },
+          {
+            "item": "1000",
+            "count": "6377"
+          },
+          {
+            "item": "5000",
+            "count": "5321"
+          },
+          {
+            "item": "2000",
+            "count": "4266"
+          },
+          {
+            "item": "10000",
+            "count": "2889"
+          },
+          {
+            "item": "15000",
+            "count": "2171"
+          },
+          {
+            "item": "6000",
+            "count": "1800"
+          },
+          {
+            "item": "3000",
+            "count": "1429"
+          },
+          {
+            "item": "20000",
+            "count": "1256"
+          },
+          {
+            "item": "12000",
+            "count": "1132"
+          },
+          {
+            "item": "7000",
+            "count": "1099"
+          },
+          {
+            "item": "16000",
+            "count": "970"
+          },
+          {
+            "item": "11000",
+            "count": "850"
+          },
+          {
+            "item": "4000",
+            "count": "747"
+          },
+          {
+            "item": "17000",
+            "count": "725"
+          },
+          {
+            "item": "46000",
+            "count": "464"
+          },
+          {
+            "item": "21000",
+            "count": "448"
+          },
+          {
+            "item": "8000",
+            "count": "433"
+          },
+          {
+            "item": "34000",
+            "count": "396"
+          },
+          {
+            "item": "58000",
+            "count": "310"
+          }
+        ],
+        "smallest": "0",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909456,
+      "name": "FAILURE_TO_CORRECT_AMT",
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "failure_to_correct_amt",
+      "position": 35,
+      "renderTypeName": "text",
+      "tableColumnId": 38285915,
+      "width": 191,
+      "cachedContents": {
+        "non_null": "86654",
+        "largest": "99600",
+        "null": "1175",
+        "top": [
+          {
+            "item": "0",
+            "count": "62338"
+          },
+          {
+            "item": "1000",
+            "count": "2669"
+          },
+          {
+            "item": "2000",
+            "count": "1764"
+          },
+          {
+            "item": "3000",
+            "count": "1460"
+          },
+          {
+            "item": "4000",
+            "count": "1196"
+          },
+          {
+            "item": "6000",
+            "count": "1093"
+          },
+          {
+            "item": "5000",
+            "count": "1064"
+          },
+          {
+            "item": "8000",
+            "count": "817"
+          },
+          {
+            "item": "9000",
+            "count": "718"
+          },
+          {
+            "item": "11000",
+            "count": "690"
+          },
+          {
+            "item": "7000",
+            "count": "677"
+          },
+          {
+            "item": "10000",
+            "count": "651"
+          },
+          {
+            "item": "12000",
+            "count": "595"
+          },
+          {
+            "item": "14000",
+            "count": "268"
+          },
+          {
+            "item": "17000",
+            "count": "233"
+          },
+          {
+            "item": "16000",
+            "count": "194"
+          },
+          {
+            "item": "13000",
+            "count": "184"
+          },
+          {
+            "item": "15000",
+            "count": "173"
+          },
+          {
+            "item": "18000",
+            "count": "169"
+          },
+          {
+            "item": "25000",
+            "count": "142"
+          }
+        ],
+        "smallest": "0",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909457,
+      "name": "COMMENTS",
+      "dataTypeName": "text",
+      "fieldName": "comments",
+      "position": 36,
+      "renderTypeName": "text",
+      "tableColumnId": 38285916,
+      "width": 196,
+      "cachedContents": {
+        "non_null": "23901",
+        "largest": "YESHIVA UNIVERSITY",
+        "null": "63928",
+        "top": [
+          {
+            "item": "N.Y.C.H.A",
+            "count": "447"
+          },
+          {
+            "item": "RESUBMISSION",
+            "count": "315"
+          },
+          {
+            "item": "ALTERNATIVE PROGRAM",
+            "count": "243"
+          },
+          {
+            "item": "DATA ENTERED BY RT",
+            "count": "197"
+          },
+          {
+            "item": "NEW YORK CITY HOUSING AUTHORITY",
+            "count": "176"
+          },
+          {
+            "item": "CITY OWNED",
+            "count": "150"
+          },
+          {
+            "item": "CITY OWNED NO PENALTY",
+            "count": "122"
+          },
+          {
+            "item": "AMENDED FILING: OWNER: MARTHA BRAZOBAN",
+            "count": "120"
+          },
+          {
+            "item": "ADDED TO FISP UNIVERSE 3/25/2015 (CAW)FIRST TEMP 2008",
+            "count": "58"
+          },
+          {
+            "item": "ADDED TO CYCLE 6",
+            "count": "40"
+          },
+          {
+            "item": "SUBSEQUENT",
+            "count": "38"
+          },
+          {
+            "item": "INITIALLY DATA ENTERED BY MBR",
+            "count": "36"
+          },
+          {
+            "item": "ADD TO FISP UNIVERSE 3/24/2015 (CAW)FIRST TEMP 2006",
+            "count": "32"
+          },
+          {
+            "item": "CITY OWNED NO PENALTYAMENDED FILING: RONNETTE RILEY ARCHITECT - RONNETTE RILEY",
+            "count": "31"
+          },
+          {
+            "item": "FIRST TIME FILING",
+            "count": "31"
+          },
+          {
+            "item": "INITIAL REPORT FILED 8/30/16 WAS REJECTED",
+            "count": "30"
+          },
+          {
+            "item": "NOT SUBJECT - 6 STORIES, APPROVED BY LARRY STELTER",
+            "count": "29"
+          },
+          {
+            "item": "MARTHA BRAZOBAN - DIRECTOR LL 11 UNIT (PHN# 212-306-2810)EMAIL: MARTHA.BRAZOBAN@NYCHA.NYC.GOV",
+            "count": "29"
+          },
+          {
+            "item": "(EMAIL) MARTHA.BRAZOBAN@NYCHA.NYC.GOV (NYCHA-DIRECTOR)",
+            "count": "28"
+          },
+          {
+            "item": "AMNESTY FILING",
+            "count": "28"
+          }
+        ],
+        "smallest": "01/21/08 REJECTED REPORT WAS MAILED BACK TO BARRY RUDOFSKY",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909458,
+      "name": "Exterior Wall Type(s)",
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "exterior_wall_type_s_",
+      "position": 37,
+      "renderTypeName": "text",
+      "tableColumnId": 163624197,
+      "cachedContents": {
+        "non_null": "67206",
+        "largest": "TERRA COTTA; STUCCO; OTHER; BRICK MASONRY",
+        "null": "20623",
+        "top": [
+          {
+            "item": "BRICK MASONRY",
+            "count": "17481"
+          },
+          {
+            "item": "OTHER",
+            "count": "11256"
+          },
+          {
+            "item": "MASONRY LOAD-BEARING WALL",
+            "count": "7684"
+          },
+          {
+            "item": "BRICK MASONRY; OTHER",
+            "count": "5275"
+          },
+          {
+            "item": "MASONRY CAVITY WALL",
+            "count": "3617"
+          },
+          {
+            "item": "BRICK MASONRY; TERRA COTTA",
+            "count": "2517"
+          },
+          {
+            "item": "STEEL FRAME",
+            "count": "1896"
+          },
+          {
+            "item": "BRICK MASONRY; TERRA COTTA; OTHER",
+            "count": "1308"
+          },
+          {
+            "item": "MASONRY LOAD-BEARING WALL; STEEL FRAME",
+            "count": "1022"
+          },
+          {
+            "item": "BRICK MASONRY; CONCRETE",
+            "count": "850"
+          },
+          {
+            "item": "BRICK MASONRY; CONCRETE BLOCK MASONRY",
+            "count": "709"
+          },
+          {
+            "item": "CONCRETE FRAME",
+            "count": "658"
+          },
+          {
+            "item": "BRICK MASONRY; STONE MARBLE",
+            "count": "646"
+          },
+          {
+            "item": "CONCRETE FRAME; MASONRY CAVITY WALL",
+            "count": "608"
+          },
+          {
+            "item": "BRICK MASONRY; OTHER; TERRA COTTA",
+            "count": "428"
+          },
+          {
+            "item": "BRICK MASONRY; STUCCO",
+            "count": "402"
+          },
+          {
+            "item": "CURTAIN WALL",
+            "count": "400"
+          },
+          {
+            "item": "OTHER; MASONRY LOAD-BEARING WALL",
+            "count": "332"
+          },
+          {
+            "item": "OTHER; BRICK MASONRY",
+            "count": "312"
+          },
+          {
+            "item": "STEEL FRAME; MASONRY LOAD-BEARING WALL",
+            "count": "291"
+          }
+        ],
+        "smallest": "BRICK MASONRY",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909459,
+      "name": "Exterior Wall Type Other Description",
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "exterior_wall_type_other_description",
+      "position": 38,
+      "renderTypeName": "text",
+      "tableColumnId": 163624198,
+      "cachedContents": {
+        "non_null": "22918",
+        "largest": "YELLOW FACE BRICK",
+        "null": "64911",
+        "top": [
+          {
+            "item": "SOLID MASONRY",
+            "count": "2407"
+          },
+          {
+            "item": "STONE",
+            "count": "2093"
+          },
+          {
+            "item": "LIMESTONE",
+            "count": "1759"
+          },
+          {
+            "item": "CAVITY MASONRY",
+            "count": "1146"
+          },
+          {
+            "item": "BRICK",
+            "count": "923"
+          },
+          {
+            "item": "SOLID",
+            "count": "544"
+          },
+          {
+            "item": "MASONRY",
+            "count": "540"
+          },
+          {
+            "item": "CAVITY WALL",
+            "count": "523"
+          },
+          {
+            "item": "BRICK MASONRY",
+            "count": "403"
+          },
+          {
+            "item": "CAVITY",
+            "count": "367"
+          },
+          {
+            "item": "SOLID WALL",
+            "count": "339"
+          },
+          {
+            "item": "Masonry Building with Steel Frame",
+            "count": "253"
+          },
+          {
+            "item": "DECORATIVE STONE",
+            "count": "247"
+          },
+          {
+            "item": "STEEL FRAME",
+            "count": "231"
+          },
+          {
+            "item": "BRICK CAVITY WALL",
+            "count": "226"
+          },
+          {
+            "item": "STEEL",
+            "count": "204"
+          },
+          {
+            "item": "EIFS",
+            "count": "182"
+          },
+          {
+            "item": "Brick Masonry",
+            "count": "181"
+          },
+          {
+            "item": "brick masonry",
+            "count": "173"
+          },
+          {
+            "item": "ALUMINUM",
+            "count": "172"
+          }
+        ],
+        "smallest": "?",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909460,
+      "name": "Exterior Wall Material(s)",
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "exterior_wall_material_s_",
+      "position": 39,
+      "renderTypeName": "text",
+      "tableColumnId": 163624199,
+      "cachedContents": {
+        "non_null": "67206",
+        "largest": "TERRA COTTA; STUCCO/EIFS; OTHER; MASONRY",
+        "null": "20623",
+        "top": [
+          {
+            "item": "MASONRY",
+            "count": "24970"
+          },
+          {
+            "item": "OTHER",
+            "count": "9135"
+          },
+          {
+            "item": "MASONRY; OTHER",
+            "count": "4261"
+          },
+          {
+            "item": "MASONRY; TERRA COTTA",
+            "count": "3066"
+          },
+          {
+            "item": "OTHER; MASONRY",
+            "count": "2541"
+          },
+          {
+            "item": "MASONRY; NATURAL STONE",
+            "count": "1824"
+          },
+          {
+            "item": "MASONRY; CONCRETE",
+            "count": "1173"
+          },
+          {
+            "item": "CONCRETE; MASONRY",
+            "count": "1079"
+          },
+          {
+            "item": "TERRA COTTA; MASONRY",
+            "count": "985"
+          },
+          {
+            "item": "MASONRY; NATURAL STONE; TERRA COTTA",
+            "count": "969"
+          },
+          {
+            "item": "MASONRY; TERRA COTTA; OTHER",
+            "count": "878"
+          },
+          {
+            "item": "MASONRY; STUCCO/EIFS",
+            "count": "876"
+          },
+          {
+            "item": "MASONRY; TERRA COTTA; NATURAL STONE",
+            "count": "641"
+          },
+          {
+            "item": "CONCRETE",
+            "count": "390"
+          },
+          {
+            "item": "NATURAL STONE; MASONRY",
+            "count": "379"
+          },
+          {
+            "item": "MASONRY; CAST STONE",
+            "count": "373"
+          },
+          {
+            "item": "MASONRY; OTHER; TERRA COTTA",
+            "count": "335"
+          },
+          {
+            "item": "OTHER; MASONRY; TERRA COTTA",
+            "count": "333"
+          },
+          {
+            "item": "OTHER; TERRA COTTA; MASONRY",
+            "count": "304"
+          },
+          {
+            "item": "CAST STONE; MASONRY",
+            "count": "271"
+          }
+        ],
+        "smallest": "CAST IRON",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    },
+    {
+      "id": 622909461,
+      "name": "Exterior Wall Material Other Description",
+      "dataTypeName": "text",
+      "description": "",
+      "fieldName": "exterior_wall_material_other_description",
+      "position": 40,
+      "renderTypeName": "text",
+      "tableColumnId": 163624200,
+      "cachedContents": {
+        "non_null": "3991",
+        "largest": "Zinc Rain Screen",
+        "null": "83838",
+        "top": [
+          {
+            "item": "BRICK",
+            "count": "403"
+          },
+          {
+            "item": "LIMESTONE",
+            "count": "221"
+          },
+          {
+            "item": "Limestone",
+            "count": "201"
+          },
+          {
+            "item": "Brick",
+            "count": "155"
+          },
+          {
+            "item": "BRICK MASONRY",
+            "count": "111"
+          },
+          {
+            "item": "brick",
+            "count": "107"
+          },
+          {
+            "item": "SOLID BRICK",
+            "count": "85"
+          },
+          {
+            "item": "STONE",
+            "count": "73"
+          },
+          {
+            "item": "Stone",
+            "count": "69"
+          },
+          {
+            "item": "Solid Brick Wall",
+            "count": "53"
+          },
+          {
+            "item": "precast concrete",
+            "count": "50"
+          },
+          {
+            "item": "limestone",
+            "count": "49"
+          },
+          {
+            "item": "EIFS",
+            "count": "49"
+          },
+          {
+            "item": "Stucco",
+            "count": "45"
+          },
+          {
+            "item": "Brick Masonry",
+            "count": "40"
+          },
+          {
+            "item": "Cavity brick wall",
+            "count": "40"
+          },
+          {
+            "item": "GRANITE",
+            "count": "39"
+          },
+          {
+            "item": "stone",
+            "count": "37"
+          },
+          {
+            "item": "Granite",
+            "count": "32"
+          },
+          {
+            "item": "Brownstone",
+            "count": "23"
+          }
+        ],
+        "smallest": ".",
+        "count": "87829",
+        "cardinality": "87829"
+      },
+      "format": {}
+    }
+  ],
+  "grants": [
+    {
+      "inherited": false,
+      "type": "viewer",
+      "flags": [
+        "public"
+      ]
+    }
+  ],
+  "metadata": {
+    "rdfSubject": "0",
+    "attachments": [
+      {
+        "filename": "DOB_NOW_Safety_Facades_Compliance_Filings_Data_Dictionary_2025_12_12.xlsx",
+        "assetId": "5248f214-2f4f-4352-aaa5-04623c8f38d8",
+        "name": "DOB_NOW_Safety_Facades_Compliance_Filings_Data_Dictionary.xlsx"
+      }
+    ],
+    "custom_fields": {
+      "Update": {
+        "Automation": "Yes",
+        "Date Made Public": "9/15/2016",
+        "Update Frequency": "Every weekday"
+      },
+      "Dataset Information": {
+        "Agency": "Department of Buildings (DOB)"
+      }
+    },
+    "rowLabel": "Fa\u00e7ade compliance filing.",
+    "availableDisplayTypes": [
+      "table",
+      "fatrow",
+      "page"
+    ],
+    "renderTypeConfig": {
+      "visible": {
+        "table": true
+      }
+    }
+  },
+  "owner": {
+    "id": "5fuc-pqz2",
+    "displayName": "NYC OpenData",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ]
+  },
+  "query": {},
+  "rights": [
+    "read"
+  ],
+  "tableAuthor": {
+    "id": "5fuc-pqz2",
+    "displayName": "NYC OpenData",
+    "profileImageUrlLarge": "/api/users/5fuc-pqz2/profile_images/LARGE",
+    "profileImageUrlMedium": "/api/users/5fuc-pqz2/profile_images/THUMB",
+    "profileImageUrlSmall": "/api/users/5fuc-pqz2/profile_images/TINY",
+    "screenName": "NYC OpenData",
+    "type": "interactive",
+    "flags": [
+      "acceptedEula",
+      "mayBeStoriesCoOwner"
+    ]
+  },
+  "tags": [
+    "dob",
+    "buildings",
+    "now",
+    "facades",
+    "compliance",
+    "filings",
+    "2018od4a-video"
+  ],
+  "flags": [
+    "default",
+    "ownerMayBeContacted",
+    "restorable",
+    "restorePossibleForType"
+  ]
+}
