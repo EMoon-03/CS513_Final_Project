@@ -142,6 +142,7 @@ the 40-row samples of the three raw files).
 10. "I need to present these findings onto the slides... please help me add the findings and data onto them (use speaker notes). Add more actual bullet points of concise summaries/ ideas too based on our conclusion for our stuff"
 11. "We are using this github repo: https://github.com/EMoon-03/CS513_Final_Project/tree/main/CS513_Final_Project"
 12. "New update of https://github.com/EMoon-03/CS513_Final_Project (I need better speaker notes)"
+13. "Make the formal similar to Presentation 1 too....retain speaker notes too tho"
 
 **Context given to the AI:** the team repo, the team slide deck, and the
 modeling table. The notebooks were first run on two earlier builds of the table

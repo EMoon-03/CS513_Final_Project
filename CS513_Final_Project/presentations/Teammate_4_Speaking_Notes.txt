@@ -2,7 +2,7 @@ Edward Moon | 20044852 | Teammate 4
 Speaking notes for presentations/Teammate_4_Presentation.pptx (slides 16 to 21 of the team deck)
 Total: 5 minutes 00 seconds, about 718 words. The same text is in each slide's speaker notes.
 
-Slide 16 — Perceptron, neural network and boosting (55 seconds)
+Slide 16 (55 seconds)
 Thank you, Sneh. I trained three more models on the same table and the same held-out buildings.
 
 The first is a perceptron. It has one layer and no hidden units, so it can only draw a single straight boundary between Unsafe and everything else. On the full feature set its ROC AUC is 0.637.
@@ -13,7 +13,7 @@ The third is AdaBoost. It grows small trees one after another, and each tree con
 
 So the neural network is my strongest model, and it is the one I carry forward.
 
-Slide 17 — Neural network and boosting, up close (50 seconds)
+Slide 17 (50 seconds)
 I checked three settings. Each one used cross-validation on the training buildings only, so the test set was never used for tuning.
 
 First, network size. One layer of 32 units and two layers of 64 and 32 differ by only 0.005. A bigger network is not what limits us.
@@ -24,7 +24,7 @@ Third, boosting rounds. AdaBoost is still improving at 400 trees, but only by 0.
 
 In practice, if we reviewed only the riskiest fifth of filings by the network's score, we would find 50.8 percent of the Unsafe ones.
 
-Slide 18 — Did the extra data help? (70 seconds)
+Slide 18 (70 seconds)
 This slide answers our question: did the extra data help? Yes.
 
 Read each row from left to right. The first column uses the filing alone. The second adds PLUTO building details. The third adds earlier violations. Every model ends higher than it started, and most of the gain comes from PLUTO.
@@ -35,7 +35,7 @@ My neural network is second at 0.779, ahead of both single trees. The simple bas
 
 One caution. The published model's 0.766 was measured on a different split. The fair comparison is our own first column against the other two.
 
-Slide 19 — What we found (50 seconds)
+Slide 19 (50 seconds)
 Here is what we found, in plain terms.
 
 We studied 53,501 inspection filings from 15,795 buildings. About 23 percent were rated Unsafe.
@@ -48,7 +48,7 @@ The strongest warning sign is history. About 7 in 10 filings with a prior Unsafe
 
 For the city, that means a shortlist. Reviewing the riskiest fifth of filings finds 56 percent of the Unsafe cases. Reviewing 46 percent finds 80 percent of them.
 
-Slide 20 — Beyond class, limits and next steps (65 seconds)
+Slide 20 (65 seconds)
 I also tried three techniques beyond the course, all on the neural network.
 
 SMOTE adds synthetic Unsafe filings to the training data. It raised recall from 38.8 to 57.9 percent, but ROC AUC fell from 0.779 to 0.756. The ranking got worse, so we left it out.
@@ -61,7 +61,7 @@ On limits: the rating is an engineer's judgment, only buildings that filed are i
 
 Our next step is to test on the next inspection cycle. The model's job is to say where to look first. The engineer's rating stays the final decision.
 
-Slide 21 — References (10 seconds)
+Slide 21 (10 seconds)
 These are our sources. All three datasets are public on NYC Open Data, and our use of AI tools is disclosed in the repository.
 
 Thank you. We are happy to take questions.
