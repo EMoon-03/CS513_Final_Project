@@ -1,7 +1,5 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : Sneh
-# Last Name   : Nada
-# Id          : 20047008
+# Maintainer  : Shared project configuration
 # Purpose     : One place for every setting the team shares: paths, the random
 #               seed, dataset IDs and the column names of the raw files.
 #
