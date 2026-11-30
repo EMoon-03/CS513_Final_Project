@@ -1,7 +1,7 @@
 """Regression checks for label and history leakage; no synthetic scores reported.
 
 """
-# Course: CS 513; First Name: Sneh; Last Name: Nada; ID: 20047008.
+# Course: CS 513; shared data and split regression checks.
 import unittest
 from unittest.mock import patch
 

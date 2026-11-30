@@ -1,7 +1,5 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : Sneh
-# Last Name   : Nada
-# Id          : 20047008
+# Maintainer  : Data preparation owner (Teammate 2)
 # Purpose     : Join the three raw files into ONE modeling table with one row
 #               per initial facade filing: data/processed/facade_table.csv.
 #               Usage:  python -m src.build_table
