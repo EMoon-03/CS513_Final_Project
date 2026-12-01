@@ -1,7 +1,5 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : <fill in>
-# Last Name   : <fill in>
-# Id          : <fill in>
+# Maintainer  : Pedro Correa (Teammate 2)
 # Purpose     : Download the three raw files from NYC Open Data into data/raw/.
 #               Usage:  python -m src.download_data            (all three)
 #                       python -m src.download_data facades    (just one)
