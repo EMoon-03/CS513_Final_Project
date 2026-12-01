@@ -122,6 +122,22 @@ The checked-in results use the November 29, 2026 downloads: 87,829 facade rows,
 858,312 PLUTO rows and 1,847,310 ECB rows. The modeling table contains 53,501
 filings from 15,795 buildings. Live downloads may change the results.
 
+### Data snapshot (November 29, 2026)
+
+`results/data_bundle/` holds the data behind the checked-in results, so the
+table can be rebuilt without a live download: every facade filing, plus only
+the PLUTO lots (13,088) and ECB violations (384,224) that belong to the
+project's buildings. `results/samples/` holds the first 40 rows of each raw
+file. To rebuild the modeling table from the snapshot:
+
+```bash
+python -c "import gzip, shutil, pathlib; raw = pathlib.Path('data/raw'); raw.mkdir(parents=True, exist_ok=True); [shutil.copyfileobj(gzip.open(f'results/data_bundle/{n}.csv.gz', 'rb'), open(raw / f'{n}.csv', 'wb')) for n in ('facades', 'pluto', 'ecb')]"
+python -m src.build_table
+```
+
+This gives the same 53,501 filings and the same values as the table used for
+the results.
+
 ## Shared fixes required for these experiments
 
 The verified wall source fields are `exterior_wall_type_s_` and
