@@ -127,6 +127,7 @@ deck, the project plan and the syllabus schedule.
 18. "Remove the unneccessary details"
 19. "We use this project as our repo. Replace any files here with mine here" (with a zip of `main` attached)
 20. "Remove older copies of the deck with my files here as Teammate 4....any old files corresponding to Teammate 4 in the original repo"
+21. "Clean my part as teammate 4 again please so it's coherent for our presentation today...with exception of Teammate 2 yet....my part only please...."
 
 **Context given to the AI:** the team repo, the team slide deck, and the
 modeling table. The notebooks were first run on two earlier builds of the table

@@ -90,7 +90,8 @@ AdaBoost and 0.6368 for the perceptron. At the default 0.5 cut-off the network's
 Unsafe recall is 38.8% and precision is 71.2%. Its highest-risk 20% of filings
 contains 50.8% of the Unsafe holdout cases. SMOTE raises recall to 57.9% at the
 0.5 cut-off but lowers ROC AUC to 0.7564, so it is left out. SHAP shows that
-prior status moves the network's score most.
+the prior rating moves the network's score most, which agrees with the tree
+models' permutation importance.
 
 ### Teammate 4 files
 

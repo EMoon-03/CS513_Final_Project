@@ -1,4 +1,4 @@
-Look at the riskiest,Filings flagged,Unsafe caught,Recall,Precision
+Highest-risk share,Filings reviewed,Unsafe included,Recall,Precision
 5%,535,481,0.19568755085435313,0.8990654205607477
 10%,1071,831,0.338079739625712,0.7759103641456583
 20%,2141,1248,0.5077298616761595,0.5829051844932275

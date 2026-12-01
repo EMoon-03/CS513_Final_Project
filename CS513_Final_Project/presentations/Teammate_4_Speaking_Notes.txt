@@ -1,9 +1,9 @@
 Edward Moon | 20044852 | Teammate 4
 
 Slide 16 (55 seconds)
-Thank you, Sneh. I trained three more models on the same table and the same held-out buildings.
+Thank you, Sneh. I trained three more models on the same table, the same three feature stages and the same held-out buildings.
 
-The first is a perceptron. It has one layer and no hidden units, so it can only draw a single straight boundary between Unsafe and everything else. On the full feature set its ROC AUC is 0.637.
+The first is a perceptron. It has one layer and no hidden units, so it can only draw a single straight boundary between Unsafe and everything else. With all features its ROC AUC is 0.637.
 
 The second is a neural network with two hidden layers, of 64 and 32 units. It scores 0.779. That gap of about 0.14 is what the hidden layers add. It tells us the patterns in this data are not a straight line.
 
@@ -11,23 +11,23 @@ The third is AdaBoost. It grows small trees one after another, and each tree con
 
 So the neural network is my strongest model, and it is the one I carry forward.
 
-Slide 17 (35 seconds)
+Slide 17 (40 seconds)
 I checked three settings with cross-validation on the training buildings only, so the test set was never used for tuning. All three are on the slide, so I will highlight one.
 
 The learning rate is the size of each gradient-descent step. 0.001 scored best. At 0.1 the steps are too large, training overshoots, and the score falls to about 0.74. Network size and extra boosting rounds made little difference.
 
-In practice, if we reviewed only the riskiest fifth of filings by the network's score, we would find 50.8 percent of the Unsafe ones.
+In practice, the highest-risk fifth of filings by the network's score contains 50.8 percent of the Unsafe ones. Sneh's forest reached 55.7 percent with the same review budget.
 
 Slide 18 (70 seconds)
 This slide answers our question: did the extra data help? Yes.
 
 Read each row from left to right. The first column uses the filing alone. The second adds PLUTO building details. The third adds earlier violations. Every model ends higher than it started, and most of the gain comes from PLUTO.
 
-Random Forest is the best model. It rises from 0.758 to 0.810 with building details, and to 0.816 with violation history. At the default cut-off it catches 56 percent of Unsafe filings, and 63 percent of what it flags is Unsafe.
+Random Forest is the best model. It rises from 0.758 to 0.810 with building details, and to 0.816 with violation history. At the default decision rule it catches 56 percent of Unsafe filings, and 63 percent of what it flags is Unsafe.
 
 My neural network is second at 0.779, ahead of both single trees. The simple baseline, repeating the prior rating, scores 0.574, so every model beats it clearly.
 
-One caution. The published model's 0.766 was measured on a different split. The fair comparison is our own first column against the other two.
+As Alessandro said at the start, the published model's 0.766 was measured on a different split. The fair comparison is our own first column against the other two.
 
 Slide 19 (50 seconds)
 Here is what we found, in plain terms.
@@ -38,16 +38,16 @@ Pick one Unsafe filing and one other filing at random. Random Forest ranks the U
 
 Building details such as age, height and size gave the biggest improvement.
 
-The strongest warning sign is history. About 7 in 10 filings with a prior Unsafe status were rated Unsafe again, against about 1 in 7 after a prior Safe status.
+The strongest warning sign is history. About 7 in 10 filings with a prior Unsafe rating were rated Unsafe again, against about 1 in 7 after a prior Safe rating.
 
-For the city, that means a shortlist. Reviewing the riskiest fifth of filings finds 56 percent of the Unsafe cases. Reviewing 46 percent finds 80 percent of them.
+For the city, that means a shortlist. Reviewing the highest-risk fifth of filings finds 56 percent of the Unsafe cases. Reviewing 46 percent finds 80 percent of them.
 
-Slide 20 (55 seconds)
+Slide 20 (60 seconds)
 I also tried two techniques beyond the course, both on the neural network.
 
 The first is SMOTE. It adds synthetic Unsafe filings to the training data so the two classes are the same size. Recall rose from 38.8 to 57.9 percent, but ROC AUC fell from 0.779 to 0.756. The ranking got worse, so we left it out.
 
-The second is SHAP. It breaks one filing's score into a push up or down from each input. A prior Safe status lowers risk the most.
+The second is SHAP. It breaks one filing's score into a push up or down from each input. A prior Safe rating lowers risk the most. That agrees with Alessandro's Naive Bayes and Sneh's permutation check, where the prior rating also came first.
 
 On limits: the rating is an engineer's judgment, only buildings that filed are in the data, PLUTO describes buildings as they are today, and the model finds patterns, not causes.
 
@@ -81,14 +81,11 @@ AdaBoost here adds very shallow trees and keeps reweighting the hardest filings.
 Is the gap between 0.816 and 0.779 real?
 It is one split, with 10,706 test filings from 3,159 buildings. We did not compute confidence intervals. Bootstrapping the test buildings would be the way to check.
 
-Why did kNN drop when violations were added?
-kNN gives every input equal say in the distance. Several noisy count columns push similar buildings apart. Trees can ignore a weak input, and kNN cannot.
-
 Are all rows from the same run?
-The tree, neural network and AdaBoost rows are from the November 29 table. The Naive Bayes, logistic regression and kNN rows are the figures from the team deck's earlier run.
+The tree, neural network and AdaBoost rows are from the November 29 table. The Naive Bayes, logistic regression and kNN rows are the figures reported in the team deck's earlier run.
 
 If prior Unsafe is so strong, why not just use that rule?
-It is right when it fires, but it rarely fires. Only about 5 percent of filings have a prior Unsafe status, so the rule alone scores 0.574.
+It is right when it fires, but it rarely fires. Only about 5 percent of filings have a prior Unsafe rating, so the rule alone scores 0.574.
 
 Would this work on next cycle's inspections?
 We have not tested that. We held out buildings, not future years. Testing on a later cycle is our first next step.
@@ -102,8 +99,8 @@ The synthetic filings are blends of real ones, and most of our inputs are yes or
 Does SHAP tell you what causes an Unsafe rating?
 No. It shows what the network relies on. We averaged it over 300 test filings using the model-agnostic permutation method.
 
-Did you try lowering the cut-off instead of using SMOTE?
-We did not make cut-off tuning part of this project. We report the ranking instead. The network's riskiest 20 percent of filings hold 50.8 percent of the Unsafe ones, and the riskiest 30 percent hold 61.7 percent. The agency would choose the cut-off from how many inspections it can do.
+Did you try lowering the decision threshold instead of using SMOTE?
+We did not make threshold tuning part of this project. We report the ranking instead. The network's highest-risk 20 percent of filings contain 50.8 percent of the Unsafe ones, and the highest-risk 30 percent contain 61.7 percent. The agency would choose the threshold from how many inspections it can do.
 
 Where are the prompts and the code?
 In the team repository. The AI prompt log is in the docs folder, and each notebook header says which code was AI-generated.

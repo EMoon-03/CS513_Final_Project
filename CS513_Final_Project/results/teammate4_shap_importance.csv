@@ -1,13 +1,13 @@
 input,mean_abs_shap
-Prior status: Safe,0.06296489130136604
-Prior status: No prior result,0.04461994282383934
+Prior rating: Safe,0.06296489130136604
+Prior rating: No prior result,0.04461994282383934
 Ever altered,0.03390085461065335
-Prior status: Unsafe,0.03211423363430878
+Prior rating: Unsafe,0.03211423363430878
 Building age,0.02939876601893454
 Years since alteration: not recorded,0.028074585487949003
 Years since last violation,0.02773509646767308
 Units,0.017692571246127838
-Prior status: SWARMP,0.01737238597354861
+Prior rating: SWARMP,0.01737238597354861
 Floors,0.017243534005473505
 Wall material: Terra cotta,0.015270407595593817
 Wall type: Other,0.015010219546503632

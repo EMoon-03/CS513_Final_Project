@@ -84,8 +84,8 @@ def test_scores(search, step=STEP3, df=None):
 
 
 def inspection_table(y_true, y_score, shares=(0.05, 0.10, 0.20, 0.30, 0.50)):
-    """If the city looked at only the riskiest X% of filings first, how many
-    of the Unsafe ones would it catch?"""
+    """How many of the Unsafe filings fall in the highest-risk X% of filings,
+    ranked by the model's score?"""
     order = np.argsort(-np.asarray(y_score), kind="stable")
     y = np.asarray(y_true)[order]
     total = y.sum()
@@ -93,11 +93,11 @@ def inspection_table(y_true, y_score, shares=(0.05, 0.10, 0.20, 0.30, 0.50)):
     for share in shares:
         k = max(1, int(round(len(y) * share)))
         caught = int(y[:k].sum())
-        rows.append({"Look at the riskiest": f"{share:.0%}", "Filings flagged": k,
-                     "Unsafe caught": caught,
+        rows.append({"Highest-risk share": f"{share:.0%}", "Filings reviewed": k,
+                     "Unsafe included": caught,
                      "Recall": caught / total if total else np.nan,
                      "Precision": caught / k})
-    return pd.DataFrame(rows).set_index("Look at the riskiest")
+    return pd.DataFrame(rows).set_index("Highest-risk share")
 
 
 def sweep(estimator, param, values, kind="scaled", step=STEP3, df=None):
@@ -191,7 +191,7 @@ def confusion(y_true, y_pred, title):
 # ---------------------------------------------------------------------------
 # Plain names for the SHAP charts
 # ---------------------------------------------------------------------------
-LABELS = {"f_cycle": "Cycle", "f_borough": "Borough", "f_prior_status": "Prior status",
+LABELS = {"f_cycle": "Cycle", "f_borough": "Borough", "f_prior_status": "Prior rating",
           "f_wall": "Wall type", "f_mat": "Wall material",
           "p_age_at_filing": "Building age", "p_numfloors": "Floors",
           "p_bldgarea": "Floor area", "p_unitstotal": "Units",
@@ -205,7 +205,7 @@ KEEP_CASE = {"swarmp": "SWARMP", "eifs": "EIFS"}
 
 
 def plain_name(name):
-    """Turn a column name such as f_prior_status_SAFE into 'Prior status: Safe'."""
+    """Turn a column name such as f_prior_status_SAFE into 'Prior rating: Safe'."""
     name = name.split("__", 1)[-1]
     if name.startswith("missingindicator_"):
         return plain_name(name.replace("missingindicator_", "")) + ": not recorded"
