@@ -6,9 +6,9 @@ an initial NYC facade filing receives an Unsafe rating?
 ## Team presentation and report
 
 Use [Team Presentation](presentations/Team_Presentation.pptx) for the combined
-presentation. [Edward Moon's section deck](presentations/Teammate_4_Presentation.pptx)
-and its speaking notes are the versions from commit `37d97b6`. The other
-individual section decks and speaking notes also live alongside the team deck.
+presentation. Slides 22–34 walk through the shared pipeline, each model,
+the baselines, and the SMOTE experiment using the verified results. Individual
+speaking notes live alongside the team deck.
 [Pedro Correa's Teammate 2 notes](presentations/Teammate_2_Speaking_Notes.txt)
 cover data preparation and kNN on slides 7–11.
 The [team report](notebooks/00_final_report.ipynb) uses the shared November 29
@@ -54,7 +54,7 @@ contains 55.7% of the Unsafe holdout cases.
 
 - `notebooks/03_decision_tree.ipynb`: executed models, tuning, diagrams and interpretation.
 - `notebooks/00_final_report.ipynb`: the tree-model section added to the original team template.
-- `presentations/Teammate_3_Presentation.pptx`: four verified slides with editable diagrams/chart and speaker notes.
+- `presentations/Team_Presentation.pptx`: combined deck with tree results and code walkthroughs.
 - `presentations/Teammate_3_Speaking_Notes.txt`: five-minute script and questions.
 - `results/Teammate_3_Report.html`: measured results, explanations, references and limitations.
 - `results/tree_results.csv` and `comparison_table.csv`: nine tree model/feature configurations.
