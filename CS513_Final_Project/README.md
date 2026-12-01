@@ -9,6 +9,8 @@ Use [Team Presentation](presentations/Team_Presentation.pptx) for the combined
 presentation. [Edward Moon's section deck](presentations/Teammate_4_Presentation.pptx)
 and its speaking notes are the versions from commit `37d97b6`. The other
 individual section decks and speaking notes also live alongside the team deck.
+[Pedro Correa's Teammate 2 notes](presentations/Teammate_2_Speaking_Notes.txt)
+cover data preparation and kNN on slides 7–11.
 The [team report](notebooks/00_final_report.ipynb) uses the shared November 29
 snapshot. The combined slides preserve an earlier run of the analysis. For
 the verified tree run, the report gives CART an AUC of 0.7652 and Random Forest
