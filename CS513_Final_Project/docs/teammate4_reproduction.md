@@ -115,8 +115,8 @@ These checks were run on Linux. The Windows and macOS steps use the same command
 
 ## Not covered
 
-- The Naive Bayes, logistic regression and kNN figures on the comparison slide come from the team's earlier data build and were not rerun here.
-- The "repeat prior rating" baseline (0.574) is not computed by notebooks 04 or 06.
+- The Naive Bayes, logistic regression and kNN figures on the comparison slide come from notebooks 01 and 02, not from this contribution.
+- The "repeat prior rating" baseline (0.574) is computed in `notebooks/07_baselines_and_forest_smote.ipynb`, not in notebooks 04 or 06.
 - No test on a later inspection cycle, and no confidence intervals.
 
 ## AI disclosure

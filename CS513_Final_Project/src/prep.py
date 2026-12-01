@@ -1,7 +1,7 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : <fill in>
-# Last Name   : <fill in>
-# Id          : <fill in>
+# First Name  : Edward
+# Last Name   : Moon
+# Id          : 20044852
 # Purpose     : The shared split and data preparation. Every model uses these
 #               functions, so every model sees the same rows and the same
 #               features. Do not write your own version in a notebook.

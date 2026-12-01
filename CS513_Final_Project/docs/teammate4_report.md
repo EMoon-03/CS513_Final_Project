@@ -54,7 +54,7 @@ Holdout ROC AUC by feature stage, with recall and precision for the Unsafe class
 
 On all features, Random Forest (0.816, Teammate 3) is ahead of the neural network (0.779). The network is ahead of both single trees (CART 0.765, entropy tree 0.771), and AdaBoost (0.764) is level with CART. SHAP agrees with the tree models' permutation importance, which also ranks the prior rating first.
 
-The comparison slide also lists Naive Bayes, logistic regression and kNN. Those figures come from the team's earlier data build and are not reproduced in this contribution.
+The comparison slide also lists Naive Bayes, logistic regression and kNN. Those models are run by Teammates 1 and 2 on the same November 29 table, and their scores are in `results/comparison_table.csv`.
 
 ## Limitations
 
@@ -67,6 +67,7 @@ The comparison slide also lists Naive Bayes, logistic regression and kNN. Those 
 
 ## Files
 
+- `presentations/Team_Presentation.pptx`: slides 16 to 21, with the Teammate 4 code in the appendix.
 - `notebooks/04_neural_network.ipynb`: the three models, the tuning sweeps and the practical-performance table.
 - `notebooks/06_smote_shap.ipynb`: SMOTE and SHAP on the network.
 - `src/teammate4.py`: helpers used only by these two notebooks.

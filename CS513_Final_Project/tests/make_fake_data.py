@@ -1,7 +1,7 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : <fill in>
-# Last Name   : <fill in>
-# Id          : <fill in>
+# First Name  : Edward
+# Last Name   : Moon
+# Id          : 20044852
 # Purpose     : Write small FAKE raw files in the layout config.py expects, so
 #               the pipeline can be tested before the real downloads finish.
 #               Nothing in these files is real. Never report results from them.

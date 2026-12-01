@@ -1,0 +1,9 @@
+{
+  "table_sha256": "2c1edf1492b66967017da69d0cf4fa2aae7536a9a8742f2f00b029f340a5591d",
+  "rows": 53501,
+  "buildings": 15795,
+  "test_rows": 10706,
+  "test_unsafe": 2458,
+  "snapshot_checks_pass": false,
+  "sklearn": "1.6.1"
+}

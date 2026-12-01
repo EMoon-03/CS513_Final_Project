@@ -1,7 +1,7 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : <fill in>
-# Last Name   : <fill in>
-# Id          : <fill in>
+# First Name  : Edward
+# Last Name   : Moon
+# Id          : 20044852
 # Purpose     : The shared scoring code. `run_feature_steps` trains one model on
 #               the three feature steps with the same split, the same tuning
 #               and the same metrics, and writes one row per step to

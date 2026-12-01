@@ -1,0 +1,3 @@
+model,reviewed,unsafe_captured,capture_rate
+Naive Bayes,2142,1046,0.4255492270138324
+Logistic Regression,2142,1076,0.4377542717656631
