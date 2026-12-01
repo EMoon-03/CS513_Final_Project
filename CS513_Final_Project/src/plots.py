@@ -1,7 +1,6 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : <fill in>
-# Last Name   : <fill in>
-# Id          : <fill in>
+# First Name  : Edward
+# Last Name   : Moon
 # Purpose     : One look for every chart in the project, so the slides match.
 #               The four series colors were checked for colorblind safety.
 #

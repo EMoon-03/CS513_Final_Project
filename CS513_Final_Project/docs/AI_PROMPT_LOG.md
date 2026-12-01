@@ -98,13 +98,12 @@ deck, the project plan and the syllabus schedule.
   (new helpers for those two notebooks), `results/teammate4_*.csv`,
   `results/cv_neural_network_*.csv`, `results/cv_perceptron_*.csv`,
   `results/cv_boosting_adaboost_*.csv`, nine added rows in
-  `results/comparison_table.csv`, `presentations/Teammate_4_Presentation.pptx`,
+  `results/comparison_table.csv`, slides 16 to 21 of
+  `presentations/Team_Presentation.pptx`,
   `presentations/Teammate_4_Speaking_Notes.txt`, `requirements-teammate4-lock.txt`,
   `docs/teammate4_report.md`, `docs/teammate4_reproduction.md`, and the project
-  overview and Teammate 4 section of `README.md`. The unrun Teammate 4 starter
-  `notebooks/05_comparison.ipynb` was removed, and two lines in
-  `notebooks/00_final_report.ipynb` that pointed to it now point to notebooks
-  04 and 06. No shared file in `src/` was changed.
+  overview and Teammate 4 section of `README.md`. The unrun Teammate 4 starter for the comparison notebook was removed; the
+  baselines now live in `notebooks/07_baselines_and_forest_smote.ipynb`. No shared file in `src/` was changed.
 
 **Prompts (in order):**
 
@@ -143,6 +142,7 @@ deck, the project plan and the syllabus schedule.
 32. "give me the report and reproduction again for any general computer"
 33. "for the beyond class, limit, and next steps....remove the next steps please"
 34. "add my files to main and remove any old copies too....also recheck everything so that everything is coherent and clear and well-organized as one unit"
+35. "Fix all of these please" (followed by the list of open items from the recheck of the merged `main`: Teammate 4 slide edits, speaker notes, class-technique wording, the AI line on slide 21, unrun notebooks, placeholders and stale references)
 
 Questions asked on December 1 that changed no file are not listed.
 

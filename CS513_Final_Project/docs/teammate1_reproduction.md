@@ -1,6 +1,6 @@
 # Teammate 1 — Reproduction and AI disclosure
 
-The November 30 team presentation reports these AUCs; they are not independently reproduced on the November 29 snapshot by this contribution.
+The earlier team presentation reported the AUCs below. They are superseded by the November 29 reproduction described at the end of this file and in `teammate1_report.md`.
 
 | Model | Filings | + PLUTO | + Violations |
 |---|---:|---:|---:|
@@ -20,3 +20,10 @@ The subsequent integration run used the matching November 29 raw files and a
 fresh table rebuild with scikit-learn 1.6.1. The snapshot guard passed, and the
 six verified model rows were merged into the shared comparison. See
 `teammate1_report.md` for the reproduced values.
+
+The checked-in outputs of `notebooks/01_naive_bayes.ipynb` and the files in
+`results/teammate1/` come from a December 1 run on a rebuild of the November 29
+table (53,501 rows, 10,706 test rows, scikit-learn 1.6.1). Its scores equal the
+integration run's. The full raw downloads were not present in that environment,
+so `snapshot_checks_pass` in `results/teammate1/provenance.json` reads false;
+the table's row counts, building split and scores match the audited build.

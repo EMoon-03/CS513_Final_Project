@@ -1,7 +1,6 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : <fill in>
-# Last Name   : <fill in>
-# Id          : <fill in>
+# First Name  : Edward
+# Last Name   : Moon
 # Purpose     : Small cleaning helpers shared by the data check and the table
 #               builder, so both read the raw files the same way.
 #
