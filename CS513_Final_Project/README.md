@@ -28,12 +28,14 @@ building is in both training and testing.
 
 | Part | Member | Work | Code | Slides | Write-up |
 |---|---|---|---|---|---|
-| 1 | Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` | `presentations/Teammate_1_Presentation.pptx` | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
-| 2 | Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` | | |
-| 3 | Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` | `presentations/Teammate_3_Presentation.pptx` | `results/Teammate_3_Report.html` |
-| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SMOTE, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_smote_shap.ipynb`, `src/teammate4.py` | `presentations/Teammate_4_Presentation.pptx` | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
+| 1 | Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` | 1–6 | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
+| 2 | Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` | 7–11 | `presentations/Teammate_2_Speaking_Notes.txt` |
+| 3 | Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` | 12–15 | `results/Teammate_3_Report.html` |
+| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SMOTE, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_smote_shap.ipynb`, `src/teammate4.py` | 16–21 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
 
-Each `presentations/` deck has a matching `Teammate_N_Speaking_Notes.txt`.
+The [team PowerPoint](presentations/Team_Presentation.pptx) is the combined
+deck. Its appendix walks through the shared pipeline, each model, and the
+supplementary experiments. Individual speaking notes live alongside it.
 
 ## Results on the held-out buildings
 
@@ -48,6 +50,10 @@ November 29 table:
 | CART | 0.751 | 0.766 | 0.765 | Sneh Nada |
 | AdaBoost | 0.707 | 0.753 | 0.764 | Edward Moon |
 | Perceptron | 0.599 | 0.620 | 0.637 | Edward Moon |
+| Naive Bayes | 0.690 | 0.685 | 0.708 | Alessandro Koufos |
+| Logistic regression | 0.709 | 0.726 | 0.731 | Alessandro Koufos |
+| kNN (uniform) | 0.725 | 0.742 | 0.736 | Pedro Correa |
+| kNN (distance-weighted) | 0.732 | 0.790 | 0.761 | Pedro Correa |
 
 Random Forest is the best model, and the added data helps: most of the gain
 comes with PLUTO. Naive Bayes and logistic regression results are reported in
@@ -56,9 +62,9 @@ comes with PLUTO. Naive Bayes and logistic regression results are reported in
 ## Repository layout
 
 - `src/`: shared code to download the data, check it, build the modeling table, prepare features and evaluate models. `src/teammate4.py` holds helpers for notebooks 04 and 06 only.
-- `notebooks/`: one notebook per part, plus `00_final_report.ipynb`, the team report template.
+- `notebooks/`: model notebooks and the executed team report, `00_final_report.ipynb`. Notebook 07 contains the simple baselines and the supplementary Random Forest SMOTE experiment.
 - `results/`: saved scores, cross-validation fold scores, predictions and the data audit files.
-- `presentations/`: slides and speaking notes for each part.
+- `presentations/`: the team deck and individual speaking notes.
 - `docs/`: written reports, reproduction guides and `AI_PROMPT_LOG.md`, the AI disclosure.
 - `tests/`: unit tests for the data rules, with a small generated fixture.
 - `config.py`, `requirements.txt` and the two `requirements-teammate*-lock.txt` files: settings and package versions.
@@ -87,7 +93,7 @@ contains 55.7% of the Unsafe holdout cases.
 
 - `notebooks/03_decision_tree.ipynb`: executed models, tuning, diagrams and interpretation.
 - `notebooks/00_final_report.ipynb`: the tree-model section added to the original team template.
-- `presentations/Teammate_3_Presentation.pptx`: four verified slides with editable diagrams/chart and speaker notes.
+- `presentations/Team_Presentation.pptx`: verified tree slides in the combined deck.
 - `presentations/Teammate_3_Speaking_Notes.txt`: five-minute script and questions.
 - `results/Teammate_3_Report.html`: measured results, explanations, references and limitations.
 - `results/tree_results.csv` and `comparison_table.csv`: nine tree model/feature configurations.
@@ -162,7 +168,7 @@ models' permutation importance.
 - `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
 - `notebooks/06_smote_shap.ipynb`: SMOTE and SHAP on the network, with conclusions.
 - `src/teammate4.py`: helpers used only by these two notebooks.
-- `presentations/Teammate_4_Presentation.pptx`: slides 16 to 21 of the team deck with talking points in the speaker notes, followed by an appendix with the complete Teammate 4 source code (A: notebook 04, B: notebook 06, C: `src/teammate4.py`).
+- `presentations/Team_Presentation.pptx`: slides 16–21 cover the comparison and Teammate 4 methods. The appendix points to the source in notebooks 04 and 06 and `src/teammate4.py`.
 - `presentations/Teammate_4_Speaking_Notes.txt`: the full spoken script as plain text.
 - `results/teammate4_results.csv`: nine model and feature-set rows (also added to `comparison_table.csv`).
 - `results/cv_neural_network_*.csv`, `cv_perceptron_*.csv` and `cv_boosting_adaboost_*.csv`: all candidate fold scores.

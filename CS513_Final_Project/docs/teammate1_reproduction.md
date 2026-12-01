@@ -15,3 +15,8 @@ AI disclosure: ChatGPT assisted with code, methodology, documentation and speake
 
 ## Validation performed
 The expanded model notebook was executed on the older supplied November 27 processed table (53,498 rows, 10,705 test rows, scikit-learn 1.8.0). The exploratory pivot additions were tested separately on the same table, and the repository's three existing unit tests passed. This is a smoke test only: the newer shared preprocessing and severity corrections are not recreated by using the older processed CSV. The shared snapshot guard returned false, as expected. No current shared comparison rows were written. The executed notebook and generated diagnostics are packaged separately for local inspection, not for merging into the current results.
+
+The subsequent integration run used the matching November 29 raw files and a
+fresh table rebuild with scikit-learn 1.6.1. The snapshot guard passed, and the
+six verified model rows were merged into the shared comparison. See
+`teammate1_report.md` for the reproduced values.

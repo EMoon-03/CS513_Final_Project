@@ -1,0 +1,22 @@
+{
+  "knn": {
+    "n_neighbors": 25,
+    "roc_auc": {
+      "euclidean_scaled": 0.7605317343001612,
+      "euclidean_unscaled": 0.675968985059573,
+      "manhattan_scaled": 0.7832990456941408
+    },
+    "euclidean_scaled": {
+      "recall_at_top_20pct": 0.46663954434499594,
+      "unsafe_among_five_nearest_for_highest_score": 2
+    }
+  },
+  "random_forest_refit": {
+    "threshold": 0.3307472826430749,
+    "test_recall": 0.8018714401952807,
+    "test_precision": 0.39753933037515127,
+    "test_flagged_share": 0.4631048010461423,
+    "test_roc_auc": 0.8170774343599041,
+    "top_mean_absolute_shap": "f_prior_status_SAFE"
+  }
+}
