@@ -86,10 +86,10 @@ files in `src/` and the other owners' notebooks are unchanged.
 `results/comparison_table.csv` gains nine rows and the tree rows are untouched.
 
 Full-feature held-out ROC AUC is 0.7792 for the neural network, 0.7641 for
-AdaBoost and 0.6368 for the perceptron. At the default 0.5 cut-off the network's
+AdaBoost and 0.6368 for the perceptron. At the default 0.5 decision rule the network's
 Unsafe recall is 38.8% and precision is 71.2%. Its highest-risk 20% of filings
 contains 50.8% of the Unsafe holdout cases. SMOTE raises recall to 57.9% at the
-0.5 cut-off but lowers ROC AUC to 0.7564, so it is left out. SHAP shows that
+same decision rule but lowers ROC AUC to 0.7564, so it is left out. SHAP shows that
 the prior rating moves the network's score most, which agrees with the tree
 models' permutation importance.
 
@@ -98,8 +98,8 @@ models' permutation importance.
 - `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
 - `notebooks/06_smote_shap.ipynb`: SMOTE and SHAP on the network, with conclusions.
 - `src/teammate4.py`: helpers used only by these two notebooks.
-- `presentations/Teammate_4_Presentation.pptx`: slides 16 to 21 of the team deck, with a five-minute spoken script in the speaker notes.
-- `presentations/Teammate_4_Speaking_Notes.txt`: the same script as plain text, with likely questions and answers.
+- `presentations/Teammate_4_Presentation.pptx`: slides 16 to 21 of the team deck, with the spoken script in the speaker notes.
+- `presentations/Teammate_4_Speaking_Notes.txt`: the same script as plain text.
 - `results/teammate4_results.csv`: nine model and feature-set rows (also added to `comparison_table.csv`).
 - `results/cv_neural_network_*.csv`, `cv_perceptron_*.csv` and `cv_boosting_adaboost_*.csv`: all candidate fold scores.
 - `results/teammate4_sweeps.csv`, `teammate4_priority_metrics.csv`, `teammate4_predictions_neural_network.csv`, `teammate4_smote.csv` and `teammate4_shap_importance.csv`: supporting evidence.
