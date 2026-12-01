@@ -143,6 +143,7 @@ deck, the project plan and the syllabus schedule.
 33. "for the beyond class, limit, and next steps....remove the next steps please"
 34. "add my files to main and remove any old copies too....also recheck everything so that everything is coherent and clear and well-organized as one unit"
 35. "Fix all of these please" (followed by the list of open items from the recheck of the merged `main`: Teammate 4 slide edits, speaker notes, class-technique wording, the AI line on slide 21, unrun notebooks, placeholders and stale references)
+36. "Here you go" (with the deck `CS513_Team_Presentation_With_Photo.pptx`; its title slide, Teammate 1 slides 5 and 6, his notes and his code appendix were merged into the team deck)
 
 Questions asked on December 1 that changed no file are not listed.
 
