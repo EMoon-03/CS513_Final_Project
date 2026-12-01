@@ -67,9 +67,15 @@ The comparison slide also lists Naive Bayes, logistic regression and kNN. Those 
 - Results come from one split. No confidence intervals were computed.
 - SHAP shows what the network relies on. It does not show causes.
 
+## References
+
+- Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830. Used for the perceptron, the neural network and AdaBoost.
+- Lundberg, S. M., & Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. *Advances in Neural Information Processing Systems 30*. The source for SHAP.
+- Larose, D. T. *Discovering Knowledge in Data*. Wiley. The course text.
+
 ## Files
 
-- `presentations/Team_Presentation.pptx`: slides 16 to 21, with the Teammate 4 code in the appendix.
+- `presentations/Team_Presentation.pptx`: slides 16 to 22 (SHAP is slide 18), with the condensed Teammate 4 source code in the appendix (slides 32 to 35).
 - `notebooks/04_neural_network.ipynb`: the three models, the tuning sweeps and the practical-performance table.
 - `notebooks/06_shap.ipynb`: SHAP on the network, by input and by data source.
 - `src/teammate4.py`: helpers used only by these two notebooks.

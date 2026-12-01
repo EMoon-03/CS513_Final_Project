@@ -18,7 +18,16 @@ The learning rate had the largest effect, and the chart shows it. A rate of 0.00
 
 In practical terms, the 20 percent of filings the network scores as highest risk contain 50.8 percent of the Unsafe filings in the holdout. Sneh's Random Forest reaches 55.7 percent at the same review budget.
 
-Slide 18 — Model comparison: did the added data help?
+Slide 18 — Beyond class: SHAP on the neural network
+We also applied one technique beyond the course material to the neural network: SHAP.
+
+SHAP divides each filing's score among its individual inputs. We ran it on 300 held-out filings, and the chart shows the inputs with the largest average impact. A prior Safe rating lowers the predicted risk more than any other input. This agrees with Alessandro's Naive Bayes results and Sneh's permutation importance, where the prior rating also ranked first.
+
+SHAP also looks at our research question from a second angle. Adding up the impact by data source, filing inputs account for 57.5 percent, PLUTO inputs for 33.2 percent and violation inputs for 9.3 percent. The network does use the added data, and mostly PLUTO.
+
+The next slide shows whether that holds for every model.
+
+Slide 19 — Model comparison: did the added data help?
 This table brings the team's models together and answers our research question: the added data improved prediction.
 
 The columns are the three feature stages: filings only, then PLUTO, then violation history. Every model finishes above its starting point, and for most models the larger gain comes with PLUTO.
@@ -29,7 +38,7 @@ The neural network is second at 0.779, ahead of both single trees. A baseline th
 
 As Alessandro explained, the published model's 0.766 was measured on a different split, so the valid comparison is between our own three columns.
 
-Slide 19 — Key findings
+Slide 20 — Key findings
 The data cover 53,501 inspection filings from 15,795 buildings, and about 23 percent were rated Unsafe.
 
 Given one Unsafe filing and one other filing chosen at random, Random Forest ranks the Unsafe filing higher about 82 times in 100.
@@ -40,18 +49,14 @@ The strongest single indicator is inspection history. About 7 in 10 filings with
 
 For the Department of Buildings, the practical result is a priority list. Reviewing the highest-risk 20 percent of filings covers 56 percent of the Unsafe cases, and reviewing 46 percent covers 80 percent.
 
-Slide 20 — Beyond class and limitations
-We also applied one technique beyond the course material to the neural network: SHAP.
+Slide 21 — Limitations
+The work has four limitations.
 
-SHAP attributes each filing's score to its individual inputs. The chart shows the inputs with the largest average impact. A prior Safe rating lowers the predicted risk more than any other input. This agrees with Alessandro's Naive Bayes results and Sneh's permutation importance, where the prior rating also ranked first.
-
-SHAP also answers our research question from a second angle. Adding up the impact by data source, filing inputs account for 57.5 percent, PLUTO inputs for 33.2 percent and violation inputs for 9.3 percent. The network does use the added data, and mostly PLUTO.
-
-The work has four limitations. The rating is an engineer's professional judgment. Only buildings that filed appear in the data. PLUTO describes each building as it is today. And the models identify associations, not causes.
+The rating is an engineer's professional judgment, so the models learn recorded ratings. Only buildings that filed appear in the data. PLUTO describes each building as it is today, not at the time of the filing. And the models identify associations, not causes.
 
 The model indicates where to look first, and the engineer's rating remains the final decision.
 
-Slide 21 — References
+Slide 22 — References
 These are our sources. All three datasets are public on NYC Open Data. Our source code is in the appendix, and our use of AI tools is disclosed in the project repository.
 
 Thank you. We welcome your questions.
