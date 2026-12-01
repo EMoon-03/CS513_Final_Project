@@ -3,36 +3,75 @@
 Can building characteristics and earlier violation history help predict whether
 an initial NYC facade filing receives an Unsafe rating?
 
-## Team presentation and report
+CS 513 (Data Mining and Machine Learning), Stevens Institute of Technology, Fall 2026.
+Team: Alessandro Koufos, Pedro Correa, Sneh Nada and Edward Moon.
 
-Use [Team Presentation](presentations/Team_Presentation.pptx) for the combined
-presentation. Slides 22–34 walk through the shared pipeline, each model,
-the baselines, and the SMOTE experiment using the verified results. Individual
-speaking notes live alongside the team deck.
-[Pedro Correa's Teammate 2 notes](presentations/Teammate_2_Speaking_Notes.txt)
-cover data preparation and kNN on slides 7–11.
-The [team report](notebooks/00_final_report.ipynb) uses the shared November 29
-snapshot. The combined slides preserve an earlier run of the analysis. For
-the verified tree run, the report gives CART an AUC of 0.7652 and Random Forest
-56.3% recall and 63.0% precision at the default cutoff.
+## Project overview
 
-The supplemental rows were reproduced on the November 29 inputs using Python
-3.12.16 and scikit-learn 1.6.1. The nine verified tree rows retain their original
-run values. See [the shared comparison](results/comparison_table.csv) and
-[the diagnostic results](results/supplemental_diagnostics.json).
+New York City's Facade Inspection Safety Program requires an exterior inspection
+every five years for buildings taller than six stories. Each filing is rated
+Safe, SWARMP or Unsafe. This project predicts the Unsafe rating (class 1) and
+tests whether two added public sources improve on the filing data alone.
 
-To reproduce the additional models, use the fixed snapshot documented in
-`results/data_audit.json` and rebuild the modeling table. Run the Naive Bayes
-and logistic regression notebook with its snapshot guard enabled as described
-in [Teammate 1's reproduction notes](docs/teammate1_reproduction.md), then run
-the kNN, neural network and comparison notebooks. The existing tree outputs
-already cover the three tree models. With `imbalanced-learn==0.13.0` and
-`shap==0.47.2` installed alongside the lock file, run
-`python -m src.supplemental` after the model notebooks to add the single-layer
-network and AdaBoost scores and reproduce the kNN and Random Forest diagnostics.
-The threshold and SHAP diagnostics apply to a refit and are reported separately.
+| Feature stage | Source added | Inputs |
+|---|---|---:|
+| Filings only | DOB facade compliance filings | 19 |
+| + PLUTO | Building characteristics from the PLUTO tax-lot file | 28 |
+| + Violations | Each building's earlier DOB ECB violations | 34 |
 
-See the [AI assistance log](docs/AI_PROMPT_LOG.md) for the team-level disclosure.
+The modeling table has 53,501 filings from 15,795 buildings, built from the
+November 29, 2026 downloads. Every model uses the same split (80% of buildings
+for training, 20% held out, seed 513) and the same five grouped folds, so no
+building is in both training and testing.
+
+## Who did what
+
+| Part | Member | Work | Code | Slides | Write-up |
+|---|---|---|---|---|---|
+| 1 | Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` | 1–6 | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
+| 2 | Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` | 7–11 | `presentations/Teammate_2_Speaking_Notes.txt` |
+| 3 | Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` | 12–15 | `results/Teammate_3_Report.html` |
+| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SMOTE, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_smote_shap.ipynb`, `src/teammate4.py` | 16–21 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
+
+The [team PowerPoint](presentations/Team_Presentation.pptx) is the combined
+deck. Its appendix walks through the shared pipeline, each model, and the
+supplementary experiments. Individual speaking notes live alongside it.
+
+## Results on the held-out buildings
+
+ROC AUC from `results/comparison_table.csv`, which holds every model run on the
+November 29 table:
+
+| Model | Filings only | + PLUTO | + Violations | Owner |
+|---|---:|---:|---:|---|
+| Random Forest | 0.758 | 0.810 | 0.816 | Sneh Nada |
+| Neural network | 0.756 | 0.777 | 0.779 | Edward Moon |
+| Entropy tree (C4.5-style) | 0.752 | 0.766 | 0.771 | Sneh Nada |
+| CART | 0.751 | 0.766 | 0.765 | Sneh Nada |
+| AdaBoost | 0.707 | 0.753 | 0.764 | Edward Moon |
+| Perceptron | 0.599 | 0.620 | 0.637 | Edward Moon |
+| Naive Bayes | 0.690 | 0.685 | 0.708 | Alessandro Koufos |
+| Logistic regression | 0.709 | 0.726 | 0.731 | Alessandro Koufos |
+| kNN (uniform) | 0.725 | 0.742 | 0.736 | Pedro Correa |
+| kNN (distance-weighted) | 0.732 | 0.790 | 0.761 | Pedro Correa |
+
+Random Forest is the best model, and the added data helps: most of the gain
+comes with PLUTO. Naive Bayes and logistic regression results are reported in
+`docs/teammate1_report.md`.
+
+## Repository layout
+
+- `src/`: shared code to download the data, check it, build the modeling table, prepare features and evaluate models. `src/teammate4.py` holds helpers for notebooks 04 and 06 only.
+- `notebooks/`: model notebooks and the executed team report, `00_final_report.ipynb`. Notebook 07 contains the simple baselines and the supplementary Random Forest SMOTE experiment.
+- `results/`: saved scores, cross-validation fold scores, predictions and the data audit files.
+- `presentations/`: the team deck and individual speaking notes.
+- `docs/`: written reports, reproduction guides and `AI_PROMPT_LOG.md`, the AI disclosure.
+- `tests/`: unit tests for the data rules, with a small generated fixture.
+- `config.py`, `requirements.txt` and the two `requirements-teammate*-lock.txt` files: settings and package versions.
+
+The raw and processed data are not stored in Git. The "Reproduce" section below
+rebuilds them. The sections that follow give the detail for Teammate 3 and
+Teammate 4.
 
 ## Teammate 3 — Sneh Nada (20047008)
 
@@ -54,7 +93,7 @@ contains 55.7% of the Unsafe holdout cases.
 
 - `notebooks/03_decision_tree.ipynb`: executed models, tuning, diagrams and interpretation.
 - `notebooks/00_final_report.ipynb`: the tree-model section added to the original team template.
-- `presentations/Team_Presentation.pptx`: combined deck with tree results and code walkthroughs.
+- `presentations/Team_Presentation.pptx`: verified tree slides in the combined deck.
 - `presentations/Teammate_3_Speaking_Notes.txt`: five-minute script and questions.
 - `results/Teammate_3_Report.html`: measured results, explanations, references and limitations.
 - `results/tree_results.csv` and `comparison_table.csv`: nine tree model/feature configurations.
@@ -78,7 +117,7 @@ python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreproces
 ```
 
 Raw and processed datasets and fitted model binaries are excluded from Git.
-The tree notebook saves local fitted estimators under `results/tree_models/`.
+The notebook saves local fitted estimators under `results/tree_models/`.
 The checked-in results use the November 29, 2026 downloads: 87,829 facade rows,
 858,312 PLUTO rows and 1,847,310 ECB rows. The modeling table contains 53,501
 filings from 15,795 buildings. Live downloads may change the results.
@@ -106,6 +145,67 @@ limits are pre-pruning. Current PLUTO is not a historical snapshot, the inherite
 wall vocabulary is chosen before splitting, missing wall descriptions become
 zero flags, and the building holdout spans historical cycles rather than a
 future cycle. Importance reflects association, not cause.
+
+## Teammate 4 — Edward Moon (20044852)
+
+This contribution adds a neural network (multi-layer perceptron), a perceptron
+and AdaBoost on the same three feature sets, the same seed-513 building split
+and the same grouped folds as the tree models. It also applies two techniques
+beyond the course to the network: SMOTE and SHAP. The shared
+files in `src/` and the other owners' notebooks are unchanged.
+`results/comparison_table.csv` gains nine rows and the tree rows are untouched.
+
+Full-feature held-out ROC AUC is 0.7792 for the neural network, 0.7641 for
+AdaBoost and 0.6368 for the perceptron. At the default 0.5 decision rule the network's
+Unsafe recall is 38.8% and precision is 71.2%. Its highest-risk 20% of filings
+contains 50.8% of the Unsafe holdout cases. SMOTE raises recall to 57.9% at the
+same decision rule but lowers ROC AUC to 0.7564, so it is left out. SHAP shows that
+the prior rating moves the network's score most, which agrees with the tree
+models' permutation importance.
+
+### Teammate 4 files
+
+- `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
+- `notebooks/06_smote_shap.ipynb`: SMOTE and SHAP on the network, with conclusions.
+- `src/teammate4.py`: helpers used only by these two notebooks.
+- `presentations/Team_Presentation.pptx`: slides 16–21 cover the comparison and Teammate 4 methods. The appendix points to the source in notebooks 04 and 06 and `src/teammate4.py`.
+- `presentations/Teammate_4_Speaking_Notes.txt`: the full spoken script as plain text.
+- `results/teammate4_results.csv`: nine model and feature-set rows (also added to `comparison_table.csv`).
+- `results/cv_neural_network_*.csv`, `cv_perceptron_*.csv` and `cv_boosting_adaboost_*.csv`: all candidate fold scores.
+- `results/teammate4_sweeps.csv`, `teammate4_priority_metrics.csv`, `teammate4_predictions_neural_network.csv`, `teammate4_smote.csv` and `teammate4_shap_importance.csv`: supporting evidence.
+- `requirements-teammate4-lock.txt`: the two extra packages and their tested versions.
+- `docs/teammate4_report.md`: methods, results, beyond-class work and limitations.
+- `docs/teammate4_reproduction.md`: run instructions, checks performed and the AI disclosure.
+- `docs/AI_PROMPT_LOG.md`: the prompts behind the AI-generated code, as the course AI policy requires.
+
+### Reproduce Teammate 4
+
+Build the table as described under "Reproduce", then run from this inner
+project directory:
+
+```bash
+pip install -r requirements-teammate3-lock.txt -r requirements-teammate4-lock.txt
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_neural_network.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_smote_shap.ipynb
+```
+
+Run notebook 04 first, because notebook 06 reads the network settings it chose.
+The checked-in results use the same modeling table, building split and folds as
+the tree models.
+
+### Teammate 4 limitations
+
+The limitations listed for the tree models apply here too. In addition: the
+perceptron gives a signed distance, not a probability, so only its ranking is
+used. SHAP values are averaged over 300 holdout filings and describe
+what the network relies on, not causes. In cycles 6 and 7, filings with no prior
+result were rated Unsafe 53% of the time, against 18% in cycles 8 to 10, which
+looks like a record-keeping pattern a model can learn. Neural network results
+can shift slightly with other package versions.
+
+References: https://scikit-learn.org/stable/modules/neural_networks_supervised.html,
+https://scikit-learn.org/stable/modules/ensemble.html#adaboost,
+https://imbalanced-learn.org/stable/over_sampling.html and https://shap.readthedocs.io/.
 
 ## Sources
 

@@ -1,0 +1,3 @@
+# Tested on Python 3.12.3, Linux, on top of requirements-teammate3-lock.txt.
+imbalanced-learn==0.13.0
+shap==0.54.1
