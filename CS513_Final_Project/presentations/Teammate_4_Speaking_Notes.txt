@@ -1,0 +1,57 @@
+Edward Moon | 20044852 | Teammate 4
+
+Slide 16 — Perceptron, neural network and AdaBoost
+Thank you, Sneh. My part covers three further classifiers, each trained on the same data, the same three feature stages and the same held-out buildings as the earlier models.
+
+The perceptron is a single-layer linear model with no hidden units, so it can separate Unsafe filings from the rest only with one straight boundary. With all features, its ROC AUC is 0.637.
+
+The neural network is a multi-layer perceptron with two hidden layers of 64 and 32 units. It reaches 0.779. The difference of 0.142 is the contribution of the hidden layers, and it shows that the relationship between these features and an Unsafe rating is not linear.
+
+AdaBoost builds small decision trees in sequence, with each tree giving more weight to the filings the earlier trees misclassified. It reaches 0.764.
+
+The neural network is the strongest of the three, so the remaining slides use it.
+
+Slide 17 — Tuning the neural network and AdaBoost
+Each setting was chosen by five-fold cross-validation on the training buildings, grouped by building, so the held-out buildings played no part in tuning.
+
+The learning rate had the largest effect. A rate of 0.001 gave the best validation AUC. At 0.1 the gradient-descent steps are too large, and validation AUC falls to 0.737. Network size changed the result by only 0.005, and AdaBoost gained little beyond 200 rounds.
+
+In practical terms, the 20 percent of filings the network scores as highest risk contain 50.8 percent of the Unsafe filings in the holdout. Sneh's Random Forest reaches 55.7 percent at the same review budget.
+
+Slide 18 — Model comparison: did the added data help?
+This table brings the team's models together and answers our research question: the added data improved prediction.
+
+The columns are the three feature stages: filings only, then PLUTO, then violation history. Every model finishes above its starting point, and for most models the larger gain comes with PLUTO.
+
+Random Forest is the best model. It rises from 0.758 with filings only to 0.810 with PLUTO and 0.816 with violation history. At the default decision rule it identifies 56.3 percent of Unsafe filings, and 63.0 percent of the filings it flags are Unsafe.
+
+The neural network is second at 0.779, ahead of both single trees. A baseline that repeats the prior rating scores 0.574, and every model exceeds it.
+
+As Alessandro explained, the published model's 0.766 was measured on a different split, so the valid comparison is between our own three columns.
+
+Slide 19 — Key findings
+The data cover 53,501 inspection filings from 15,795 buildings, and about 23 percent were rated Unsafe.
+
+Given one Unsafe filing and one other filing chosen at random, Random Forest ranks the Unsafe filing higher about 82 times in 100.
+
+Building characteristics such as age, height and size produced the largest improvement.
+
+The strongest single indicator is inspection history. About 7 in 10 filings with a prior Unsafe rating were rated Unsafe again, compared with about 1 in 7 after a prior Safe rating.
+
+For the Department of Buildings, the practical result is a priority list. Reviewing the highest-risk 20 percent of filings covers 56 percent of the Unsafe cases, and reviewing 46 percent covers 80 percent.
+
+Slide 20 — Beyond class, limitations and next steps
+We also applied two techniques beyond the course material, both to the neural network.
+
+SMOTE balances the training data by adding synthetic Unsafe filings. Recall rose from 38.8 to 57.9 percent, but ROC AUC fell from 0.779 to 0.756. Because the ranking became less accurate, SMOTE is not part of the final model.
+
+SHAP attributes each filing's score to its individual inputs. A prior Safe rating lowers the predicted risk more than any other input. This agrees with Alessandro's Naive Bayes results and Sneh's permutation importance, where the prior rating also ranked first.
+
+The work has four limitations. The rating is an engineer's professional judgment. Only buildings that filed appear in the data. PLUTO describes each building as it is today. And the models identify associations, not causes.
+
+The next step is to validate the model on the next inspection cycle. The model indicates where to look first, and the engineer's rating remains the final decision.
+
+Slide 21 — References
+These are our sources. All three datasets are public on NYC Open Data, and our use of AI tools is disclosed in the project repository.
+
+Thank you. We welcome your questions.
