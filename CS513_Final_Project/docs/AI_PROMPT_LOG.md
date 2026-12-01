@@ -4,7 +4,7 @@ CS 513 AI policy: use AI like any other outside help, clearly mark code that AI
 generated, and supply the prompts and context used. This file is the team's
 record. Add an entry every time AI writes or changes code in this repo.
 
-> Entries 1 to 4 cover the starter code and the `data-run` branch. Entry 5 covers the Teammate 4 files on `main`.
+> Entries 1 to 3 cover the starter code. Entry 4 covers the Teammate 4 files on `main`.
 
 ## Entry 1: starter repo
 
@@ -87,45 +87,22 @@ deck, the project plan and the syllabus schedule.
 
 **What we changed by hand afterwards:** <fill in as you go>
 
-## Entry 4: real data run and the fixes it led to
-
-- **Date:** 2026-11-29
-- **Tool:** Claude (Anthropic)
-- **Who asked:** <fill in>
-- **Files or cells changed:** `config.py` (real wall column names, inspection
-  and prior-filing date columns, `VIOLATION_BUFFER_DAYS`); `src/download_data.py`
-  (retry on dropped connections); `src/build_table.py` (Class 1 match no longer
-  catches "Non-Hazardous", "No Report Filed" kept as its own prior status,
-  `v_local_law`, `f_years_since_prior_filing`, violation cut-off moved to 90
-  days before the field inspection); `src/make_bundle.py` (new);
-  `tests/make_fake_data.py` (real column layout); the data dictionary in
-  `notebooks/00_final_report.ipynb`; `.github/workflows/data-pipeline.yml`.
-
-**Prompts (in order):**
-
-1. "add the data now please"
-2. "Send me the data here so I can upload directly"
-
-**Context given to the AI:** the team repo, and the output of the first GitHub
-data run (`results/data_check_report.txt`, `results/build_table_log.txt` and
-the 40-row samples of the three raw files).
-
-**What we changed by hand afterwards:** <fill in as you go>
-
-## Entry 5: Teammate 4 models, beyond-class notebook and slides
+## Entry 4: Teammate 4 models, beyond-class notebook and slides
 
 - **Date:** 2026-11-29 and 2026-11-30
 - **Tool:** Claude (Anthropic), chat with a code workspace
 - **Who asked:** Edward Moon (Teammate 4)
 - **Files on `main`:** `notebooks/04_neural_network.ipynb` (replaces the unrun
-  starter), `notebooks/06_threshold_smote_shap.ipynb` (new), `src/teammate4.py`
+  starter), `notebooks/06_smote_shap.ipynb` (new), `src/teammate4.py`
   (new helpers for those two notebooks), `results/teammate4_*.csv`,
   `results/cv_neural_network_*.csv`, `results/cv_perceptron_*.csv`,
   `results/cv_boosting_adaboost_*.csv`, nine added rows in
   `results/comparison_table.csv`, `presentations/Teammate_4_Presentation.pptx`,
   `presentations/Teammate_4_Speaking_Notes.txt`, `requirements-teammate4-lock.txt`
-  and the Teammate 4 section of `README.md`. No shared file in `src/` and no
-  other owner's notebook was changed.
+  and the Teammate 4 section of `README.md`. The unrun Teammate 4 starter
+  `notebooks/05_comparison.ipynb` was removed, and two lines in
+  `notebooks/00_final_report.ipynb` that pointed to it now point to notebooks
+  04 and 06. No shared file in `src/` was changed.
 
 **Prompts (in order):**
 
@@ -143,6 +120,13 @@ the 40-row samples of the three raw files).
 11. "We are using this github repo: https://github.com/EMoon-03/CS513_Final_Project/tree/main/CS513_Final_Project"
 12. "New update of https://github.com/EMoon-03/CS513_Final_Project (I need better speaker notes)"
 13. "Make the formal similar to Presentation 1 too....retain speaker notes too tho"
+14. "Is it needed to cover all 3 out-of-class methods?"
+15. "Which method should I remove then? I feel like 2 methods is enough"
+16. "Yes, update everything then send it here so I can check it one more time before pushing....when I mean everything, I also mean the code itself too and the report too."
+17. "are there any unnecessary details there too?"
+18. "Remove the unneccessary details"
+19. "We use this project as our repo. Replace any files here with mine here" (with a zip of `main` attached)
+20. "Remove older copies of the deck with my files here as Teammate 4....any old files corresponding to Teammate 4 in the original repo"
 
 **Context given to the AI:** the team repo, the team slide deck, and the
 modeling table. The notebooks were first run on two earlier builds of the table
