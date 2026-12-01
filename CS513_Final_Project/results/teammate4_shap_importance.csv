@@ -1,0 +1,80 @@
+input,mean_abs_shap
+Prior rating: Safe,0.06296489130136604
+Prior rating: No prior result,0.04461994282383934
+Ever altered,0.03390085461065335
+Prior rating: Unsafe,0.03211423363430878
+Building age,0.02939876601893454
+Years since alteration: not recorded,0.028074585487949003
+Years since last violation,0.02773509646767308
+Units,0.017692571246127838
+Prior rating: SWARMP,0.01737238597354861
+Floors,0.017243534005473505
+Wall material: Terra cotta,0.015270407595593817
+Wall type: Other,0.015010219546503632
+Wall type: Brick masonry,0.014986103298697791
+Wall type: Terra cotta,0.01476672297613713
+Borough: Brooklyn,0.013639627050298217
+Cycle: 8,0.012059304889398088
+Historic district,0.011410164946943227
+Cycle: 9,0.010858146964453986
+Cycle: 7,0.009918627800372955
+Borough: Manhattan,0.00947331904567628
+Wall type: Masonry load bearing wall,0.009331998583767091
+Building class: R,0.009215352394306377
+Building class: O,0.008687052018447584
+Wall material: Glass,0.008653586371806079
+Wall material: Masonry,0.008443158801644162
+Wall material: Concrete,0.00827700461233555
+Years since alteration,0.007911115079011675
+Wall type: Steel frame,0.007664759804041246
+Borough: Bronx,0.007660874623492096
+Building class: D,0.007311609700429278
+Wall material: Stucco,0.007267641160343157
+Landmark: not recorded,0.006983807466117466
+Floor area,0.006957597327268924
+"Violations, total",0.006810229543042998
+Wall type: Masonry cavity wall,0.006382639751106223
+Wall material: Other,0.006082962061771428
+Class 1 violations,0.005830252092267404
+Years since last violation: not recorded,0.005743314727839314
+Wall material: Natural stone,0.005248442920577679
+"Violations, last 5 years",0.005002193891678152
+Units: not recorded,0.004836988009993236
+Cycle: 6,0.0047758796697889815
+Construction violations,0.004589826932923087
+Historic district: not recorded,0.004425650401649783
+Any violation,0.004394420746544179
+Wall material: EIFS,0.004391729975326321
+Borough: Queens,0.003597318310069507
+Landmark,0.0035067745638016003
+Cycle: 10,0.003316121600725741
+Wall type: Concrete,0.0028847405620977496
+Floors: not recorded,0.002802515097998938
+Building age: not recorded,0.0027716869146732306
+Wall type: Concrete frame,0.002705691695856674
+Floor area: not recorded,0.0025788236779950282
+Building class: I,0.0022431583193646184
+Ever altered: not recorded,0.0019438170972123732
+Building class: W,0.0007170371825688623
+Building class: C,0.0006391037467904638
+Building class: H,0.0005545541144918311
+Building class: Z,0.0004396821044007232
+Building class: G,0.00039329807258918427
+Building class: N,0.0003109588190773515
+Building class: M,0.00030327825921493563
+Building class: Unknown,0.00020213995844828067
+Building class: P,0.0001304201009273726
+Borough: Staten Island,0.000119546872850506
+Building class: A,0.00010052590268462749
+Building class: E,4.2553503512007496e-05
+Building class: V,3.3517575159617495e-05
+Cycle: Nan,0.0
+Building class: B,0.0
+Building class: F,0.0
+Building class: Q,0.0
+Building class: K,0.0
+Building class: J,0.0
+Building class: U,0.0
+Building class: T,0.0
+Building class: S,0.0
+Building class: Y,0.0
