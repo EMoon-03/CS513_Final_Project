@@ -14,7 +14,7 @@ The neural network is the strongest of the three, so the remaining slides use it
 Slide 17 — Tuning the neural network and AdaBoost
 Each setting was chosen by five-fold cross-validation on the training buildings, grouped by building, so the held-out buildings played no part in tuning.
 
-The learning rate had the largest effect. A rate of 0.001 gave the best validation AUC. At 0.1, validation AUC falls to 0.737. Network size changed the result by only 0.005, and AdaBoost gained little beyond 200 rounds.
+The learning rate had the largest effect, and the chart shows it. A rate of 0.001 gave the best validation AUC. At 0.1, validation AUC falls to 0.737. Network size changed the result by only 0.005, and AdaBoost gained little beyond 200 rounds.
 
 In practical terms, the 20 percent of filings the network scores as highest risk contain 50.8 percent of the Unsafe filings in the holdout. Sneh's Random Forest reaches 55.7 percent at the same review budget.
 
@@ -41,11 +41,11 @@ The strongest single indicator is inspection history. About 7 in 10 filings with
 For the Department of Buildings, the practical result is a priority list. Reviewing the highest-risk 20 percent of filings covers 56 percent of the Unsafe cases, and reviewing 46 percent covers 80 percent.
 
 Slide 20 — Beyond class and limitations
-We also applied two techniques beyond the course material, both to the neural network.
+We also applied one technique beyond the course material to the neural network: SHAP.
 
-SMOTE balances the training data by adding synthetic Unsafe filings. Recall rose from 38.8 to 57.9 percent, but ROC AUC fell from 0.779 to 0.756. Because the ranking became less accurate, SMOTE is not part of the final model.
+SHAP attributes each filing's score to its individual inputs. The chart shows the inputs with the largest average impact. A prior Safe rating lowers the predicted risk more than any other input. This agrees with Alessandro's Naive Bayes results and Sneh's permutation importance, where the prior rating also ranked first.
 
-SHAP attributes each filing's score to its individual inputs. A prior Safe rating lowers the predicted risk more than any other input. This agrees with Alessandro's Naive Bayes results and Sneh's permutation importance, where the prior rating also ranked first.
+SHAP also answers our research question from a second angle. Adding up the impact by data source, filing inputs account for 57.5 percent, PLUTO inputs for 33.2 percent and violation inputs for 9.3 percent. The network does use the added data, and mostly PLUTO.
 
 The work has four limitations. The rating is an engineer's professional judgment. Only buildings that filed appear in the data. PLUTO describes each building as it is today. And the models identify associations, not causes.
 

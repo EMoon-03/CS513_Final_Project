@@ -47,8 +47,10 @@ Holdout ROC AUC by feature stage, with recall and precision for the Unsafe class
 
 ## Beyond class
 
-- **SMOTE.** Synthetic Unsafe filings are added inside the training pipeline until both classes are the same size. At the same decision rule, recall rises from 38.8% to 57.9% and precision falls from 71.2% to 47.0%. ROC AUC falls from 0.779 to 0.756, so the ranking is less accurate and SMOTE is not part of the final model.
-- **SHAP.** The model-agnostic permutation explainer is applied to 300 holdout filings with 100 training filings as the reference group. The inputs with the largest average impact are a prior Safe rating (0.063, lowers the score), no prior result (0.045, raises it), ever altered (0.034, lowers it), a prior Unsafe rating (0.032, raises it) and building age (0.029, raises it).
+One technique beyond the course is applied to the neural network: SHAP.
+
+- **Method.** The model-agnostic permutation explainer is applied to 300 holdout filings with 100 training filings as the reference group. The inputs with the largest average impact are a prior Safe rating (0.063, lowers the score), no prior result (0.045, raises it), ever altered (0.034, lowers it), a prior Unsafe rating (0.032, raises it) and building age (0.029, raises it).
+- **By data source.** Adding up the average impact of every input from each source, filing inputs account for 57.5% of the total, PLUTO inputs for 33.2% and violation inputs for 9.3%. The network uses the added data and leans on PLUTO far more than on violations, which matches its scores: PLUTO adds 0.021 ROC AUC and violations add 0.002.
 
 ## Comparison with the team's models
 
@@ -69,7 +71,7 @@ The comparison slide also lists Naive Bayes, logistic regression and kNN. Those 
 
 - `presentations/Team_Presentation.pptx`: slides 16 to 21, with the Teammate 4 code in the appendix.
 - `notebooks/04_neural_network.ipynb`: the three models, the tuning sweeps and the practical-performance table.
-- `notebooks/06_smote_shap.ipynb`: SMOTE and SHAP on the network.
+- `notebooks/06_shap.ipynb`: SHAP on the network, by input and by data source.
 - `src/teammate4.py`: helpers used only by these two notebooks.
 - `results/teammate4_*.csv` and `results/cv_{neural_network,perceptron,boosting_adaboost}_*.csv`: the numbers behind this report.
 

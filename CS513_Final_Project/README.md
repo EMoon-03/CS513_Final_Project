@@ -31,7 +31,7 @@ building is in both training and testing.
 | 1 | Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` | 1–6 | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
 | 2 | Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` | 7–11 | `presentations/Teammate_2_Speaking_Notes.txt` |
 | 3 | Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` | 12–15 | `results/Teammate_3_Report.html` |
-| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SMOTE, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_smote_shap.ipynb`, `src/teammate4.py` | 16–21 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
+| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `src/teammate4.py` | 16–21 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
 
 The [team PowerPoint](presentations/Team_Presentation.pptx) is the combined
 deck. Its appendix walks through the shared pipeline, each model, and the
@@ -150,29 +150,29 @@ future cycle. Importance reflects association, not cause.
 
 This contribution adds a neural network (multi-layer perceptron), a perceptron
 and AdaBoost on the same three feature sets, the same seed-513 building split
-and the same grouped folds as the tree models. It also applies two techniques
-beyond the course to the network: SMOTE and SHAP. The shared
+and the same grouped folds as the tree models. It also applies one technique
+beyond the course to the network: SHAP. The shared
 files in `src/` and the other owners' notebooks are unchanged.
 `results/comparison_table.csv` gains nine rows and the tree rows are untouched.
 
 Full-feature held-out ROC AUC is 0.7792 for the neural network, 0.7641 for
 AdaBoost and 0.6368 for the perceptron. At the default 0.5 decision rule the network's
 Unsafe recall is 38.8% and precision is 71.2%. Its highest-risk 20% of filings
-contains 50.8% of the Unsafe holdout cases. SMOTE raises recall to 57.9% at the
-same decision rule but lowers ROC AUC to 0.7564, so it is left out. SHAP shows that
-the prior rating moves the network's score most, which agrees with the tree
-models' permutation importance.
+contains 50.8% of the Unsafe holdout cases. SHAP shows that the prior rating
+moves the network's score most, which agrees with the tree models' permutation
+importance. By data source, filing inputs carry 57.5% of the network's SHAP
+impact, PLUTO inputs 33.2% and violation inputs 9.3%.
 
 ### Teammate 4 files
 
 - `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
-- `notebooks/06_smote_shap.ipynb`: SMOTE and SHAP on the network, with conclusions.
+- `notebooks/06_shap.ipynb`: SHAP on the network (which inputs and which data source move its score), with conclusions.
 - `src/teammate4.py`: helpers used only by these two notebooks.
 - `presentations/Team_Presentation.pptx`: slides 16–21 cover the comparison and Teammate 4 methods. The appendix points to the source in notebooks 04 and 06 and `src/teammate4.py`.
 - `presentations/Teammate_4_Speaking_Notes.txt`: the full spoken script as plain text.
 - `results/teammate4_results.csv`: nine model and feature-set rows (also added to `comparison_table.csv`).
 - `results/cv_neural_network_*.csv`, `cv_perceptron_*.csv` and `cv_boosting_adaboost_*.csv`: all candidate fold scores.
-- `results/teammate4_sweeps.csv`, `teammate4_priority_metrics.csv`, `teammate4_predictions_neural_network.csv`, `teammate4_smote.csv` and `teammate4_shap_importance.csv`: supporting evidence.
+- `results/teammate4_sweeps.csv`, `teammate4_priority_metrics.csv`, `teammate4_predictions_neural_network.csv`, `teammate4_shap_importance.csv` and `teammate4_shap_by_source.csv`: supporting evidence.
 - `requirements-teammate4-lock.txt`: the two extra packages and their tested versions.
 - `docs/teammate4_report.md`: methods, results, beyond-class work and limitations.
 - `docs/teammate4_reproduction.md`: run instructions, checks performed and the AI disclosure.
@@ -186,7 +186,7 @@ project directory:
 ```bash
 pip install -r requirements-teammate3-lock.txt -r requirements-teammate4-lock.txt
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_neural_network.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_smote_shap.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_shap.ipynb
 ```
 
 Run notebook 04 first, because notebook 06 reads the network settings it chose.

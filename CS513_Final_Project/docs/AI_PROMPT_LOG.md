@@ -94,7 +94,7 @@ deck, the project plan and the syllabus schedule.
 - **Tool:** Claude (Anthropic), chat with a code workspace
 - **Who asked:** Edward Moon (Teammate 4)
 - **Files on `main`:** `notebooks/04_neural_network.ipynb` (replaces the unrun
-  starter), `notebooks/06_smote_shap.ipynb` (new), `src/teammate4.py`
+  starter), `notebooks/06_shap.ipynb` (new), `src/teammate4.py`
   (new helpers for those two notebooks), `results/teammate4_*.csv`,
   `results/cv_neural_network_*.csv`, `results/cv_perceptron_*.csv`,
   `results/cv_boosting_adaboost_*.csv`, nine added rows in
@@ -144,6 +144,10 @@ deck, the project plan and the syllabus schedule.
 34. "add my files to main and remove any old copies too....also recheck everything so that everything is coherent and clear and well-organized as one unit"
 35. "Fix all of these please" (followed by the list of open items from the recheck of the merged `main`: Teammate 4 slide edits, speaker notes, class-technique wording, the AI line on slide 21, unrun notebooks, placeholders and stale references)
 36. "Here you go" (with the deck `CS513_Team_Presentation_With_Photo.pptx`; its title slide, Teammate 1 slides 5 and 6, his notes and his code appendix were merged into the team deck)
+37. "Check here" (with a second copy of the deck; the title-slide photo it added was merged into the team deck)
+38. "Any graphs/models for teammate 4 for my slides"
+39. "which model or graph for teammate 4 helps/benefits our project findings the most and the solution to our question? (We will use one in-class method and data graph and 1 outside-class method and graph too."
+40. "Use Shap model and data instead of Smote model then....please with added data graph(s) for each…REDO REDO…..we don’t use Smote model!!" (SMOTE was removed from the Teammate 4 notebook, results, slides and documents; notebook 06 is now `06_shap.ipynb`)
 
 Questions asked on December 1 that changed no file are not listed.
 
