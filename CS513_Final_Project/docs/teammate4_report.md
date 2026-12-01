@@ -1,0 +1,75 @@
+# Teammate 4: neural network, perceptron and AdaBoost
+
+Edward Moon (20044852), CS 513, Fall 2026
+
+## Research question
+
+Does adding PLUTO building characteristics and earlier DOB ECB violations to the façade filing improve the ranking of filings rated Unsafe? The label is 1 for an Unsafe rating and 0 for Safe or SWARMP. Each row is one initial filing, and the study is retrospective.
+
+## Methods
+
+Three classifiers are trained on the team's three feature stages (filings only, + PLUTO, + violations):
+
+- **Neural network.** A multi-layer perceptron (`MLPClassifier`) with ReLU units, the Adam optimizer and early stopping on a 10% validation split of the training data. Grid: hidden layers (32), (64) or (64, 32), and weight penalty `alpha` 0.0001 or 0.01.
+- **Perceptron.** A single-layer linear model with no hidden units, used as the baseline for the network. Grid: penalty none or L2, `alpha` 0.0001 or 0.001, class weights none or balanced. It returns a signed distance from its boundary, which `ScoredPerceptron` maps to the range 0 to 1 without changing the order of the filings, so ROC AUC is unaffected.
+- **AdaBoost.** scikit-learn's `AdaBoostClassifier` with its default depth-1 trees. Grid: 100 or 300 rounds, learning rate 0.5 or 1.0.
+
+All three use the team's shared code: the seed-513 split by building (42,795 training and 10,706 holdout filings, with no building on both sides), five stratified folds grouped by building, and selection by cross-validated ROC AUC. Inputs are imputed and one-hot encoded by the shared preprocessor, and scaled for the network and the perceptron. The holdout is scored once per model and feature stage.
+
+## Results
+
+Holdout ROC AUC by feature stage, with recall and precision for the Unsafe class at the default 0.5 decision rule on all features:
+
+| Model | Filings only | + PLUTO | + Violations | Recall | Precision | Selected settings (all features) |
+|---|---:|---:|---:|---:|---:|---|
+| Neural network | 0.756 | 0.777 | 0.779 | 38.8% | 71.2% | layers 64 + 32, alpha 0.01 |
+| AdaBoost | 0.707 | 0.753 | 0.764 | 28.5% | 66.7% | 300 rounds, rate 1.0 |
+| Perceptron | 0.599 | 0.620 | 0.637 | 58.3% | 31.9% | no penalty, balanced class weights |
+
+- The neural network is the strongest of the three, and most of its gain comes with PLUTO.
+- The hidden layers add 0.142 ROC AUC over the perceptron on the same inputs, so the relationship between the inputs and an Unsafe rating is not linear.
+
+### Tuning (cross-validation on the training buildings only)
+
+| Setting | Values tested | Result |
+|---|---|---|
+| Network size | (32), (64), (64, 32) | 0.7736, 0.7762, 0.7784; a range of 0.005 |
+| Learning rate | 0.0001, 0.001, 0.01, 0.1 | 0.7655, 0.7784, 0.7769, 0.7375; best at 0.001 |
+| Boosting rounds | 25 to 400 | 0.7629 at 200 and 0.7648 at 400; gains level off |
+
+### Practical performance of the network on the holdout
+
+| Highest-risk share reviewed | Unsafe filings included | Precision |
+|---:|---:|---:|
+| 10% | 33.8% | 77.6% |
+| 20% | 50.8% | 58.3% |
+| 30% | 61.7% | 47.2% |
+
+## Beyond class
+
+- **SMOTE.** Synthetic Unsafe filings are added inside the training pipeline until both classes are the same size. At the same decision rule, recall rises from 38.8% to 57.9% and precision falls from 71.2% to 47.0%. ROC AUC falls from 0.779 to 0.756, so the ranking is less accurate and SMOTE is not part of the final model.
+- **SHAP.** The model-agnostic permutation explainer is applied to 300 holdout filings with 100 training filings as the reference group. The inputs with the largest average impact are a prior Safe rating (0.063, lowers the score), no prior result (0.045, raises it), ever altered (0.034, lowers it), a prior Unsafe rating (0.032, raises it) and building age (0.029, raises it).
+
+## Comparison with the team's models
+
+On all features, Random Forest (0.816, Teammate 3) is ahead of the neural network (0.779). The network is ahead of both single trees (CART 0.765, entropy tree 0.771), and AdaBoost (0.764) is level with CART. SHAP agrees with the tree models' permutation importance, which also ranks the prior rating first.
+
+The comparison slide also lists Naive Bayes, logistic regression and kNN. Those figures come from the team's earlier data build and are not reproduced in this contribution.
+
+## Limitations
+
+- The rating is an engineer's professional judgment, so the models learn recorded ratings, not structural condition.
+- Only buildings that filed are in the data.
+- PLUTO describes each building as it is today, not at the time of filing.
+- The holdout is a set of unseen buildings, not a future inspection cycle.
+- Results come from one split. No confidence intervals were computed.
+- SHAP shows what the network relies on. It does not show causes.
+
+## Files
+
+- `notebooks/04_neural_network.ipynb`: the three models, the tuning sweeps and the practical-performance table.
+- `notebooks/06_smote_shap.ipynb`: SMOTE and SHAP on the network.
+- `src/teammate4.py`: helpers used only by these two notebooks.
+- `results/teammate4_*.csv` and `results/cv_{neural_network,perceptron,boosting_adaboost}_*.csv`: the numbers behind this report.
+
+See `teammate4_reproduction.md` for run instructions, the checks performed and the AI disclosure.
