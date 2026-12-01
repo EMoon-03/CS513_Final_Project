@@ -64,7 +64,6 @@ tree models.
 
 Presenter reference
 
-Slide 10's single “Best k = 25” refers to the weighted model on the verified
-rerun. Use 15 when describing the uniform model. Slides 10–11 display rounded
-figures from the earlier presentation run. This script uses the verified
-values in results/comparison_table.csv and results/supplemental_diagnostics.json.
+Slides 10–11 use the verified values in results/comparison_table.csv and
+results/supplemental_diagnostics.json. The 47% figure is the rounded Unsafe
+recall when reviewing 20% of filings ranked by scaled Euclidean weighted kNN.
