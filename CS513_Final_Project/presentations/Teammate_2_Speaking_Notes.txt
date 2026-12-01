@@ -1,0 +1,69 @@
+Pedro Correa | Teammate 2
+Data preparation and kNN | Slides 7–11 | About five minutes
+
+Slide 7 — Three city datasets (about 65 seconds)
+
+We combined three public NYC datasets. The façade filings give us the inspection
+rating and the recorded filing details. PLUTO gives us building information
+such as age, floor area, and number of floors. The ECB violations file tells us
+what violations were issued and when.
+
+We used the building identification number, or BIN, to connect filings to
+violations. For PLUTO, we matched on borough, block, and lot. Our November 29
+snapshot contains about 88,000 raw façade filings, 858,000 PLUTO records, and
+1.85 million violation records. After filtering and deduplication, we kept
+53,501 initial filings from 15,795 buildings. About 98.6 percent matched PLUTO.
+
+Slide 8 — Preparing the data and holding out buildings (about 65 seconds)
+
+We kept the earliest rated initial filing for each building and inspection
+cycle. We counted only violations issued before that filing. Using a later
+violation would give the model information it couldn't have had at the time.
+We also excluded present-day violation status for the same reason.
+
+We split buildings 80/20 between training and testing. That means filings from
+one building stay together, even if the building appears in several cycles.
+We tuned the models on five training folds that also keep buildings together.
+Imputation, encoding, and scaling were fitted within each training fold. We
+then compared three feature sets to see what each data source adds.
+
+Slide 9 — What the data shows (about 50 seconds)
+
+About 23 percent of the filings were rated Unsafe. The other filings were
+roughly 37 percent Safe and 40 percent SWARMP. That imbalance is why we report
+ROC AUC and pay attention to how many Unsafe cases the model can find.
+
+The previous rating is a strong signal. About 71 percent of filings with a
+prior Unsafe rating were Unsafe again, compared with about 14 percent after a
+prior Safe rating. The age chart also shows a pattern, with the 51–75-year band
+having the highest Unsafe share. These are associations in the filings.
+
+Slide 10 — Uniform and distance-weighted kNN (about 65 seconds)
+
+kNN scores a filing by comparing it to similar training filings. The uniform
+model gives each neighbor an equal vote. The weighted model gives closer
+neighbors more influence. We scale the numeric variables so a measurement
+like square footage does not dominate the distance because of its units.
+
+On the verified rerun with all features, uniform kNN selected 15 neighbors
+and reached 0.736 test ROC AUC. Weighted kNN selected 25 and reached 0.761.
+Weighted kNN did best with filings plus PLUTO, at 0.790. The score fell after
+we added violations, so the extra source helped some models more than others.
+
+Slide 11 — Scaling, distance, and review budget (about 55 seconds)
+
+In the follow-up, the same weighted kNN setup scored 0.676 with unscaled
+Euclidean distance and 0.761 after scaling. Changing to Manhattan distance
+with scaled inputs gave 0.783 on the same holdout.
+
+In one example, two of the five closest training filings were Unsafe. We also
+asked what would happen if inspectors could review only the highest-scored
+fifth of test filings. That group contained about 47 percent of the Unsafe
+cases under scaled Euclidean distance. Now I'll hand off to Sneh for the
+tree models.
+
+Presenter reference
+
+Slides 10–11 use the verified values in results/comparison_table.csv and
+results/supplemental_diagnostics.json. The 47% figure is the rounded Unsafe
+recall when reviewing 20% of filings ranked by scaled Euclidean weighted kNN.

@@ -12,4 +12,19 @@ Naive Bayes AUC: 0.690, 0.685, 0.707. Logistic Regression AUC: 0.710, 0.726, 0.7
 ## Limitations
 The November 29 snapshot is excluded from Git. Do not mix the separately tested November 27 results with the current shared comparison. Current PLUTO is not historical, and a building holdout is not a future-cycle test. This model must not replace a qualified inspector.
 
+## November 29 snapshot reproduction
+
+The integration run reproduced the two models using scikit-learn 1.6.1, the
+matching raw-file hashes, the audited building split, and the corrected severity
+feature. The shared comparison now includes these results.
+
+| Model | Filings | + PLUTO | + Violations |
+|---|---:|---:|---:|
+| Naive Bayes | 0.690 | 0.685 | 0.708 |
+| Logistic Regression | 0.709 | 0.726 | 0.731 |
+
+The leading positive indicator in both models was a previous Unsafe rating.
+For the reproduced logistic model the corresponding odds ratio was 3.67 per
+encoded unit, holding the other encoded inputs fixed.
+
 See `teammate1_reproduction.md` for AI disclosure, provenance and run instructions.

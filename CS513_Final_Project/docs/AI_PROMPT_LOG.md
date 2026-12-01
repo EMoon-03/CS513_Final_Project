@@ -154,6 +154,19 @@ November 29, 2026), rebuilt with `src.build_table` and checked against
 
 **What we changed by hand afterwards:** no manual changes are recorded.
 
+## Team integration and presentation appendix
+
+- **Date:** December 1, 2026
+- **Tool:** OpenAI Codex
+- **Prompt:** Check and supplement unfinished project work, complete Pedro
+  Correa’s Teammate 2 materials, consolidate the PowerPoints and make the
+  branch ready to merge with main.
+- **Files or cells changed:** Final report, kNN notebook and speaking notes,
+  data downloader and tests, shared comparison and diagnostics, and the team
+  PowerPoint’s code walkthrough appendix.
+- **Context given:** Team repository, verified November 29 snapshot, saved
+  model statistics, and the shared presentation.
+
 ## Entry template
 
 - **Date:**
