@@ -3,6 +3,35 @@
 Can building characteristics and earlier violation history help predict whether
 an initial NYC facade filing receives an Unsafe rating?
 
+## Team presentation and report
+
+Use [Team Presentation](presentations/Team_Presentation.pptx) for the combined
+presentation. [Edward Moon's section deck](presentations/Teammate_4_Presentation.pptx)
+and its speaking notes are the versions from commit `37d97b6`. The other
+individual section decks and speaking notes also live alongside the team deck.
+The [team report](notebooks/00_final_report.ipynb) uses the shared November 29
+snapshot. The combined slides preserve an earlier run of the analysis. For
+the verified tree run, the report gives CART an AUC of 0.7652 and Random Forest
+56.3% recall and 63.0% precision at the default cutoff.
+
+The supplemental rows were reproduced on the November 29 inputs using Python
+3.12.16 and scikit-learn 1.6.1. The nine verified tree rows retain their original
+run values. See [the shared comparison](results/comparison_table.csv) and
+[the diagnostic results](results/supplemental_diagnostics.json).
+
+To reproduce the additional models, use the fixed snapshot documented in
+`results/data_audit.json` and rebuild the modeling table. Run the Naive Bayes
+and logistic regression notebook with its snapshot guard enabled as described
+in [Teammate 1's reproduction notes](docs/teammate1_reproduction.md), then run
+the kNN, neural network and comparison notebooks. The existing tree outputs
+already cover the three tree models. With `imbalanced-learn==0.13.0` and
+`shap==0.47.2` installed alongside the lock file, run
+`python -m src.supplemental` after the model notebooks to add the single-layer
+network and AdaBoost scores and reproduce the kNN and Random Forest diagnostics.
+The threshold and SHAP diagnostics apply to a refit and are reported separately.
+
+See the [AI assistance log](docs/AI_PROMPT_LOG.md) for the team-level disclosure.
+
 ## Teammate 3 — Sneh Nada (20047008)
 
 This contribution completes CART, a binary entropy-tree comparison, and Random
@@ -47,7 +76,7 @@ python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreproces
 ```
 
 Raw and processed datasets and fitted model binaries are excluded from Git.
-The notebook saves local fitted estimators under `results/tree_models/`.
+The tree notebook saves local fitted estimators under `results/tree_models/`.
 The checked-in results use the November 29, 2026 downloads: 87,829 facade rows,
 858,312 PLUTO rows and 1,847,310 ECB rows. The modeling table contains 53,501
 filings from 15,795 buildings. Live downloads may change the results.
