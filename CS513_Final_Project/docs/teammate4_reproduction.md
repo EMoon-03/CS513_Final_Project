@@ -6,7 +6,7 @@ These steps work on Windows, macOS and Linux. Every command after step 2 is the 
 
 ## What is reproduced
 
-The neural network, perceptron and AdaBoost results, the SMOTE comparison and the SHAP ranking in `teammate4_report.md`. The saved results use the team's November 29, 2026 data build: 53,501 filings from 15,795 buildings, with 42,795 training and 10,706 holdout filings.
+The neural network, perceptron and AdaBoost results and the SHAP analysis in `teammate4_report.md`. The saved results use the team's November 29, 2026 data build: 53,501 filings from 15,795 buildings, with 42,795 training and 10,706 holdout filings.
 
 ## What you need
 
@@ -66,14 +66,14 @@ The downloads total about 2.8 million rows, so the first command takes a while. 
 
 ```bash
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_neural_network.ipynb
-python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_smote_shap.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_shap.ipynb
 ```
 
 Run notebook 04 first. Notebook 06 reads the selected network settings from `results/comparison_table.csv`.
 
 You can also open each notebook in Jupyter or VS Code and choose "Run All", in the same order.
 
-Notebook 04 took about ten minutes and notebook 06 about two minutes on the Linux machine used for the saved results. Allow more time on a slower laptop. Cross-validation uses two parallel jobs by default. To use more, set `CS513_CV_JOBS` before running:
+Notebook 04 took about ten minutes and notebook 06 under a minute on the Linux machine used for the saved results. Allow more time on a slower laptop. Cross-validation uses two parallel jobs by default. To use more, set `CS513_CV_JOBS` before running:
 
 - Windows (PowerShell): `$env:CS513_CV_JOBS = "4"`
 - macOS or Linux: `export CS513_CV_JOBS=4`
@@ -88,7 +88,7 @@ Holdout ROC AUC, as saved in `results/teammate4_results.csv`:
 | AdaBoost | 0.7073 | 0.7526 | 0.7641 |
 | Perceptron | 0.5993 | 0.6197 | 0.6368 |
 
-SMOTE on the network (`results/teammate4_smote.csv`): ROC AUC 0.7564, recall 57.9%, precision 47.0%. The first SHAP input in `results/teammate4_shap_importance.csv` is "Prior rating: Safe" at 0.0630.
+The first SHAP input in `results/teammate4_shap_importance.csv` is "Prior rating: Safe" at 0.0630. In `results/teammate4_shap_by_source.csv` the shares of impact are 57.5% for filings, 33.2% for PLUTO and 9.3% for violations.
 
 These figures were produced on Linux with Python 3.12.3. The random seeds are fixed, but small floating-point differences between operating systems and processors are possible, so compare results to three decimals.
 
@@ -121,4 +121,4 @@ These checks were run on Linux. The Windows and macOS steps use the same command
 
 ## AI disclosure
 
-The code in `notebooks/04_neural_network.ipynb`, `notebooks/06_smote_shap.ipynb` and `src/teammate4.py`, the Teammate 4 slides and speaking notes, and these two documents were generated with Claude (Anthropic) at Edward Moon's request. Each code file states this in its header. The prompts and the context given are recorded in `docs/AI_PROMPT_LOG.md`, entry 4.
+The code in `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb` and `src/teammate4.py`, the Teammate 4 slides and speaking notes, and these two documents were generated with Claude (Anthropic) at Edward Moon's request. Each code file states this in its header. The prompts and the context given are recorded in `docs/AI_PROMPT_LOG.md`, entry 4.
