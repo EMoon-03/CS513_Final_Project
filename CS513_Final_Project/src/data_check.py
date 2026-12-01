@@ -1,7 +1,5 @@
 # Course      : CS 513 - Data Mining & Machine Learning
-# First Name  : <fill in>
-# Last Name   : <fill in>
-# Id          : <fill in>
+# Maintainer  : Pedro Correa (Teammate 2)
 # Purpose     : The go / no-go check. Prints the numbers the team needs before
 #               committing to this project and saves them to
 #               results/data_check_report.txt.
