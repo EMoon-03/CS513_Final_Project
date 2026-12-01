@@ -31,11 +31,11 @@ building is in both training and testing.
 | 1 | Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` | 1–6 | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
 | 2 | Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` | 7–11 | `presentations/Teammate_2_Speaking_Notes.txt` |
 | 3 | Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` | 12–15 | `results/Teammate_3_Report.html` |
-| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `src/teammate4.py` | 16–21 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
+| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `src/teammate4.py` | 16–22 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
 
 The [team PowerPoint](presentations/Team_Presentation.pptx) is the combined
-deck. Its appendix walks through the shared pipeline, each model, and the
-supplementary experiments. Individual speaking notes live alongside it.
+deck. Its appendix holds source code: Teammate 1's on slides 23–26,
+Teammate 2's on slides 27–31 and Teammate 4's, condensed, on slides 32–35. Individual speaking notes live alongside it.
 
 ## Results on the held-out buildings
 
@@ -168,7 +168,7 @@ impact, PLUTO inputs 33.2% and violation inputs 9.3%.
 - `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
 - `notebooks/06_shap.ipynb`: SHAP on the network (which inputs and which data source move its score), with conclusions.
 - `src/teammate4.py`: helpers used only by these two notebooks.
-- `presentations/Team_Presentation.pptx`: slides 16–21 cover the comparison and Teammate 4 methods. The appendix points to the source in notebooks 04 and 06 and `src/teammate4.py`.
+- `presentations/Team_Presentation.pptx`: slides 16–22 cover the Teammate 4 methods, SHAP, the comparison, findings and limitations. The appendix (slides 32–35) holds the condensed source of notebooks 04 and 06 and `src/teammate4.py`; the full code is in those files.
 - `presentations/Teammate_4_Speaking_Notes.txt`: the full spoken script as plain text.
 - `results/teammate4_results.csv`: nine model and feature-set rows (also added to `comparison_table.csv`).
 - `results/cv_neural_network_*.csv`, `cv_perceptron_*.csv` and `cv_boosting_adaboost_*.csv`: all candidate fold scores.

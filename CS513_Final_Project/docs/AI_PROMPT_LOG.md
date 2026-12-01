@@ -98,7 +98,7 @@ deck, the project plan and the syllabus schedule.
   (new helpers for those two notebooks), `results/teammate4_*.csv`,
   `results/cv_neural_network_*.csv`, `results/cv_perceptron_*.csv`,
   `results/cv_boosting_adaboost_*.csv`, nine added rows in
-  `results/comparison_table.csv`, slides 16 to 21 of
+  `results/comparison_table.csv`, slides 16 to 22 of
   `presentations/Team_Presentation.pptx`,
   `presentations/Teammate_4_Speaking_Notes.txt`, `requirements-teammate4-lock.txt`,
   `docs/teammate4_report.md`, `docs/teammate4_reproduction.md`, and the project
@@ -148,6 +148,17 @@ deck, the project plan and the syllabus schedule.
 38. "Any graphs/models for teammate 4 for my slides"
 39. "which model or graph for teammate 4 helps/benefits our project findings the most and the solution to our question? (We will use one in-class method and data graph and 1 outside-class method and graph too."
 40. "Use Shap model and data instead of Smote model then....please with added data graph(s) for each…REDO REDO…..we don’t use Smote model!!" (SMOTE was removed from the Teammate 4 notebook, results, slides and documents; notebook 06 is now `06_shap.ipynb`)
+41. "SHAP slide should be a seperate slide on itself and it should be right after neural network slides and before our findings and conclusion slides....please" (SHAP became slide 18 of the team deck; the comparison, key findings, limitations and references moved to slides 19 to 22)
+42. "Add my code as appendix under Pedro;'s slides as Edward Moon.... Remove slides 23 to 36 please as they are redundant now...Condense my code please" (the 14 code-walkthrough slides were removed from the team deck; the condensed source of notebooks 04 and 06 and `src/teammate4.py` was added as four appendix slides, leaving out imports, charts, table formatting and file saving)
+43. "Merge this into the Team Presentation too please" (with the deck `Fa_ade_Inspection_Safety_Program.pptx`; Pedro Correa's photo and student ID on the title slide and his five source-code appendix slides were merged into the team deck as slides 27 to 31; the Teammate 4 appendix is now slides 32 to 35)
+44. "Does Neutral Network and Shaps use any references?"
+45. "Yes, add these citations and this photo too" (the scikit-learn and SHAP papers were added to the References slide and to `docs/teammate4_report.md`; Edward Moon's photo was placed on the title slide)
+46. "For my part 4, does the SHAP help with the findings?"
+47. "what other model would help instead of shap or smote?"
+48. "Sure run it then" (a trial run of gradient boosting on the three feature stages; test ROC AUC 0.757, 0.804 and 0.812; it was not added to the notebooks, results or slides)
+49. "Why did you recommend shap instead of xgboost?"
+50. "Recall the project guidelines and the outside class techniques too"
+51. "Push my presentation into the project please, replace all old copies of our slides"
 
 Questions asked on December 1 that changed no file are not listed.
 
