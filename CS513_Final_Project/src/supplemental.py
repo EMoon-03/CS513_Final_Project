@@ -1,15 +1,14 @@
-"""Additional team experiments and diagnostics on the shared building split."""
+"""Additional kNN and Random Forest diagnostics on the shared building split."""
 
 import ast
 import json
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import AdaBoostClassifier, RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import precision_recall_curve, roc_auc_score
 from sklearn.model_selection import cross_val_predict
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import make_pipeline
 
 import config
@@ -17,21 +16,6 @@ from src import evaluate, prep
 
 
 FULL_FEATURES = "3_plus_violations"
-
-
-def run_additional_models(df):
-    """Run the single-layer network and AdaBoost from the team deck."""
-    evaluate.run_feature_steps(
-        "Perceptron (logistic output)",
-        MLPClassifier(hidden_layer_sizes=(), early_stopping=True, max_iter=300,
-                      random_state=config.SEED),
-        {"alpha": [1e-4, 1e-2]}, kind="scaled", df=df,
-    )
-    evaluate.run_feature_steps(
-        "AdaBoost", AdaBoostClassifier(random_state=config.SEED),
-        {"n_estimators": [25, 50, 100, 200, 400], "learning_rate": [0.5, 1.0]},
-        kind="plain", df=df,
-    )
 
 
 def knn_diagnostics(X_train, y_train, X_test, y_test, neighbors):
@@ -122,9 +106,7 @@ def run_diagnostics(df):
 
 
 def main():
-    df = prep.load_table()
-    run_additional_models(df)
-    run_diagnostics(df)
+    run_diagnostics(prep.load_table())
 
 
 if __name__ == "__main__":
