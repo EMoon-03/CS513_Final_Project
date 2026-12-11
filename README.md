@@ -73,39 +73,9 @@ The raw and processed data are not stored in Git. The "Reproduce" section below
 rebuilds them. The sections that follow give the detail for Teammate 3 and
 Teammate 4.
 
-## Teammate 3 — Sneh Nada
-
-This contribution completes CART, a binary entropy-tree comparison, and Random
-Forest across three feature sets: filings only, filings plus PLUTO, and filings
-plus PLUTO plus earlier violations. The original notebooks for other owners
-remain unchanged.
-
-Sneh Nada is accountable only for Teammate 3's tree models, analysis, presentation,
-and references. Teammate 2's data preparation and kNN are assigned to a different
-team member; no ownership of that work is attributed to Sneh.
-
-Full-feature held-out ROC AUC is 0.7652 for CART, 0.7711 for the entropy tree,
-and 0.8156 for Random Forest. Forest Unsafe recall is 56.3%, precision is 63.0%,
-and F1 is 0.5946 at the default decision rule. Its highest-risk 20% of filings
-contains 55.7% of the Unsafe holdout cases.
-
-## Files
-
-- `notebooks/03_decision_tree.ipynb`: executed models, tuning, diagrams and interpretation.
-- `notebooks/00_final_report.ipynb`: the tree-model section added to the original team template.
-- `presentations/Team_Presentation.pptx`: verified tree slides in the combined deck.
-- `presentations/Teammate_3_Speaking_Notes.txt`: five-minute script and questions.
-- `results/Teammate_3_Report.html`: measured results, explanations, references and limitations.
-- `results/tree_results.csv` and `comparison_table.csv`: nine tree model/feature configurations.
-- `results/cv_cart_*.csv`, `cv_c4_5_style_entropy_*.csv`, and `cv_random_forest_*.csv`: all candidate fold scores (900 CV fits).
-- `results/tree_figures/`: split diagram, depth curve, importance plots and holdout diagnostics.
-- `results/tree_predictions_*.csv`, `tree_first_splits.csv`, `cart_depth_curve.csv`, `rf_*importance.csv`, and `tree_priority_metrics.csv`: supporting evidence.
-- `results/data_audit.json`, `data_check_report.txt`, `building_split.csv`, `cv_fold_audit.csv`, `missing_values.csv`, `metadata/`, and `source_row_counts.json`: shared input provenance and split checks used by the tree experiments.
-- `requirements-teammate3-lock.txt`: tested package versions (Python 3.12.4).
-
 ## Reproduce
 
-Run these commands from this inner project directory:
+Run these commands from the repository root. They download the data, check it, build the modeling table, run the data tests and re-run the tree notebook. The other notebooks run the same way; see each contributor's notes below.
 
 ```bash
 pip install -r requirements-teammate3-lock.txt
@@ -138,15 +108,6 @@ python -m src.build_table
 This gives the same 53,501 filings and the same values as the table used for
 the results.
 
-## Shared fixes required for these experiments
-
-The verified wall source fields are `exterior_wall_type_s_` and
-`exterior_wall_material_s_`. The hazard filter excludes Non-Hazardous values.
-The evaluation helper bounds parallel workers (default two, configurable through
-`CS513_CV_JOBS`) and saves every candidate's cross-validation scores. The fake
-fixture uses the corrected wall field names. Regression checks cover initial
-labels, strictly prior violation history, severity and building separation.
-
 ## Method and limitations
 
 Unsafe is class 1; Safe and SWARMP are class 0. Keep the earliest rated initial
@@ -162,7 +123,50 @@ wall vocabulary is chosen before splitting, missing wall descriptions become
 zero flags, and the building holdout spans historical cycles rather than a
 future cycle. Importance reflects association, not cause.
 
-## Teammate 4 — Edward Moon
+## Contributor notes
+
+Details, file lists and reproduction steps for individual parts.
+
+### Teammate 3 — Sneh Nada
+
+This contribution completes CART, a binary entropy-tree comparison, and Random
+Forest across three feature sets: filings only, filings plus PLUTO, and filings
+plus PLUTO plus earlier violations. The original notebooks for other owners
+remain unchanged.
+
+Sneh Nada is accountable only for Teammate 3's tree models, analysis, presentation,
+and references. Teammate 2's data preparation and kNN are assigned to a different
+team member; no ownership of that work is attributed to Sneh.
+
+Full-feature held-out ROC AUC is 0.7652 for CART, 0.7711 for the entropy tree,
+and 0.8156 for Random Forest. Forest Unsafe recall is 56.3%, precision is 63.0%,
+and F1 is 0.5946 at the default decision rule. Its highest-risk 20% of filings
+contains 55.7% of the Unsafe holdout cases.
+
+#### Files
+
+- `notebooks/03_decision_tree.ipynb`: executed models, tuning, diagrams and interpretation.
+- `notebooks/00_final_report.ipynb`: the tree-model section added to the original team template.
+- `presentations/Team_Presentation.pptx`: verified tree slides in the combined deck.
+- `presentations/Teammate_3_Speaking_Notes.txt`: five-minute script and questions.
+- `results/Teammate_3_Report.html`: measured results, explanations, references and limitations.
+- `results/tree_results.csv` and `comparison_table.csv`: nine tree model/feature configurations.
+- `results/cv_cart_*.csv`, `cv_c4_5_style_entropy_*.csv`, and `cv_random_forest_*.csv`: all candidate fold scores (900 CV fits).
+- `results/tree_figures/`: split diagram, depth curve, importance plots and holdout diagnostics.
+- `results/tree_predictions_*.csv`, `tree_first_splits.csv`, `cart_depth_curve.csv`, `rf_*importance.csv`, and `tree_priority_metrics.csv`: supporting evidence.
+- `results/data_audit.json`, `data_check_report.txt`, `building_split.csv`, `cv_fold_audit.csv`, `missing_values.csv`, `metadata/`, and `source_row_counts.json`: shared input provenance and split checks used by the tree experiments.
+- `requirements-teammate3-lock.txt`: tested package versions (Python 3.12.4).
+
+#### Shared fixes required for these experiments
+
+The verified wall source fields are `exterior_wall_type_s_` and
+`exterior_wall_material_s_`. The hazard filter excludes Non-Hazardous values.
+The evaluation helper bounds parallel workers (default two, configurable through
+`CS513_CV_JOBS`) and saves every candidate's cross-validation scores. The fake
+fixture uses the corrected wall field names. Regression checks cover initial
+labels, strictly prior violation history, severity and building separation.
+
+### Teammate 4 — Edward Moon
 
 This contribution adds a neural network (multi-layer perceptron), a perceptron
 and AdaBoost on the same three feature sets, the same seed-513 building split
@@ -179,7 +183,7 @@ moves the network's score most, which agrees with the tree models' permutation
 importance. By data source, filing inputs carry 57.5% of the network's SHAP
 impact, PLUTO inputs 33.2% and violation inputs 9.3%.
 
-### Teammate 4 files
+#### Teammate 4 files
 
 - `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
 - `notebooks/06_shap.ipynb`: SHAP on the network (which inputs and which data source move its score), with conclusions.
@@ -194,10 +198,9 @@ impact, PLUTO inputs 33.2% and violation inputs 9.3%.
 - `docs/teammate4_reproduction.md`: run instructions, checks performed and the AI disclosure.
 - `docs/AI_PROMPT_LOG.md`: the prompts behind the AI-generated code, as the course AI policy requires.
 
-### Reproduce Teammate 4
+#### Reproduce Teammate 4
 
-Build the table as described under "Reproduce", then run from this inner
-project directory:
+Build the table as described under "Reproduce", then run from the repository root:
 
 ```bash
 pip install -r requirements-teammate3-lock.txt -r requirements-teammate4-lock.txt
@@ -209,7 +212,7 @@ Run notebook 04 first, because notebook 06 reads the network settings it chose.
 The checked-in results use the same modeling table, building split and folds as
 the tree models.
 
-### Teammate 4 limitations
+#### Teammate 4 limitations
 
 The limitations listed for the tree models apply here too. In addition: the
 perceptron gives a signed distance, not a probability, so only its ranking is

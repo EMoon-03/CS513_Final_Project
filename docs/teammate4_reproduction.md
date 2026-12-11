@@ -19,10 +19,10 @@ The neural network, perceptron and AdaBoost results and the SHAP analysis in `te
 
 ```bash
 git clone https://github.com/EMoon-03/CS513_Final_Project.git
-cd CS513_Final_Project/CS513_Final_Project
+cd CS513_Final_Project
 ```
 
-All later commands are run from this inner `CS513_Final_Project` folder.
+All later commands are run from this repository root folder.
 
 ## Step 2. Create an environment
 
@@ -98,7 +98,7 @@ These figures were produced on Linux with Python 3.12.3. The random seeds are fi
 |---|---|
 | `python` or `py` is not recognized | Install Python 3.12, then reopen the terminal. On macOS and Linux the command may be `python3`. |
 | PowerShell will not run `Activate.ps1` | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again. |
-| `No module named 'src'` or `'config'` | Run the command from the inner `CS513_Final_Project` folder. |
+| `No module named 'src'` or `'config'` | Run the command from the repository root folder. |
 | `Run 04_neural_network.ipynb first` | Notebook 06 was run before notebook 04. Run 04, then 06. |
 | A file under `data/` is not found | Repeat step 3. |
 | Results differ from the table above | The download is probably newer than November 29. See step 3. |
