@@ -62,18 +62,19 @@ python -m unittest tests.test_data_rules -v
 
 The downloads total about 2.8 million rows, so the first command takes a while. NYC Open Data is updated over time, so a fresh download can differ from the November 29 files. To match the saved results exactly, use the November 29 raw files from the team's data owner, place them in `data/raw/`, and compare the build with `results/data_audit.json`, `results/building_split.csv` and `results/cv_fold_audit.csv`.
 
-## Step 4. Run the two notebooks
+## Step 4. Run the notebooks
 
 ```bash
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_neural_network.ipynb
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_shap.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/08_xgboost.ipynb
 ```
 
-Run notebook 04 first. Notebook 06 reads the selected network settings from `results/comparison_table.csv`.
+Run notebook 04 first. Notebook 06 reads the selected network settings from `results/comparison_table.csv`, and notebook 08 reads notebook 06's SHAP shares.
 
 You can also open each notebook in Jupyter or VS Code and choose "Run All", in the same order.
 
-Notebook 04 took about ten minutes and notebook 06 under a minute on the Linux machine used for the saved results. Allow more time on a slower laptop. Cross-validation uses two parallel jobs by default. To use more, set `CS513_CV_JOBS` before running:
+Notebook 04 took about ten minutes, notebook 06 under a minute and notebook 08 about twelve minutes on the Linux machine used for the saved results. Allow more time on a slower laptop. Cross-validation uses two parallel jobs by default. To use more, set `CS513_CV_JOBS` before running:
 
 - Windows (PowerShell): `$env:CS513_CV_JOBS = "4"`
 - macOS or Linux: `export CS513_CV_JOBS=4`
@@ -121,4 +122,4 @@ These checks were run on Linux. The Windows and macOS steps use the same command
 
 ## AI disclosure
 
-The code in `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb` and `src/teammate4.py`, the Teammate 4 slides and speaking notes, and these two documents were generated with Claude (Anthropic) at Edward Moon's request. Each code file states this in its header. The prompts and the context given are recorded in `docs/AI_PROMPT_LOG.md`, entry 4.
+The code in `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `notebooks/08_xgboost.ipynb` and `src/teammate4.py`, the Teammate 4 slides and speaking notes, and these two documents were generated with Claude (Anthropic) at Edward Moon's request. Each code file states this in its header. The prompts and the context given are recorded in `docs/AI_PROMPT_LOG.md`, entries 4 and 5.

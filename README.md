@@ -31,7 +31,7 @@ building is in both training and testing.
 | 1 | Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` | 1–6 | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
 | 2 | Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` | 7–11 | `presentations/Teammate_2_Speaking_Notes.txt` |
 | 3 | Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` | 12–15 | `results/Teammate_3_Report.html` |
-| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SHAP, model comparison | `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `src/teammate4.py` | 16–22 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
+| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SHAP, model comparison; XGBoost (added after the presentation) | `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `notebooks/08_xgboost.ipynb`, `src/teammate4.py` | 16–22 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
 
 The [team PowerPoint](presentations/Team_Presentation.pptx) is the combined
 deck. Its appendix holds source code: Teammate 1's on slides 23–26,
@@ -44,6 +44,7 @@ November 29 table:
 
 | Model | Filings only | + PLUTO | + Violations | Owner |
 |---|---:|---:|---:|---|
+| XGBoost | 0.759 | 0.817 | 0.824 | Edward Moon |
 | Random Forest | 0.758 | 0.810 | 0.816 | Sneh Nada |
 | Neural network | 0.756 | 0.777 | 0.779 | Edward Moon |
 | Entropy tree (C4.5-style) | 0.752 | 0.766 | 0.771 | Sneh Nada |
@@ -55,14 +56,18 @@ November 29 table:
 | kNN (uniform) | 0.725 | 0.742 | 0.736 | Pedro Correa |
 | kNN (distance-weighted) | 0.732 | 0.790 | 0.761 | Pedro Correa |
 
-Random Forest is the best model, and the added data helps: most of the gain
-comes with PLUTO. Naive Bayes and logistic regression results are reported in
+XGBoost and Random Forest are the two strongest models. XGBoost scores highest on
+the held-out buildings (0.824 against 0.816), and cross-validation agrees on the
+order (0.816 against 0.812), but that gap is smaller than the spread across folds,
+so the two are close to level. XGBoost was added after the presentation, so it is
+not in the slides. The added data helps every model: most of the gain comes with
+PLUTO. Naive Bayes and logistic regression results are reported in
 `docs/teammate1_report.md`.
 
 ## Repository layout
 
-- `src/`: shared code to download the data, check it, build the modeling table, prepare features and evaluate models. `src/teammate4.py` holds helpers for notebooks 04 and 06 only.
-- `notebooks/`: model notebooks and the executed team report, `00_final_report.ipynb`. Notebook 07 contains the simple baselines and the supplementary Random Forest SMOTE experiment.
+- `src/`: shared code to download the data, check it, build the modeling table, prepare features and evaluate models. `src/teammate4.py` holds helpers for notebooks 04, 06 and 08 only.
+- `notebooks/`: model notebooks and the executed team report, `00_final_report.ipynb`. Notebook 07 contains the simple baselines and the supplementary Random Forest SMOTE experiment. Notebook 08 adds XGBoost.
 - `results/`: saved scores, cross-validation fold scores, predictions and the data audit files.
 - `presentations/`: the team deck and individual speaking notes.
 - `docs/`: written reports, reproduction guides and `AI_PROMPT_LOG.md`, the AI disclosure.
@@ -183,6 +188,15 @@ moves the network's score most, which agrees with the tree models' permutation
 importance. By data source, filing inputs carry 57.5% of the network's SHAP
 impact, PLUTO inputs 33.2% and violation inputs 9.3%.
 
+**XGBoost (added after the presentation).** `notebooks/08_xgboost.ipynb` adds
+gradient-boosted trees with the same split, folds and feature steps. Cross-validation
+chose depth 11, learning rate 0.03 and 300 rounds on all features. Held-out ROC AUC
+is 0.824 (0.759 filings only, 0.817 with PLUTO), the highest of any model, with Unsafe
+precision 80.9% and recall 43.2% at the default rule. The riskiest 10% of filings by
+its score contain 37.3% of the Unsafe holdout cases, 85.5% of them Unsafe. Exact SHAP
+(TreeExplainer) on all 10,706 holdout filings again ranks the prior rating first; by
+source, filing inputs carry 55.2% of the impact, PLUTO 27.7% and violations 17.1%.
+
 #### Teammate 4 files
 
 - `notebooks/04_neural_network.ipynb`: the three models, three tuning sweeps, holdout diagnostics and conclusions.
@@ -193,7 +207,9 @@ impact, PLUTO inputs 33.2% and violation inputs 9.3%.
 - `results/teammate4_results.csv`: nine model and feature-set rows (also added to `comparison_table.csv`).
 - `results/cv_neural_network_*.csv`, `cv_perceptron_*.csv` and `cv_boosting_adaboost_*.csv`: all candidate fold scores.
 - `results/teammate4_sweeps.csv`, `teammate4_priority_metrics.csv`, `teammate4_predictions_neural_network.csv`, `teammate4_shap_importance.csv` and `teammate4_shap_by_source.csv`: supporting evidence.
-- `requirements-teammate4-lock.txt`: the two extra packages and their tested versions.
+- `notebooks/08_xgboost.ipynb`: XGBoost on the three feature steps, the comparison with the team's models, the inspection ranking and SHAP, with conclusions.
+- `results/xgboost_results.csv`, `xgboost_priority_metrics.csv`, `xgboost_shap_importance.csv`, `xgboost_shap_by_source.csv`, `cv_xgboost_*.csv` and `results/xgboost_figures/`: XGBoost evidence (its three rows are also in `comparison_table.csv`).
+- `requirements-teammate4-lock.txt`: the extra packages and their tested versions.
 - `docs/teammate4_report.md`: methods, results, beyond-class work and limitations.
 - `docs/teammate4_reproduction.md`: run instructions, checks performed and the AI disclosure.
 - `docs/AI_PROMPT_LOG.md`: the prompts behind the AI-generated code, as the course AI policy requires.
@@ -206,9 +222,11 @@ Build the table as described under "Reproduce", then run from the repository roo
 pip install -r requirements-teammate3-lock.txt -r requirements-teammate4-lock.txt
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_neural_network.ipynb
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/06_shap.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/08_xgboost.ipynb
 ```
 
-Run notebook 04 first, because notebook 06 reads the network settings it chose.
+Run notebook 04 first, because notebook 06 reads the network settings it chose
+and notebook 08 compares against notebook 06's SHAP shares.
 The checked-in results use the same modeling table, building split and folds as
 the tree models.
 
@@ -224,7 +242,8 @@ can shift slightly with other package versions.
 
 References: https://scikit-learn.org/stable/modules/neural_networks_supervised.html,
 https://scikit-learn.org/stable/modules/ensemble.html#adaboost,
-https://imbalanced-learn.org/stable/over_sampling.html and https://shap.readthedocs.io/.
+https://imbalanced-learn.org/stable/over_sampling.html, https://shap.readthedocs.io/
+and https://xgboost.readthedocs.io/.
 
 ## Sources
 

@@ -167,6 +167,25 @@ November 29, 2026), rebuilt with `src.build_table` and checked against
 - **Context given:** Team repository, verified November 29 snapshot, saved
   model statistics, and the shared presentation.
 
+## Entry 5: XGBoost (after the presentation)
+
+- **Date:** 2026-12-11
+- **Tool:** Claude (Anthropic), chat with a code workspace
+- **Who asked:** Edward Moon (Teammate 4)
+- **Files or cells changed:** `notebooks/08_xgboost.ipynb` (new),
+  `results/xgboost_*.csv`, `results/cv_xgboost_*.csv`,
+  `results/xgboost_figures/` (new), three added rows in
+  `results/comparison_table.csv`, `requirements.txt` and
+  `requirements-teammate4-lock.txt` (xgboost), the XGBoost parts of
+  `README.md`, `docs/teammate4_report.md` and `docs/teammate4_reproduction.md`.
+  No shared file in `src/` and no other teammate's notebook or result was changed.
+- **Prompt:** "what if we used XGBoost for the entire thing....redo as I realized
+  we didnt use it at all"
+- **Context given:** this repository on `main`, with the modeling table rebuilt
+  from `results/data_bundle/` (53,501 filings, 15,795 buildings). The grid was
+  widened once (depth 3–7 to 5–11) after the first run chose the deepest trees.
+- **What we changed by hand afterwards:** no manual changes are recorded.
+
 ## Entry template
 
 - **Date:**

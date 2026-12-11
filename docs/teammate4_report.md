@@ -58,6 +58,21 @@ On all features, Random Forest (0.816, Teammate 3) is ahead of the neural networ
 
 The comparison slide also lists Naive Bayes, logistic regression and kNN. Those models are run by Teammates 1 and 2 on the same November 29 table, and their scores are in `results/comparison_table.csv`.
 
+## Added after the presentation: XGBoost
+
+The team had not tried gradient boosting with a modern library, so `notebooks/08_xgboost.ipynb` adds XGBoost on the same split, folds and feature steps. Inputs use the `plain` preparation (no scaling), each tree sees 80% of the rows and 80% of the inputs, and cross-validation chooses the depth (5, 7, 9 or 11), learning rate (0.03 or 0.05) and rounds (300 or 600).
+
+| Features | Test ROC AUC | Recall | Precision | CV ROC AUC | Chosen settings |
+|---|---:|---:|---:|---:|---|
+| Filings only | 0.759 | 29.7% | 75.8% | 0.750 | depth 7, rate 0.03, 300 rounds |
+| + PLUTO | 0.817 | 44.8% | 80.7% | 0.805 | depth 11, rate 0.03, 600 rounds |
+| + Violations | 0.824 | 43.2% | 80.9% | 0.816 | depth 11, rate 0.03, 300 rounds |
+
+- XGBoost has the highest held-out ROC AUC of any model (0.824, against 0.816 for Random Forest and 0.779 for the network). Cross-validation agrees on the order (0.816 against 0.812), but the gap is smaller than the spread across folds (about 0.006), so XGBoost and Random Forest are close to level.
+- The chosen settings sit at the edge of the grid, but the best few differ by under 0.002 in cross-validation, inside the fold noise.
+- Reviewing the riskiest 10% of filings finds 37.3% of the Unsafe holdout cases at 85.5% precision (the network: 33.8% at 77.6%).
+- Exact SHAP (TreeExplainer) on all 10,706 holdout filings ranks the prior rating first, as for the network. By source, filing inputs carry 55.2% of the impact, PLUTO 27.7% and violations 17.1%, so XGBoost uses the violation history more than the network does (9.3%).
+
 ## Limitations
 
 - The rating is an engineer's professional judgment, so the models learn recorded ratings, not structural condition.
@@ -70,6 +85,7 @@ The comparison slide also lists Naive Bayes, logistic regression and kNN. Those 
 ## References
 
 - Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830. Used for the perceptron, the neural network and AdaBoost.
+- Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *Proceedings of KDD 2016*, 785–794. Used for XGBoost.
 - Lundberg, S. M., & Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. *Advances in Neural Information Processing Systems 30*. The source for SHAP.
 - Larose, D. T. *Discovering Knowledge in Data*. Wiley. The course text.
 
@@ -78,6 +94,7 @@ The comparison slide also lists Naive Bayes, logistic regression and kNN. Those 
 - `presentations/Team_Presentation.pptx`: slides 16 to 22 (SHAP is slide 18), with the condensed Teammate 4 source code in the appendix (slides 32 to 35).
 - `notebooks/04_neural_network.ipynb`: the three models, the tuning sweeps and the practical-performance table.
 - `notebooks/06_shap.ipynb`: SHAP on the network, by input and by data source.
+- `notebooks/08_xgboost.ipynb`: XGBoost, added after the presentation, with SHAP.
 - `src/teammate4.py`: helpers used only by these two notebooks.
 - `results/teammate4_*.csv` and `results/cv_{neural_network,perceptron,boosting_adaboost}_*.csv`: the numbers behind this report.
 

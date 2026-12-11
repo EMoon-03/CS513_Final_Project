@@ -1,0 +1,80 @@
+input,mean_abs_shap
+Prior rating: Safe,0.39723268
+Years since last violation,0.2717286
+Prior rating: Unsafe,0.219267
+Building age,0.21241632
+Units,0.20453306
+Prior rating: No prior result,0.17000392
+Floors,0.113207385
+Floor area,0.10868245
+Prior rating: SWARMP,0.08247588
+Cycle: 9,0.07493148
+Cycle: 7,0.07187486
+"Violations, total",0.06909887
+Class 1 violations,0.06857297
+Wall type: Brick masonry,0.066691935
+Years since alteration,0.06646713
+Wall type: Other,0.06441609
+Cycle: 8,0.056286376
+"Violations, last 5 years",0.05261312
+Borough: Brooklyn,0.052234646
+Borough: Bronx,0.049635015
+Construction violations,0.047481544
+Borough: Manhattan,0.047322243
+Wall material: Terra cotta,0.0392114
+Cycle: 6,0.031571735
+Cycle: 10,0.03117477
+Wall material: Masonry,0.026231503
+Building class: R,0.026190946
+Wall material: Natural stone,0.02575689
+Borough: Queens,0.021994138
+Wall material: Glass,0.021451779
+Wall material: Other,0.02096564
+Building class: D,0.01604343
+Historic district,0.015738225
+Wall type: Steel frame,0.012473974
+Wall material: Concrete,0.011399155
+Wall type: Masonry load bearing wall,0.01122522
+Ever altered,0.009201504
+Wall type: Terra cotta,0.008833368
+Wall type: Masonry cavity wall,0.008431809
+Building class: I,0.008182118
+Building class: C,0.007465121
+Wall material: EIFS,0.007457322
+Building class: O,0.006675329
+Wall type: Concrete,0.005863289
+Building age: not recorded,0.0052878736
+Wall type: Concrete frame,0.004432823
+Floor area: not recorded,0.003222676
+Landmark,0.0031140256
+Building class: H,0.0029651148
+Floors: not recorded,0.0026470677
+Years since alteration: not recorded,0.002564792
+Building class: Z,0.0022535478
+Building class: W,0.0017783106
+Borough: Staten Island,0.001731771
+Building class: G,0.0012163366
+Wall material: Stucco,0.0011608306
+Landmark: not recorded,0.0010258667
+Building class: N,0.0009913094
+Units: not recorded,0.0009218096
+Building class: E,0.00077530934
+Any violation,0.00044946183
+Building class: U,0.00039889492
+Building class: K,0.00024836152
+Building class: P,0.00020108467
+Building class: V,0.0001349767
+Building class: F,8.165384e-05
+Building class: Y,7.09882e-05
+Years since last violation: not recorded,7.0220754e-05
+Historic district: not recorded,6.183093e-05
+Building class: M,4.4306584e-05
+Building class: T,2.5771502e-05
+Building class: B,1.4066211e-05
+Ever altered: not recorded,0.0
+Cycle: Missing,0.0
+Building class: A,0.0
+Building class: Q,0.0
+Building class: J,0.0
+Building class: Unknown,0.0
+Building class: S,0.0
