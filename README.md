@@ -1,68 +1,152 @@
-# CS 513: Predicting Unsafe NYC Building Facades
+# NYC Facade Safety Prediction
 
-Can building characteristics and earlier violation history help predict whether
-an initial NYC facade filing receives an Unsafe rating?
+Predicting which New York City building facade inspections will be rated **Unsafe**, using three public city datasets.
 
-CS 513 (Data Mining and Machine Learning), Stevens Institute of Technology, Fall 2026.
-Team: Alessandro Koufos, Pedro Correa, Sneh Nada and Edward Moon.
+A team project for CS 513 (Data Mining and Machine Learning) at Stevens Institute of Technology, Fall 2026, by Alessandro Koufos, Pedro Correa, Sneh Nada and Edward Moon.
 
-## Project overview
+## The short version
 
-New York City's Facade Inspection Safety Program requires an exterior inspection
-every five years for buildings taller than six stories. Each filing is rated
-Safe, SWARMP or Unsafe. This project predicts the Unsafe rating (class 1) and
-tests whether two added public sources improve on the filing data alone.
+New York City requires an exterior wall inspection every five years for buildings taller than six stories. Each inspection is filed with the Department of Buildings and rated Safe, SWARMP (safe, but needs repairs) or Unsafe. About 23% of filings are rated Unsafe.
 
-| Feature stage | Source added | Inputs |
-|---|---|---:|
-| Filings only | DOB facade compliance filings | 19 |
-| + PLUTO | Building characteristics from the PLUTO tax-lot file | 28 |
-| + Violations | Each building's earlier DOB ECB violations | 34 |
+We asked two questions:
 
-The modeling table has 53,501 filings from 15,795 buildings, built from the
-November 29, 2026 downloads. Every model uses the same split (80% of buildings
-for training, 20% held out, seed 513) and the same five grouped folds, so no
-building is in both training and testing.
+1. Can a model tell, from public records alone, which filings are likely to be rated Unsafe?
+2. Does adding more public data about each building make that prediction better?
 
-## Who did what
+The answer to both is yes.
 
-| Part | Member | Work | Code | Slides | Write-up |
-|---|---|---|---|---|---|
-| 1 | Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` | 1–6 | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
-| 2 | Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` | 7–11 | `presentations/Teammate_2_Speaking_Notes.txt` |
-| 3 | Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` | 12–15 | `results/Teammate_3_Report.html` |
-| 4 | Edward Moon | Neural network, perceptron, AdaBoost, SHAP, model comparison; XGBoost (added after the presentation) | `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `notebooks/08_xgboost.ipynb`, `src/teammate4.py` | 16–22 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
+- **Data:** 53,501 inspection filings from 15,795 buildings, joined with city records on building characteristics and past violations.
+- **Models:** 11 models compared on the same data, from Naive Bayes to XGBoost.
+- **Best result:** XGBoost, with a ROC AUC of 0.824 on buildings it had never seen. (ROC AUC measures how well a model ranks risky filings above safe ones: 0.5 is a coin flip and 1.0 is perfect.)
+- **What that means in practice:** of the 10% of filings the model scores as riskiest, 85.5% were rated Unsafe. That is 3.7 times the overall rate.
+- **What helped most:** adding building characteristics such as age, height and number of units. Past violations added a little more.
 
-The [team PowerPoint](presentations/Team_Presentation.pptx) is the combined
-deck. Its appendix holds source code: Teammate 1's on slides 23–26,
-Teammate 2's on slides 27–31 and Teammate 4's, condensed, on slides 32–35. Individual speaking notes live alongside it.
+This is a retrospective study of past ratings. It is not a tool for replacing an inspector. See [Limitations](#limitations).
 
-## Results on the held-out buildings
+![ROC AUC on held-out buildings for four models as data sources are added](results/xgboost_figures/xgboost_feature_steps.png)
 
-ROC AUC from `results/comparison_table.csv`, which holds every model run on the
-November 29 table:
+*Each line is one model. Moving right adds a data source. The dashed line is a [published filings-only model](https://huggingface.co/iaac-maai/day2-team1-unsafe-facade), measured on its own test split, so it is a reference point and not a like-for-like comparison.*
+
+## What the best model could do for inspectors
+
+Suppose inspectors could review only part of the filings first, starting with the ones the model scores as riskiest. On the 10,706 held-out filings, 2,458 of which were rated Unsafe, XGBoost gives:
+
+| Riskiest share reviewed | Filings reviewed | Rated Unsafe among them | Share of all Unsafe filings found |
+|---:|---:|---:|---:|
+| 5% | 535 | 95.1% | 20.7% |
+| 10% | 1,071 | 85.5% | 37.3% |
+| 20% | 2,141 | 65.2% | 56.8% |
+| 30% | 3,212 | 51.5% | 67.3% |
+| 50% | 5,353 | 38.2% | 83.2% |
+
+Reviewing filings in random order would find Unsafe ratings 23.0% of the time in every row. Source: `results/xgboost_priority_metrics.csv`.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Facade filings<br/>87,829 rows"] --> D["Modeling table<br/>53,501 filings<br/>15,795 buildings"]
+    B["PLUTO building data<br/>858,312 rows"] --> D
+    C["ECB violations<br/>1,847,310 rows"] --> D
+    D --> E["Split by building<br/>80% train, 20% held out"]
+    E --> F["11 models tuned with<br/>5-fold grouped<br/>cross-validation"]
+    F --> G["Each model scored once<br/>on held-out buildings"]
+```
+
+1. **Download** three NYC Open Data sets (November 29, 2026 snapshot): facade filings, PLUTO and ECB violations.
+2. **Build one table** with a row per filing. Unsafe is class 1; Safe and SWARMP are class 0. Only the earliest rated initial filing per building and inspection cycle is kept.
+3. **Add features in three stages**, so each data source's contribution can be measured:
+
+   | Feature stage | Source added | Inputs |
+   |---|---|---:|
+   | Filings only | DOB facade compliance filings | 19 |
+   | + PLUTO | Building characteristics from the PLUTO tax-lot file | 28 |
+   | + Violations | Each building's earlier DOB ECB violations | 34 |
+
+4. **Split by building.** 12,636 buildings (42,795 filings) are used for training and 3,159 buildings (10,706 filings) are held out, with seed 513.
+5. **Tune every model** with the same five folds, grouped by building, on the training buildings only.
+6. **Score once** on the held-out buildings.
+
+### Why the scores can be trusted
+
+A model can look better than it is when information from the test data leaks into training. Four rules guard against that here:
+
+- **No building is on both sides.** The split and the cross-validation folds are grouped by building, so a model is always tested on buildings it has not seen.
+- **No information from the future.** Only violations dated strictly before a filing count toward that filing.
+- **Preprocessing is fitted inside each fold.** Imputation, one-hot encoding and scaling are learned from the training part only.
+- **The rules are tested.** Unit tests in `tests/` cover the label, the prior-violation rule, severity and building separation.
+
+## Results
+
+ROC AUC on the held-out buildings, from `results/comparison_table.csv`:
 
 | Model | Filings only | + PLUTO | + Violations | Owner |
 |---|---:|---:|---:|---|
-| XGBoost | 0.759 | 0.817 | 0.824 | Edward Moon |
+| **XGBoost** | 0.759 | 0.817 | **0.824** | Edward Moon |
 | Random Forest | 0.758 | 0.810 | 0.816 | Sneh Nada |
 | Neural network | 0.756 | 0.777 | 0.779 | Edward Moon |
 | Entropy tree (C4.5-style) | 0.752 | 0.766 | 0.771 | Sneh Nada |
 | CART | 0.751 | 0.766 | 0.765 | Sneh Nada |
 | AdaBoost | 0.707 | 0.753 | 0.764 | Edward Moon |
-| Perceptron | 0.599 | 0.620 | 0.637 | Edward Moon |
-| Naive Bayes | 0.690 | 0.685 | 0.708 | Alessandro Koufos |
-| Logistic regression | 0.709 | 0.726 | 0.731 | Alessandro Koufos |
-| kNN (uniform) | 0.725 | 0.742 | 0.736 | Pedro Correa |
 | kNN (distance-weighted) | 0.732 | 0.790 | 0.761 | Pedro Correa |
+| kNN (uniform) | 0.725 | 0.742 | 0.736 | Pedro Correa |
+| Logistic regression | 0.709 | 0.726 | 0.731 | Alessandro Koufos |
+| Naive Bayes | 0.690 | 0.685 | 0.708 | Alessandro Koufos |
+| Perceptron | 0.599 | 0.620 | 0.637 | Edward Moon |
 
-XGBoost and Random Forest are the two strongest models. XGBoost scores highest on
-the held-out buildings (0.824 against 0.816), and cross-validation agrees on the
-order (0.816 against 0.812), but that gap is smaller than the spread across folds,
-so the two are close to level. XGBoost was added after the presentation, so it is
-not in the slides. The added data helps every model: most of the gain comes with
-PLUTO. Naive Bayes and logistic regression results are reported in
-`docs/teammate1_report.md`.
+For reference, two simple baselines score 0.574 (repeat each building's prior rating) and 0.500 (always predict "not Unsafe").
+
+What the table shows:
+
+- **XGBoost and Random Forest are close to level.** XGBoost scores higher on the held-out buildings (0.824 against 0.816) and in cross-validation (0.816 against 0.812), but the gap is smaller than the spread across folds.
+- **More data helps.** Every model scores higher with all three sources than with filings alone. For XGBoost, PLUTO adds 0.057 and violations add a further 0.007.
+- **The relationship is not linear.** The neural network beats the perceptron by 0.142 on the same inputs.
+- **At the default decision rule**, XGBoost flags 43.2% of Unsafe filings, and 80.9% of the filings it flags are Unsafe.
+
+XGBoost was added after the class presentation, so it is not in the slides.
+
+### What drives the predictions
+
+SHAP values show how much each input moves a model's score. For XGBoost, computed on all 10,706 held-out filings:
+
+- The five inputs with the most influence are a prior Safe rating, years since the last violation, a prior Unsafe rating, building age and number of units.
+- By data source, filing inputs carry 55.2% of the influence, PLUTO 27.7% and violations 17.1%.
+
+The neural network and the tree models' permutation importance agree that the prior rating matters most. These are associations, not causes.
+
+## Limitations
+
+- **Retrospective.** The models predict ratings that were already recorded. They are not validated for use on new inspections and must not replace a qualified inspector.
+- **Not a future test.** The held-out set contains unseen buildings across past inspection cycles, not a later cycle.
+- **PLUTO is current, not historical.** It describes each building today, which may differ from its state at the time of an older filing.
+- **Possible record-keeping pattern.** In cycles 6 and 7, filings with no prior result were rated Unsafe 53% of the time, against 18% in cycles 8 to 10. A model can learn that pattern.
+- **Wall descriptions.** The frequent wall categories were chosen before splitting, and missing wall descriptions become zero flags.
+- **The entropy tree is C4.5-style only.** It uses binary entropy splits, not full C4.5 gain ratio or multiway categorical splits. Depth and minimum-leaf limits are pre-pruning.
+- **Live data changes.** Results come from the November 29, 2026 downloads. A fresh download may give different numbers.
+
+## Team
+
+| Member | Work | Code |
+|---|---|---|
+| Alessandro Koufos | Background, Naive Bayes, logistic regression | `notebooks/01_naive_bayes.ipynb` |
+| Pedro Correa | Data preparation, kNN | `notebooks/02_knn.ipynb` |
+| Sneh Nada | CART, entropy tree, Random Forest | `notebooks/03_decision_tree.ipynb` |
+| Edward Moon | Neural network, perceptron, AdaBoost, SHAP, model comparison, XGBoost | `notebooks/04_neural_network.ipynb`, `notebooks/06_shap.ipynb`, `notebooks/08_xgboost.ipynb`, `src/teammate4.py` |
+
+Slides, speaking notes and written reports for each part:
+
+| Member | Slides | Write-up |
+|---|---|---|
+| Alessandro Koufos | 1–6 | `docs/teammate1_report.md`, `docs/teammate1_reproduction.md` |
+| Pedro Correa | 7–11 | `presentations/Teammate_2_Speaking_Notes.txt` |
+| Sneh Nada | 12–15 | `results/Teammate_3_Report.html` |
+| Edward Moon | 16–22 | `docs/teammate4_report.md`, `docs/teammate4_reproduction.md` |
+
+The [team PowerPoint](presentations/Team_Presentation.pptx) is the combined deck. Its appendix holds source code: Teammate 1's on slides 23–26, Teammate 2's on slides 27–31 and Teammate 4's, condensed, on slides 32–35. Individual speaking notes live alongside it.
+
+## Built with
+
+Python 3.12, pandas, NumPy, scikit-learn, XGBoost, SHAP, imbalanced-learn, matplotlib and Jupyter.
 
 ## Repository layout
 
@@ -74,9 +158,7 @@ PLUTO. Naive Bayes and logistic regression results are reported in
 - `tests/`: unit tests for the data rules, with a small generated fixture.
 - `config.py`, `requirements.txt` and the two `requirements-teammate*-lock.txt` files: settings and package versions.
 
-The raw and processed data are not stored in Git. The "Reproduce" section below
-rebuilds them. The sections that follow give the detail for Teammate 3 and
-Teammate 4.
+The raw and processed data are not stored in Git. The next section rebuilds them.
 
 ## Reproduce
 
@@ -113,26 +195,28 @@ python -m src.build_table
 This gives the same 53,501 filings and the same values as the table used for
 the results.
 
-## Method and limitations
+## Glossary
 
-Unsafe is class 1; Safe and SWARMP are class 0. Keep the earliest rated initial
-filing per building-cycle, with violations strictly before the filing date.
-Seed 513 assigns 80% of buildings to training and 20% to testing. Five-fold
-StratifiedGroupKFold tunes on training buildings. Imputation and one-hot encoding
-are fitted inside the folds; trees do not require scaling.
-
-The entropy tree is C4.5-style only. It uses binary entropy splits, not full
-C4.5 gain ratio or native multiway categorical splitting. Depth and minimum-leaf
-limits are pre-pruning. Current PLUTO is not a historical snapshot, the inherited
-wall vocabulary is chosen before splitting, missing wall descriptions become
-zero flags, and the building holdout spans historical cycles rather than a
-future cycle. Importance reflects association, not cause.
+| Term | Meaning |
+|---|---|
+| FISP | Facade Inspection Safety Program, the city rule that requires these inspections |
+| DOB | New York City Department of Buildings |
+| SWARMP | Safe With a Repair and Maintenance Program: safe now, but repairs are needed |
+| PLUTO | The city's tax-lot database, with each building's age, size, floors and use |
+| ECB violations | Violations issued by the DOB and heard by the Environmental Control Board |
+| Held-out buildings | Buildings kept aside during training and used only to test the finished model |
+| ROC AUC | How well a model ranks Unsafe filings above the rest: 0.5 is chance, 1.0 is perfect |
+| Precision | Of the filings a model flags, the share that really are Unsafe |
+| Recall | Of all Unsafe filings, the share the model flags |
+| Cross-validation | Repeatedly training on part of the training data and checking on the rest, to choose settings |
+| SHAP | A method that shows how much each input moves a model's score |
 
 ## Contributor notes
 
 Details, file lists and reproduction steps for individual parts.
 
-### Teammate 3 — Sneh Nada
+<details>
+<summary><strong>Teammate 3: Sneh Nada (CART, entropy tree, Random Forest)</strong></summary>
 
 This contribution completes CART, a binary entropy-tree comparison, and Random
 Forest across three feature sets: filings only, filings plus PLUTO, and filings
@@ -171,7 +255,10 @@ The evaluation helper bounds parallel workers (default two, configurable through
 fixture uses the corrected wall field names. Regression checks cover initial
 labels, strictly prior violation history, severity and building separation.
 
-### Teammate 4 — Edward Moon
+</details>
+
+<details>
+<summary><strong>Teammate 4: Edward Moon (neural network, perceptron, AdaBoost, SHAP, XGBoost)</strong></summary>
 
 This contribution adds a neural network (multi-layer perceptron), a perceptron
 and AdaBoost on the same three feature sets, the same seed-513 building split
@@ -245,6 +332,8 @@ https://scikit-learn.org/stable/modules/ensemble.html#adaboost,
 https://imbalanced-learn.org/stable/over_sampling.html, https://shap.readthedocs.io/
 and https://xgboost.readthedocs.io/.
 
+</details>
+
 ## Sources
 
 - NYC DOB facade compliance filings: https://data.cityofnewyork.us/d/xubg-57si
@@ -253,3 +342,8 @@ and https://xgboost.readthedocs.io/.
 - Decision trees: https://scikit-learn.org/stable/modules/tree.html
 - Random Forest: https://scikit-learn.org/stable/modules/ensemble.html#forest
 - Permutation importance: https://scikit-learn.org/stable/modules/permutation_importance.html
+- Published filings-only reference model: https://huggingface.co/iaac-maai/day2-team1-unsafe-facade
+
+## AI disclosure and license
+
+`docs/AI_PROMPT_LOG.md` lists the prompts behind the AI-generated code, as the course AI policy requires. The code is released under the [MIT License](LICENSE).
